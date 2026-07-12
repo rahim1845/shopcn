@@ -4,6 +4,28 @@ Newest entries first. Every session appends: did / why / result / half-finished.
 
 ---
 
+## 2026-07-12 — Step 8: www hero + docs pages (Claude Code)
+
+**Did** — Docs pages 100% generated from context.json (the §7 step-5 gate:
+no manual edits): /components index + /components/[name] (SSG via
+generateStaticParams, unknown slugs 404). Each page: purpose, install
+command, LIVE demo with state switcher (same demo.tsx as the registry),
+when (not) to use with cross-links, anatomy/states tables, behavior, data
+contract, anti-patterns, a11y, public sources, pairsWith (links when built,
+"planned" chips when not). Hero: positioning line, install command, three
+pillars, links to demo store + registry + MCP. Browser-verified;
+`next build` clean (5 SSG pages).
+
+**FOUNDER REVIEW (Rahim)** — hero/docs are deliberately minimal-typographic
+structure; final visual direction is yours (§7). Content is generated, so a
+styling pass touches layout components only.
+
+**Result** — Step 8 done. Steps 9 (video) and 10 (launch) are founder
+actions — everything needed for the video now runs locally: demo-store on
+:3001, docs on :3000, re-theme = edit brand.json + restart dev.
+
+---
+
 ## 2026-07-12 — Step 7: demo-store (Claude Code)
 
 **Did** — apps/demo-store (Next, port 3001): "Field Supply" storefront

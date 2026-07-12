@@ -11,7 +11,7 @@ otherwise. Tick an item only at its Definition of Done (brief §8).
 - [x] **5. Registry endpoints** + CLI install verified (`npx shadcn add` from hosted registry) _(2026-07-12; verified in scratch consumer)_
 - [x] **6. MCP endpoint** — search / get-component / get-context _(2026-07-12; verified over HTTP incl. hostile inputs)_
 - [x] **7. demo-store page** _(2026-07-12; PLACEHOLDER brand "Field Supply" — founder to replace, see BUILDLOG)_
-- [ ] **8. www hero + 5 docs pages**
+- [x] **8. www hero + 5 docs pages** _(2026-07-12; generated from context.json; visual direction = founder pass)_
 - [ ] **9. Record 90-sec re-theme video**
 - [ ] **10. Phase 3 launch** _(founder action — escalate, never publish alone)_
 - [ ] **11. (gated on launch metrics) remaining 33 components** — cart → product display → checkout → discovery → post-purchase → trust
