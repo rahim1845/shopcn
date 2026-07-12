@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500">
+  <rect width="400" height="500" fill="#ddd5c4"/>
+  <circle cx="200" cy="210" r="90" fill="#8a5a3b" opacity="0.85"/>
+  <text x="200" y="440" text-anchor="middle" font-family="Inter, sans-serif" font-size="22" fill="#8a5a3b">Stoneware Mug</text>
+</svg>

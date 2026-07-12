@@ -4,6 +4,37 @@ Newest entries first. Every session appends: did / why / result / half-finished.
 
 ---
 
+## 2026-07-12 — Step 7: demo-store (Claude Code)
+
+**Did** — apps/demo-store (Next, port 3001): "Field Supply" storefront
+assembled ONLY from registry components (variant-selector, price,
+add-to-cart-button, cart-drawer, product-card) + plain layout markup.
+brand.json → build-theme.ts → theme.css with a WCAG audit gate (build FAILS
+if the brand produces a non-AA theme). Placeholder SVG product imagery.
+Catalog exercises sale, OOS combination, fully-OOS value, ranges, 0 reviews.
+
+**Verified live in a real browser** (not just jsdom): variant selection →
+sale price with accessible labels in the a11y tree → add to cart → drawer
+opens with named per-line controls → quantity change recalcs subtotal →
+Escape closes → focus returns to the trigger.
+
+**Bug found by browser verification** — Tailwind v4 auto-content detection
+never scans packages/registry (outside each app's root): registry-component
+classes didn't exist in CSS and the drawer rendered unstyled/full-width.
+Fix: generated theme.css now emits `@source "../../../packages/registry"`
+(both apps). jsdom tests can't catch this class — logged as a standing
+reason to browser-verify every app-level step.
+
+**FOUNDER REVIEW (Rahim)** — placeholder demo brand invented to unblock the
+step (brief §10 said founder defines it): name "Field Supply", moss/terracotta
+palette, radius 0.5, tinted tone (apps/demo-store/brand.json). Replace freely —
+the store restyles from that one file, which is the video story itself.
+
+**Result** — Step 7 done; launch.json has both servers (www:3000,
+demo-store:3001). **Next** — step 8 docs pages + hero.
+
+---
+
 ## 2026-07-12 — Steps 5+6: registry endpoints + MCP endpoint (Claude Code)
 
 **Did (step 5)** — apps/www (Next 16 + Tailwind v4). `build-registry.ts`

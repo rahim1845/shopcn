@@ -1,0 +1,13 @@
+{
+  "$comment": "FOUNDER REVIEW (Rahim, brief §10): placeholder demo brand invented to unblock step 7 — replace name/colors/vibe freely; the theme regenerates from this file alone. That one-file restyle IS the 90-sec video story.",
+  "name": "Field Supply",
+  "colors": {
+    "primary": "#3f5a43",
+    "accent": "#c26d4f"
+  },
+  "radius": 0.5,
+  "tone": "tinted",
+  "typography": {
+    "sans": "Inter, ui-sans-serif, system-ui, sans-serif"
+  }
+}
