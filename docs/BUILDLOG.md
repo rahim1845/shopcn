@@ -4,6 +4,37 @@ Newest entries first. Every session appends: did / why / result / half-finished.
 
 ---
 
+## 2026-07-12 — Step 2: packages/tokens (Claude Code)
+
+**Did** — `@shopcn/tokens`: brand.json validation (hostile-input safe, incl.
+CSS-injection guard on font stacks), OKLCH 11-step ramps (50–950, tapered
+chroma), full shadcn CSS-var mapping light+dark **plus commerce tokens**
+(`--success`, `--warning`, `--price-sale`), WCAG AA auto-enforcement
+(`accessiblePair` nudges backgrounds until 4.5:1 + margin holds, in-gamut),
+`auditContrast` exported for the playground's live compliance report,
+serializers (`toStylesheet`, `toTailwindThemeBlock`), default theme.
+25 tests green — including adversarial seeds (mid-gray, neon yellow/green,
+near-white/black): AA holds in both modes for every text-on-surface pair.
+
+**Bug caught by tests** — contrast was computed pre-gamut-clamping while
+serialization clamps chroma; a pair could pass the check then ship different
+pixels. Fixed: all contrast work happens on sRGB-clamped colors + 0.1 margin.
+
+**Decisions (founder review)**
+- Dependency: culori (MIT, battle-tested color math) — only runtime dep.
+- **Default brand = near-black primary, tinted neutrals, radius 0.625rem**
+  (placeholder aesthetic — Rahim to replace; marked in default-theme.ts).
+- `tone: "tinted" | "pure"` controls whether neutrals carry a whisper of
+  brand hue. Ramps never anchor to the seed's lightness (consistency across
+  brands beats fidelity to the seed; components use semantic tokens).
+- Commerce tokens added beyond shadcn's set: success/warning/price-sale —
+  needed by stock-indicator, price, order-confirmation.
+
+**Result** — Step 2 done; gates green; committed `feat(tokens): …`.
+**Next** — step 3, variant-selector full loop.
+
+---
+
 ## 2026-07-12 — Step 1: packages/types (Claude Code)
 
 **Did**

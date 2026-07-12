@@ -5,7 +5,7 @@ otherwise. Tick an item only at its Definition of Done (brief §8).
 
 - [x] **0. Repo scaffold** — pnpm monorepo + CI (lint+types+tests) + shadcn registry/MCP research _(2026-07-12; CI defined but unverified on GitHub until a remote exists)_
 - [x] **1. packages/types** — Product, Variant, Price, Money, Cart, LineItem, Order, Address _(2026-07-12; design decisions flagged in BUILDLOG for founder review)_
-- [ ] **2. packages/tokens** — brand.json → CSS vars, contrast-checked
+- [x] **2. packages/tokens** — brand.json → CSS vars, contrast-checked _(2026-07-12; default brand colors are placeholder — founder to review)_
 - [ ] **3. variant-selector** — full loop (research → context.json → build → test → validate → log); template for everything
 - [ ] **4. Remaining demo subset** — product-card → price → add-to-cart-button → cart-drawer
 - [ ] **5. Registry endpoints** + CLI install verified (`npx shadcn add` from hosted registry)
