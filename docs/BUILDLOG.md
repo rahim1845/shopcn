@@ -4,6 +4,48 @@ Newest entries first. Every session appends: did / why / result / half-finished.
 
 ---
 
+## 2026-07-12 — Step 1: packages/types (Claude Code)
+
+**Did**
+- Implemented `@shopcn/types`: Money/Price/PriceRange, Product/Variant/
+  ProductOption/SelectedOption/Image/StockStatus/ProductRating, Cart/LineItem/
+  Discount/CostBreakdown, Address, Order/OrderStatus/ShippingMethod/
+  FulfillmentEvent. Full JSDoc on every type (these surface in docs + AI
+  context later). Replaced scaffold placeholders.
+- Tests: realistic fixtures under `satisfies` (shape regressions fail
+  `pnpm typecheck`) + `expectTypeOf` contract assertions + runtime invariants
+  (JSON round-trip, chronology, integer amounts). 8 tests green; lint +
+  typecheck green.
+
+**Why** — Step 1 of §9. Every component consumes these interfaces (§2).
+
+**Decisions (design-level, flagged for founder review — foundational data contracts)**
+- **Money = integer minor units** (`{ amount: 1999, currencyCode: "USD" }`),
+  Stripe-style: no float drift, unambiguous for adapters. Components format.
+- **Absent means "not yet calculated"** in `CostBreakdown` (shipping/tax):
+  UIs must render "Calculated at checkout", never fake zeros.
+- **Disable, don't hide**: `Variant.availableForSale` boolean + optional
+  `stockStatus`/`quantityAvailable`; unavailable variants stay in data so
+  UIs can disable-with-explanation (checkout UX evidence base, brief §1).
+- **Address is internationally permissive**: only `line1`, `city`,
+  `countryCode` required; single `name` preferred over first/last (GOV.UK
+  pattern); per-country requirements are address-form's job.
+- **Timestamps = ISO 8601 strings**, all types JSON-serializable (RSC-safe,
+  registry-payload-safe). No classes, no Dates.
+- Beyond the 8 named types, added only constituents the 38 components
+  demonstrably need (Image, ProductOption, ShippingMethod, Discount,
+  FulfillmentEvent…). Deliberately NOT added yet: Review, Customer,
+  PaymentMethod — added when their components' research demands them.
+
+**Result** — Step 1 done; CHECKLIST ticked; committed `feat(types): commerce type contracts`.
+
+**Half-finished / notes**
+- Nothing half-finished. Next unchecked item: **step 2, packages/tokens**.
+- If founder disagrees with Money minor-units (vs decimal strings), now is
+  the cheapest moment to flip it — nothing consumes the types yet.
+
+---
+
 ## 2026-07-12 — Step 0: repo scaffold + registry/MCP research (Claude Code)
 
 **Did**
