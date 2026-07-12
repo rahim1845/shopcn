@@ -1,0 +1,61 @@
+{
+  "specVersion": "0.1",
+  "name": "product-gallery",
+  "purpose": "PDP image gallery with thumbnail navigation built on tab semantics — keyboardable, screen-reader coherent, zero layout shift, and drivable by variant selection.",
+  "whenToUse": [
+    "Product detail pages with more than one image",
+    "Quick-shop overlays that show alternate views",
+    "Paired with variant-selector so color choices swap the shown image"
+  ],
+  "whenNotToUse": [
+    {
+      "situation": "Single-image products — render the image directly",
+      "useInstead": "product-card"
+    },
+    {
+      "situation": "Full-screen zoom/lightbox interactions",
+      "useInstead": "product-description-tabs"
+    }
+  ],
+  "anatomy": [
+    { "part": "main image", "role": "role=tabpanel region showing the active image; fixed aspect box reserves space (zero CLS)" },
+    { "part": "thumbnail strip", "role": "role=tablist of image thumbnails below the main image" },
+    { "part": "thumbnail", "role": "role=tab button; selected state ring; arrow keys move with automatic activation" }
+  ],
+  "states": {
+    "default": "First image active, thumbnails below",
+    "selected": "Clicked/arrowed thumbnail is active: aria-selected, ring, main image swaps",
+    "variantDriven": "activeImageSrc prop (from variant-selector) overrides the internal selection to show the variant's image",
+    "single": "One image: no tablist rendered at all",
+    "loading": "aria-hidden skeleton main box + thumbnail row"
+  },
+  "behavior": [
+    "Thumbnail navigation uses the APG tabs pattern with automatic activation — arrows move AND swap the image; Home/End jump to first/last",
+    "activeImageSrc (controlled, optional) lets variant selection drive the gallery without owning its state; internal selection still works when the shopper browses thumbnails afterwards",
+    "The main image box reserves its aspect ratio before load — no layout shift",
+    "Every image keeps its own alt text; thumbnails are named by their image alt",
+    "No auto-rotation, ever"
+  ],
+  "dataContract": {
+    "consumes": ["Image", "Product"],
+    "emits": ["onImageChange(index: number)"]
+  },
+  "patterns": [
+    { "pattern": "W3C APG tabs pattern (roving tabindex, automatic activation)", "source": "https://www.w3.org/WAI/ARIA/apg/patterns/tabs/" },
+    { "pattern": "Variation-aware product imagery", "source": "https://baymard.com/blog/color-and-variation-searches" },
+    { "pattern": "Product page imagery guidance", "source": "https://www.nngroup.com/articles/product-page-design/" }
+  ],
+  "antiPatterns": [
+    "Thumbnails as bare divs with click handlers — invisible to keyboards and screen readers",
+    "Auto-rotating galleries (motion, control loss)",
+    "Main image with empty alt as the only product visual",
+    "Layout shift as images load"
+  ],
+  "a11y": [
+    "tablist/tab/tabpanel roles; thumbnails named by image alt; aria-selected on the active thumb",
+    "Roving tabindex; ArrowLeft/ArrowRight (RTL-flipped) + Home/End; automatic activation",
+    "tabpanel labeled by the active tab; main image keeps its full alt",
+    "Skeleton state aria-hidden inside aria-busy container"
+  ],
+  "pairsWith": ["variant-selector", "product-badge", "product-description-tabs", "price"]
+}

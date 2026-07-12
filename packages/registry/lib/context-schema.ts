@@ -77,10 +77,14 @@ export function validateContext(input: unknown): string[] {
 
   if (!isStringArray(input.behavior)) problems.push("behavior must be a non-empty string array");
 
+  // consumes/emits may legitimately be empty (e.g. product-badge consumes
+  // no shared types) — they must only be arrays of strings.
+  const isStringList = (v: unknown): v is string[] =>
+    Array.isArray(v) && v.every((s) => typeof s === "string");
   if (
     !isRecord(input.dataContract) ||
-    !isStringArray(input.dataContract.consumes) ||
-    !Array.isArray(input.dataContract.emits)
+    !isStringList(input.dataContract.consumes) ||
+    !isStringList(input.dataContract.emits)
   ) {
     problems.push("dataContract must be { consumes: string[], emits: string[] }");
   }

@@ -1,0 +1,64 @@
+{
+  "specVersion": "0.1",
+  "name": "reviews-section",
+  "purpose": "The social-proof block: rating summary with distribution, a scannable review list with real heading structure, and an empty state that invites the first review instead of showing zeros.",
+  "whenToUse": [
+    "Product pages below the fold",
+    "Anywhere aggregated + individual review content is shown",
+    "Paired with rating-stars links that jump here"
+  ],
+  "whenNotToUse": [
+    {
+      "situation": "Compact rating display on cards and titles",
+      "useInstead": "rating-stars"
+    },
+    {
+      "situation": "Merchandising claims ('Best seller')",
+      "useInstead": "product-badge"
+    }
+  ],
+  "anatomy": [
+    { "part": "summary", "role": "Large average + rating-stars + total count" },
+    { "part": "distribution", "role": "Per-star rows: label, proportional bar, count — buttons when onFilterByRating exists, static otherwise" },
+    { "part": "review list", "role": "<ul>; each review an <article> with its title as a heading, stars, meta (author, locale-formatted date, verified), body" },
+    { "part": "load more", "role": "Button shown while hasMore; consumer appends reviews" },
+    { "part": "write CTA slot", "role": "Optional writeReviewSlot node in the header and empty state" }
+  ],
+  "states": {
+    "default": "Summary + distribution + review list",
+    "filtered": "onFilterByRating provided: distribution rows are pressable filters (aria-pressed reflects activeFilter)",
+    "empty": "Zero reviews: 'No reviews yet' + write CTA slot; NO zero-star summary",
+    "loading": "aria-hidden skeleton summary + rows"
+  },
+  "behavior": [
+    "Defines a local Review shape { id, rating, title?, body, author, date(ISO), verified? } — promoting it into @shopcn/types is flagged for founder sign-off (BUILDLOG 2026-07-13)",
+    "Distribution bars are proportional to counts and ALWAYS pair with visible numeric counts — never length/color alone",
+    "Bars become filter buttons only when onFilterByRating is passed; clicking the active filter clears it (emits null)",
+    "Dates are ISO strings formatted per locale via Intl.DateTimeFormat",
+    "Load-more emits onLoadMore; the consumer owns fetching and appending",
+    "Empty state never renders a zero-star summary (misreads as a terrible product)"
+  ],
+  "dataContract": {
+    "consumes": ["ProductRating"],
+    "emits": ["onFilterByRating(stars: number | null)", "onLoadMore()"]
+  },
+  "patterns": [
+    { "pattern": "Customer review presentation research", "source": "https://www.nngroup.com/articles/customer-reviews/" },
+    { "pattern": "Product page review conventions", "source": "https://baymard.com/blog/current-state-ecommerce-product-page-ux" },
+    { "pattern": "Text alternatives for proportional graphics", "source": "https://www.w3.org/WAI/tutorials/images/textual/" }
+  ],
+  "antiPatterns": [
+    "Zero-star summary on review-less products",
+    "Distribution bars with no visible counts (length-only meaning)",
+    "Review walls with no heading structure (unscannable by screen reader rotor)",
+    "Hiding or truncating negative reviews client-side"
+  ],
+  "a11y": [
+    "Section labeled 'Reviews'; summary numbers as real text",
+    "Distribution rows readable as '5 stars: 89 reviews'; bars aria-hidden",
+    "Filter buttons expose aria-pressed for the active state",
+    "Each review is an <article> with a heading; dates in <time> with dateTime",
+    "Load-more is a plain named button (no infinite-scroll traps)"
+  ],
+  "pairsWith": ["rating-stars", "product-description-tabs", "pagination-load-more", "product-card"]
+}

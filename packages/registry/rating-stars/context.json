@@ -1,0 +1,60 @@
+{
+  "specVersion": "0.1",
+  "name": "rating-stars",
+  "purpose": "Rating display that screen readers hear as a sentence, not five star glyphs — and that never shows zero stars for an unrated product.",
+  "whenToUse": [
+    "Product cards and product pages next to the title",
+    "Review summaries and individual reviews (reviews-section)",
+    "Anywhere a ProductRating value needs compact display"
+  ],
+  "whenNotToUse": [
+    {
+      "situation": "Collecting a rating from the shopper (input, not display)",
+      "useInstead": "reviews-section"
+    },
+    {
+      "situation": "Merchandising signals like 'Best seller'",
+      "useInstead": "product-badge"
+    }
+  ],
+  "anatomy": [
+    { "part": "glyph row", "role": "Five star glyphs (aria-hidden) with partial fill for halves via a clipped overlay" },
+    { "part": "text alternative", "role": "sr-only sentence: 'Rated 4.6 out of 5 from 128 reviews' — the exact average, not the rounded glyphs" },
+    { "part": "count", "role": "Visible '(128)'; optionally a link (href) to the reviews section" },
+    { "part": "average", "role": "Optional visible '4.6' text (showAverage)" }
+  ],
+  "states": {
+    "default": "Glyphs + count for rating.count > 0",
+    "linked": "Count wraps in a link to the reviews section (href prop)",
+    "zero": "count = 0 or rating absent: renders NOTHING by default; zeroState='text' renders 'No reviews yet' instead",
+    "loading": "aria-hidden skeleton row"
+  },
+  "behavior": [
+    "Visual fill rounds to half-stars; the screen-reader sentence carries the exact average — display rounds, meaning doesn't",
+    "Zero reviews render nothing by default (zero stars misreads as a terrible score); an explicit zeroState='text' opts into 'No reviews yet'",
+    "Count and average formatting respect the locale (Intl.NumberFormat)",
+    "Pure display: no hover-to-rate, no click handlers on stars — collecting ratings is a form concern"
+  ],
+  "dataContract": {
+    "consumes": ["ProductRating"],
+    "emits": []
+  },
+  "patterns": [
+    { "pattern": "Text alternatives for graphical information", "source": "https://www.w3.org/WAI/tutorials/images/textual/" },
+    { "pattern": "Star rating display conventions", "source": "https://www.nngroup.com/articles/star-rating/" },
+    { "pattern": "Product page rating placement", "source": "https://baymard.com/blog/current-state-ecommerce-product-page-ux" }
+  ],
+  "antiPatterns": [
+    "Zero stars shown for products with no reviews",
+    "Screen readers hearing 'star star star star star'",
+    "Rating conveyed by fill color alone with no text anywhere",
+    "Displaying fake precision (4.6321 stars)"
+  ],
+  "a11y": [
+    "Glyph row fully aria-hidden; one sr-only sentence carries the meaning",
+    "Visible count is real text (or a real link when href is given)",
+    "No interactive roles on a display-only component",
+    "Fill contrast pairs come from theme tokens"
+  ],
+  "pairsWith": ["product-card", "reviews-section", "product-grid"]
+}

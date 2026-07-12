@@ -9,13 +9,13 @@ variant-selector → product-card → price → add-to-cart-button → cart-draw
 
 ## Product display (8)
 - [x] product-card
-- [ ] product-gallery
+- [x] product-gallery
 - [x] price
-- [ ] product-badge
-- [ ] rating-stars
-- [ ] reviews-section
-- [ ] product-description-tabs
-- [ ] product-grid
+- [x] product-badge
+- [x] rating-stars
+- [x] reviews-section
+- [x] product-description-tabs
+- [x] product-grid
 
 ## Buying (6)
 - [x] variant-selector  ← BUILD FIRST (template for all others)

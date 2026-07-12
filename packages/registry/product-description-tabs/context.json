@@ -1,0 +1,59 @@
+{
+  "specVersion": "0.1",
+  "name": "product-description-tabs",
+  "purpose": "Structures long-form PDP content (description, materials, shipping & returns) into APG-correct tabs — with the documented caveat baked into its guidance: never hide critical purchase info exclusively behind a non-default tab.",
+  "whenToUse": [
+    "Product pages with multiple long-form content sections",
+    "Description / Details / Shipping & Returns splits",
+    "Any sectioned supplementary content below the buy box"
+  ],
+  "whenNotToUse": [
+    {
+      "situation": "Critical purchase info (shipping cost, stock) that must be visible near the buy button — tabs hide content by design",
+      "useInstead": "stock-indicator"
+    },
+    {
+      "situation": "One short description — just render the text",
+      "useInstead": "product-card"
+    }
+  ],
+  "anatomy": [
+    { "part": "tablist", "role": "Horizontal row of section tabs (Radix Tabs primitive — APG semantics built in)" },
+    { "part": "tab", "role": "One per section; roving tabindex, automatic activation on arrow keys" },
+    { "part": "tabpanel", "role": "The active section's content (consumer-provided ReactNode — no HTML string injection path)" }
+  ],
+  "states": {
+    "default": "First section (or defaultSectionId) active",
+    "selected": "Another tab activated by click or arrow keys; panel swaps",
+    "single": "One section: rendered as a plain heading + content, no tab chrome",
+    "loading": "aria-hidden skeleton tab row + content block"
+  },
+  "behavior": [
+    "Built on the Radix Tabs primitive (per §2: never re-implement an available primitive) — roving tabindex, arrow navigation, automatic activation, RTL handled",
+    "Sections are { id, label, content: ReactNode } — the component owns structure, the store owns copy; ReactNode content means there is no sanitization surface",
+    "Single-section input renders heading + content without tab semantics (a one-tab tablist is noise)",
+    "Docs guidance: shipping cost and returns policy should ALSO be surfaced near the buy box — a tab must never be their only home"
+  ],
+  "dataContract": {
+    "consumes": [],
+    "emits": ["onSectionChange(id: string)"]
+  },
+  "patterns": [
+    { "pattern": "W3C APG tabs pattern", "source": "https://www.w3.org/WAI/ARIA/apg/patterns/tabs/" },
+    { "pattern": "Tabs, used right", "source": "https://www.nngroup.com/articles/tabs-used-right/" },
+    { "pattern": "Don't bury critical purchase info", "source": "https://baymard.com/learn/checkout-flow-ux-optimization" }
+  ],
+  "antiPatterns": [
+    "Shipping/returns info available ONLY inside a tab",
+    "DIY click-only tab divs with no keyboard or roles",
+    "HTML strings injected as content (XSS surface)",
+    "A single lonely tab rendered with full tab chrome"
+  ],
+  "a11y": [
+    "role=tablist/tab/tabpanel with aria-selected and panel labeling (Radix)",
+    "Arrow keys move focus with automatic activation; Home/End supported",
+    "Panel is focusable so long content is reachable by keyboard scroll",
+    "Tabs labeled by their visible section labels"
+  ],
+  "pairsWith": ["product-gallery", "variant-selector", "reviews-section", "stock-indicator"]
+}

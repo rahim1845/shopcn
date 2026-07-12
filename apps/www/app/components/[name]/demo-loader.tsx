@@ -13,8 +13,14 @@ import CartPageDemo from "@/registry/cart-page/demo";
 import LineItemDemo from "@/registry/line-item/demo";
 import OrderSummaryDemo from "@/registry/order-summary/demo";
 import PriceDemo from "@/registry/price/demo";
+import ProductBadgeDemo from "@/registry/product-badge/demo";
 import ProductCardDemo from "@/registry/product-card/demo";
+import ProductDescriptionTabsDemo from "@/registry/product-description-tabs/demo";
+import ProductGalleryDemo from "@/registry/product-gallery/demo";
+import ProductGridDemo from "@/registry/product-grid/demo";
 import PromoCodeInputDemo from "@/registry/promo-code-input/demo";
+import RatingStarsDemo from "@/registry/rating-stars/demo";
+import ReviewsSectionDemo from "@/registry/reviews-section/demo";
 import VariantSelectorDemo from "@/registry/variant-selector/demo";
 
 const DEMOS: Record<string, React.ComponentType> = {
@@ -24,8 +30,14 @@ const DEMOS: Record<string, React.ComponentType> = {
   "line-item": LineItemDemo,
   "order-summary": OrderSummaryDemo,
   price: PriceDemo,
+  "product-badge": ProductBadgeDemo,
   "product-card": ProductCardDemo,
+  "product-description-tabs": ProductDescriptionTabsDemo,
+  "product-gallery": ProductGalleryDemo,
+  "product-grid": ProductGridDemo,
   "promo-code-input": PromoCodeInputDemo,
+  "rating-stars": RatingStarsDemo,
+  "reviews-section": ReviewsSectionDemo,
   "variant-selector": VariantSelectorDemo,
 };
 

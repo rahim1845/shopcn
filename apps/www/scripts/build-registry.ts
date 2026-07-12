@@ -40,6 +40,7 @@ const REGISTRY_URL = process.env.REGISTRY_URL ?? "http://localhost:3000";
 const KNOWN_DEPENDENCIES: Record<string, string> = {
   "class-variance-authority": "class-variance-authority@^0.7.1",
   "@radix-ui/react-dialog": "@radix-ui/react-dialog@^1.1.0",
+  "@radix-ui/react-tabs": "@radix-ui/react-tabs@^1.1.0",
 };
 
 interface RegistryFile {

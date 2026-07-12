@@ -1,0 +1,57 @@
+{
+  "specVersion": "0.1",
+  "name": "product-badge",
+  "purpose": "The merchandising chip ('New', '-30%', 'Low stock', 'Sold out') with the one rule ad-hoc badges always break: meaning travels as text with theme-token colors, never as color alone.",
+  "whenToUse": [
+    "Overlaid on product-card imagery (the card provides the overlay slot)",
+    "Inline near titles on product pages and line items",
+    "Anywhere a short product status/merchandising signal is needed"
+  ],
+  "whenNotToUse": [
+    {
+      "situation": "Stock availability with quantity nuance and live updates",
+      "useInstead": "stock-indicator"
+    },
+    {
+      "situation": "Interactive filtering chips (tags a shopper can click)",
+      "useInstead": "filter-panel"
+    }
+  ],
+  "anatomy": [
+    { "part": "chip", "role": "Static <span> with token-pair background/foreground and required text content" }
+  ],
+  "states": {
+    "default": "Neutral intent — informational chips ('New', 'Limited')",
+    "sale": "Sale intent — uses the --price-sale token family",
+    "success": "Positive intent ('Back in stock')",
+    "warning": "Urgency intent ('Low stock')",
+    "loading": "aria-hidden pill skeleton"
+  },
+  "behavior": [
+    "Text content is required — the component renders nothing when children are empty rather than shipping a colored dot",
+    "Intent maps to theme token pairs, so brand re-theming restyles every badge and the tokens package guarantees AA contrast",
+    "Never interactive: no handlers, no roles, no tabindex — it's description, not control",
+    "Docs guidance: at most two badges per card (signal dilution)"
+  ],
+  "dataContract": {
+    "consumes": [],
+    "emits": []
+  },
+  "patterns": [
+    { "pattern": "WCAG 1.4.1 — color is never the only signal", "source": "https://www.w3.org/WAI/WCAG21/Understanding/use-of-color.html" },
+    { "pattern": "Badge conventions in commerce design systems", "source": "https://polaris.shopify.com/components" },
+    { "pattern": "Product-page labeling clarity", "source": "https://baymard.com/blog/current-state-ecommerce-product-page-ux" }
+  ],
+  "antiPatterns": [
+    "Color-only or icon-only badges",
+    "Badges rendered as buttons/links with no action",
+    "Badge walls (3+ chips per card) diluting every signal",
+    "Hand-picked hex colors that break under re-theming or fail contrast"
+  ],
+  "a11y": [
+    "Plain text in a span — announced exactly as it reads",
+    "Token pairs come from the AA-audited theme (bg/fg guaranteed readable)",
+    "No fake interactivity, no focus stop"
+  ],
+  "pairsWith": ["product-card", "product-grid", "stock-indicator", "price"]
+}

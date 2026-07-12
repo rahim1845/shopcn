@@ -1,0 +1,61 @@
+{
+  "specVersion": "0.1",
+  "name": "product-grid",
+  "purpose": "The listing surface: a responsive, list-semantic grid of product cards with the collection-level states (skeleton grid, result count, filtered-to-zero recovery) every category page needs.",
+  "whenToUse": [
+    "Category and collection pages",
+    "Search results (paired with search-bar and filter-panel)",
+    "Related-products and recommendation sections"
+  ],
+  "whenNotToUse": [
+    {
+      "situation": "A single featured product presentation",
+      "useInstead": "product-card"
+    },
+    {
+      "situation": "Navigational tiles for categories rather than products",
+      "useInstead": "category-card"
+    }
+  ],
+  "anatomy": [
+    { "part": "count", "role": "Optional 'N products' result count above the grid" },
+    { "part": "list", "role": "<ul> labeled 'Products'; one <li> per product-card" },
+    { "part": "cards", "role": "product-card per item — the grid composes, never re-implements" },
+    { "part": "skeleton grid", "role": "aria-hidden card skeletons preserving layout during load" },
+    { "part": "empty state", "role": "Message + optional action slot (e.g. clear-filters) — filtered-to-zero is recoverable" }
+  ],
+  "states": {
+    "default": "Cards in a responsive grid (2 columns mobile, 3 desktop by default)",
+    "empty": "Zero products: message + optional emptyAction slot, no bare void",
+    "loading": "skeletonCount aria-hidden card skeletons in the same grid — zero layout shift when data lands"
+  },
+  "behavior": [
+    "Pure composition: renders product-card for each product; card behavior/links stay the card's contract",
+    "Column counts are props (mobile/desktop) mapped to CSS grid classes — no JS measurement",
+    "totalCount (when provided) renders the visible result count; the list is labeled for AT",
+    "Empty state renders the message plus the consumer's emptyAction node (clear filters, browse all)",
+    "Pagination/infinite loading belongs to pagination-load-more below the grid"
+  ],
+  "dataContract": {
+    "consumes": ["Product"],
+    "emits": []
+  },
+  "patterns": [
+    { "pattern": "Listing grid conventions and density", "source": "https://baymard.com/blog/current-state-ecommerce-product-page-ux" },
+    { "pattern": "Item lists and view-all guidance", "source": "https://www.nngroup.com/articles/item-list-view-all/" },
+    { "pattern": "Resource list semantics", "source": "https://polaris.shopify.com/components" }
+  ],
+  "antiPatterns": [
+    "Grids of bare divs with no list semantics",
+    "Layout shift as images load (prevented by product-card's reserved aspect)",
+    "Filtered-to-zero dead ends with no recovery action",
+    "Skeletons that differ in size from real cards (double reflow)"
+  ],
+  "a11y": [
+    "<ul aria-label=\"Products\"> with real <li> children — count and position announced by AT",
+    "Result count is visible text",
+    "Skeleton grid is aria-hidden inside an aria-busy container",
+    "Empty state is plain readable content with a real action"
+  ],
+  "pairsWith": ["product-card", "pagination-load-more", "filter-panel", "sort-dropdown", "search-bar"]
+}
