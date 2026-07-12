@@ -6,3 +6,8 @@ packages:
 allowBuilds:
   esbuild: true
   sharp: true
+
+# Security overrides — remove when the parent dependencies catch up.
+overrides:
+  # GHSA-qx2v-qp2m-jg93: postcss <8.5.10 (transitive via next)
+  postcss: ">=8.5.10"

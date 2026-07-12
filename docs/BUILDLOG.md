@@ -4,6 +4,40 @@ Newest entries first. Every session appends: did / why / result / half-finished.
 
 ---
 
+## 2026-07-12 — Security pass + session wrap (Claude Code)
+
+**Security pass**
+- `pnpm audit`: one moderate (postcss <8.5.10 via next) → fixed with a
+  documented override; audit now clean. Audit added to CI (high severity).
+- CI hardened to `permissions: contents: read`.
+- Secret scan clean; `.env*` ignored; SECURITY.md added documenting the
+  posture (read-only endpoints, double-validated names, untrusted brand.json,
+  no dangerouslySetInnerHTML, build-script allowlist, UI-only payments).
+- Both apps production-build clean.
+
+**Session state — steps 0–8 ALL DONE, gates green (122 tests: 8 types +
+25 tokens + 75 registry + 14 www; lint/typecheck clean; audit clean).**
+
+**Remaining Phase-2 DoD item (needs founder):** kill-criterion-2 side-by-side
+test — agent WITH shopcn context vs plain shadcn, judged "visibly better" and
+recorded. Infrastructure is ready (MCP live, registry installable); the
+comparison itself needs founder judgment + recording.
+
+**Founder decision queue (everything flagged this session, one place):**
+1. Money = integer minor units (flip now or never — nothing external consumes yet)
+2. Default theme: near-black primary placeholder (packages/tokens/src/default-theme.ts)
+3. Demo brand "Field Supply" placeholder (apps/demo-store/brand.json)
+4. Hero/docs visual direction (structure only so far)
+5. GitHub remote + first push (CI has never actually run — publishing is yours)
+6. Steps 9 (video) + 10 (launch) — founder actions; local setup is ready
+
+**Proposals (logged, NOT built — §2 scope discipline):**
+- Add production builds of both apps to CI (brief specifies lint+types+tests only)
+- registry:base "@shopcn/base" item once the component set justifies it
+- Extract line-item from cart-drawer when the cart group is built (step 11)
+
+---
+
 ## 2026-07-12 — Step 8: www hero + docs pages (Claude Code)
 
 **Did** — Docs pages 100% generated from context.json (the §7 step-5 gate:
