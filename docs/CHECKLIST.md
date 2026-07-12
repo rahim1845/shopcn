@@ -8,8 +8,8 @@ otherwise. Tick an item only at its Definition of Done (brief §8).
 - [x] **2. packages/tokens** — brand.json → CSS vars, contrast-checked _(2026-07-12; default brand colors are placeholder — founder to review)_
 - [x] **3. variant-selector** — full loop (research → context.json → build → test → validate → log); template for everything _(2026-07-12)_
 - [x] **4. Remaining demo subset** — product-card → price → add-to-cart-button → cart-drawer _(2026-07-12)_
-- [ ] **5. Registry endpoints** + CLI install verified (`npx shadcn add` from hosted registry)
-- [ ] **6. MCP endpoint** — search / get-component / get-context
+- [x] **5. Registry endpoints** + CLI install verified (`npx shadcn add` from hosted registry) _(2026-07-12; verified in scratch consumer)_
+- [x] **6. MCP endpoint** — search / get-component / get-context _(2026-07-12; verified over HTTP incl. hostile inputs)_
 - [ ] **7. demo-store page** _(blocked on founder: demo brand.json — brief §10)_
 - [ ] **8. www hero + 5 docs pages**
 - [ ] **9. Record 90-sec re-theme video**

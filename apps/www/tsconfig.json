@@ -10,7 +10,7 @@
     "baseUrl": ".",
     "paths": {
       "@/*": ["./*"],
-      "@/lib/*": ["../../packages/registry/lib/*"],
+      "@/lib/*": ["./lib/*", "../../packages/registry/lib/*"],
       "@/registry/*": ["../../packages/registry/*"]
     }
   },

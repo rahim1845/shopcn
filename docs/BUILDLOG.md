@@ -4,6 +4,46 @@ Newest entries first. Every session appends: did / why / result / half-finished.
 
 ---
 
+## 2026-07-12 — Steps 5+6: registry endpoints + MCP endpoint (Claude Code)
+
+**Did (step 5)** — apps/www (Next 16 + Tailwind v4). `build-registry.ts`
+generates public/r/*.json from packages/registry: description ← context
+purpose, **full context.json embedded in meta.shopcn** (so even generic
+shadcn-MCP consumers get the AI layer), imports rewritten to consumer paths
+(`@/components/shopcn/*`), cross-component imports auto-become
+registryDependencies (absolute /r/ URLs), commerce-types ships as a
+registry:lib single-file build, theme-default as registry:theme from
+@shopcn/tokens. Schema-invalid context.json fails the build (DoD enforced at
+distribution too). theme.css for the site is generated from the same tokens.
+**VERIFIED end-to-end**: `npx shadcn@latest add <url>` in a scratch consumer
+installed all 5 components; dependency chain auto-resolved (product-card →
+price + commerce-types); npm deps (radix, cva) added; consumer typechecks.
+
+**Did (step 6)** — MCP endpoint at /api/mcp (mcp-handler, Streamable HTTP):
+`search_components` (ranked, searches context too), `get_component`
+(source + install command), `get_context` (full context.json). VERIFIED over
+HTTP: tools/list, real get_context round-trip, path-traversal input rejected
+(zod slug schema + path-containment check + 14 hostile-input tests).
+
+**Security notes** — registry/MCP surface is read-only over generated JSON;
+strict name validation both at schema and filesystem layers; conservative
+headers (GET-only CORS, nosniff) on /r/*; pnpm build-script allowlist
+(esbuild, sharp only). launch.json: `www` on port 3000.
+
+**Decisions**
+- Static generated JSON over dynamic loadRegistry() handlers (simpler,
+  cacheable; research doc §2 anticipated this). Revisit if serve-time
+  context injection is ever needed.
+- REGISTRY_URL env drives absolute dependency URLs (localhost default;
+  set on deploy).
+- registry:base full-system item deferred to v1 packaging (step 11+) — it
+  needs the full component set to be meaningful. Logged as planned work.
+
+**Result** — Distribution is live and CLI-verified. **Next** — step 7
+demo-store (placeholder brand, flagged) then step 8 docs pages.
+
+---
+
 ## 2026-07-12 — Step 4: demo subset complete (Claude Code)
 
 **Did** — price, add-to-cart-button, product-card, cart-drawer, each through
