@@ -1,0 +1,203 @@
+/**
+ * Builds the hosted shadcn registry from packages/registry (single source of
+ * truth) into public/r/*.json, and the theme CSS into app/theme.css.
+ *
+ * Per item:
+ * - description  ← context.json purpose (written for LLM comprehension)
+ * - files[].content ← component source, imports rewritten to consumer paths
+ * - meta.shopcn  ← the FULL context.json — agents using the generic shadcn
+ *   MCP server get the AI context layer without our custom endpoint
+ * - registryDependencies ← cross-component imports (absolute /r/ URLs) so
+ *   `shadcn add product-card` pulls price automatically
+ *
+ * Fails loudly if any context.json is schema-invalid — a broken context
+ * never ships (Definition of Done, brief §8).
+ */
+
+import { mkdirSync, readdirSync, readFileSync, writeFileSync, existsSync } from "node:fs";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+import { validateContext } from "../../../packages/registry/lib/context-schema";
+import type { ComponentContext } from "../../../packages/registry/lib/context-schema";
+import { defaultTheme, toStylesheet, toTailwindThemeBlock } from "@shopcn/tokens";
+
+const here = dirname(fileURLToPath(import.meta.url));
+const wwwRoot = join(here, "..");
+const registryRoot = join(wwwRoot, "..", "..", "packages", "registry");
+const typesRoot = join(wwwRoot, "..", "..", "packages", "types", "src");
+const outDir = join(wwwRoot, "public", "r");
+
+/** Base URL used in registryDependencies; override for production deploys. */
+const REGISTRY_URL = process.env.REGISTRY_URL ?? "http://localhost:3000";
+
+/** npm packages a component may use → version ranges consumers get. */
+const KNOWN_DEPENDENCIES: Record<string, string> = {
+  "class-variance-authority": "class-variance-authority@^0.7.1",
+  "@radix-ui/react-dialog": "@radix-ui/react-dialog@^1.1.0",
+};
+
+interface RegistryFile {
+  path: string;
+  type: string;
+  target?: string;
+  content: string;
+}
+
+interface RegistryItem {
+  $schema: string;
+  name: string;
+  type: string;
+  title: string;
+  description: string;
+  dependencies?: string[];
+  registryDependencies?: string[];
+  files: RegistryFile[];
+  meta?: Record<string, unknown>;
+  cssVars?: { theme: Record<string, string>; light: Record<string, string>; dark: Record<string, string> };
+}
+
+function titleCase(kebab: string): string {
+  return kebab.split("-").map((w) => w[0]!.toUpperCase() + w.slice(1)).join(" ");
+}
+
+/** Rewrites monorepo import paths to the paths consumers actually have. */
+function rewriteImports(source: string): string {
+  return source
+    .replaceAll(/@\/registry\/([a-z0-9-]+)\/\1/g, "@/components/shopcn/$1")
+    .replaceAll("@/lib/commerce-types", "@/lib/commerce-types");
+}
+
+/** Detects cross-component imports → registry dependency URLs. */
+function crossComponentDeps(source: string): string[] {
+  return [...source.matchAll(/@\/registry\/([a-z0-9-]+)\//g)].map(
+    (m) => `${REGISTRY_URL}/r/${m[1]}.json`
+  );
+}
+
+/** Detects npm imports we know how to declare. */
+function npmDeps(source: string): string[] {
+  const deps = new Set<string>();
+  for (const [pkg, spec] of Object.entries(KNOWN_DEPENDENCIES)) {
+    if (source.includes(`from "${pkg}"`)) deps.add(spec);
+  }
+  return [...deps];
+}
+
+/** Single-file build of @shopcn/types for the registry:lib item. */
+function buildCommerceTypesSource(): string {
+  const order = ["money.ts", "product.ts", "cart.ts", "address.ts", "order.ts"];
+  const parts = order.map((f) => {
+    const src = readFileSync(join(typesRoot, f), "utf8");
+    // strip intra-package imports; the concatenated file is self-contained
+    return src.replace(/^import type .*?;\r?\n/gms, "");
+  });
+  return `/**\n * shopcn commerce types — generated single-file build of @shopcn/types.\n * Do not edit by hand; installed via the shopcn registry.\n */\n\n${parts.join("\n")}`;
+}
+
+function main() {
+  mkdirSync(outDir, { recursive: true });
+
+  const componentDirs = readdirSync(registryRoot, { withFileTypes: true })
+    .filter((d) => d.isDirectory() && existsSync(join(registryRoot, d.name, "context.json")))
+    .map((d) => d.name)
+    .sort();
+
+  const items: RegistryItem[] = [];
+
+  // --- registry:lib — commerce types --------------------------------
+  items.push({
+    $schema: "https://ui.shadcn.com/schema/registry-item.json",
+    name: "commerce-types",
+    type: "registry:lib",
+    title: "Commerce Types",
+    description:
+      "Data-agnostic TypeScript contracts every shopcn component consumes: Product, Variant, Price, Money, Cart, LineItem, Order, Address. Map any platform's payloads into these shapes.",
+    files: [
+      {
+        path: "lib/commerce-types.ts",
+        type: "registry:lib",
+        target: "lib/commerce-types.ts",
+        content: buildCommerceTypesSource(),
+      },
+    ],
+  });
+
+  // --- registry:theme — default shopcn theme ------------------------
+  const theme = defaultTheme();
+  items.push({
+    $schema: "https://ui.shadcn.com/schema/registry-item.json",
+    name: "theme-default",
+    type: "registry:theme",
+    title: "shopcn Default Theme",
+    description:
+      "Contrast-checked OKLCH theme generated from the default shopcn brand.json — includes commerce tokens (success, warning, price-sale) used by the components.",
+    cssVars: theme.cssVars,
+    files: [],
+  });
+
+  // --- components ----------------------------------------------------
+  for (const dir of componentDirs) {
+    const contextRaw = readFileSync(join(registryRoot, dir, "context.json"), "utf8");
+    const context = JSON.parse(contextRaw) as ComponentContext;
+    const problems = validateContext(context);
+    if (problems.length > 0 || context.name !== dir) {
+      throw new Error(`context.json invalid for "${dir}":\n- ${problems.join("\n- ")}`);
+    }
+
+    const source = readFileSync(join(registryRoot, dir, `${dir}.tsx`), "utf8");
+    const registryDependencies = [
+      `${REGISTRY_URL}/r/commerce-types.json`,
+      ...crossComponentDeps(source),
+    ];
+
+    items.push({
+      $schema: "https://ui.shadcn.com/schema/registry-item.json",
+      name: dir,
+      type: "registry:component",
+      title: titleCase(dir),
+      description: context.purpose,
+      dependencies: npmDeps(source),
+      registryDependencies,
+      files: [
+        {
+          path: `registry/${dir}/${dir}.tsx`,
+          type: "registry:component",
+          target: `components/shopcn/${dir}.tsx`,
+          content: rewriteImports(source),
+        },
+      ],
+      meta: { shopcn: { context } },
+    });
+  }
+
+  // --- write per-item files + index ----------------------------------
+  for (const item of items) {
+    writeFileSync(join(outDir, `${item.name}.json`), JSON.stringify(item, null, 2));
+  }
+
+  const index = {
+    $schema: "https://ui.shadcn.com/schema/registry.json",
+    name: "shopcn",
+    homepage: REGISTRY_URL,
+    items: items.map(({ name, type, title, description }) => ({
+      name,
+      type,
+      title,
+      description,
+      files: [],
+    })),
+  };
+  writeFileSync(join(outDir, "registry.json"), JSON.stringify(index, null, 2));
+
+  // --- theme css for the docs site itself ----------------------------
+  const css = `/* GENERATED by build-registry.ts — do not edit. */\n@import "tailwindcss";\n\n${toTailwindThemeBlock(
+    theme.cssVars
+  )}\n\n${toStylesheet(theme.cssVars)}\n`;
+  writeFileSync(join(wwwRoot, "app", "theme.css"), css);
+
+  console.log(
+    `registry: ${items.length} items → public/r (components: ${componentDirs.length}) + app/theme.css`
+  );
+}
+
+main();
