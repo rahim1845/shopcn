@@ -1,0 +1,14 @@
+{
+  "name": "@shopcn/types",
+  "version": "0.0.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "description": "Data-agnostic commerce types for shopcn: Product, Variant, Price, Money, Cart, LineItem, Order, Address.",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  }
+}

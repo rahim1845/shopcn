@@ -1,0 +1,23 @@
+# Build checklist
+
+Mirrors brief §9. Work ONLY on the next unchecked item unless the founder says
+otherwise. Tick an item only at its Definition of Done (brief §8).
+
+- [x] **0. Repo scaffold** — pnpm monorepo + CI (lint+types+tests) + shadcn registry/MCP research _(2026-07-12; CI defined but unverified on GitHub until a remote exists)_
+- [ ] **1. packages/types** — Product, Variant, Price, Money, Cart, LineItem, Order, Address
+- [ ] **2. packages/tokens** — brand.json → CSS vars, contrast-checked
+- [ ] **3. variant-selector** — full loop (research → context.json → build → test → validate → log); template for everything
+- [ ] **4. Remaining demo subset** — product-card → price → add-to-cart-button → cart-drawer
+- [ ] **5. Registry endpoints** + CLI install verified (`npx shadcn add` from hosted registry)
+- [ ] **6. MCP endpoint** — search / get-component / get-context
+- [ ] **7. demo-store page** _(blocked on founder: demo brand.json — brief §10)_
+- [ ] **8. www hero + 5 docs pages**
+- [ ] **9. Record 90-sec re-theme video**
+- [ ] **10. Phase 3 launch** _(founder action — escalate, never publish alone)_
+- [ ] **11. (gated on launch metrics) remaining 33 components** — cart → product display → checkout → discovery → post-purchase → trust
+- [ ] **12. Theme playground + full docs site**
+
+## Open items (brief §10 — founder)
+- [ ] Name "shopcn" collision check before launch
+- [ ] Validation notes → docs/research/interviews.md
+- [ ] demo-store brand.json (name, colors, vibe) before step 7
