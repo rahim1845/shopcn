@@ -19,11 +19,11 @@ variant-selector → product-card → price → add-to-cart-button → cart-draw
 
 ## Buying (6)
 - [x] variant-selector  ← BUILD FIRST (template for all others)
-- [ ] quantity-stepper
+- [x] quantity-stepper
 - [x] add-to-cart-button
-- [ ] buy-now-button
-- [ ] stock-indicator
-- [ ] wishlist-toggle
+- [x] buy-now-button
+- [x] stock-indicator
+- [x] wishlist-toggle
 
 ## Cart (5)
 - [x] cart-drawer

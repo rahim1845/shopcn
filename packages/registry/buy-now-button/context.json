@@ -1,0 +1,62 @@
+{
+  "specVersion": "0.1",
+  "name": "buy-now-button",
+  "purpose": "Skip-the-cart instant checkout CTA with the two rules that matter: always secondary to add-to-cart (one primary per buy box), and hard double-submit protection (the failure here is a double charge, not a duplicate cart line).",
+  "whenToUse": [
+    "Product pages next to add-to-cart-button for accelerated checkout",
+    "Single-item purchase flows (gift cards, tickets)",
+    "Repeat-purchase surfaces where the shopper already knows the product"
+  ],
+  "whenNotToUse": [
+    {
+      "situation": "The standard add-to-basket flow",
+      "useInstead": "add-to-cart-button"
+    },
+    {
+      "situation": "Wallet-branded accelerated payments (Apple Pay etc.)",
+      "useInstead": "express-checkout-buttons"
+    }
+  ],
+  "anatomy": [
+    { "part": "button", "role": "Native <button>, SECONDARY emphasis (outline) by default — add-to-cart owns the primary style" },
+    { "part": "label", "role": "'Buy now' → 'Preparing checkout…' while busy; text change, focus stays" },
+    { "part": "status region", "role": "role=status mirror for announcements and the inline error" }
+  ],
+  "states": {
+    "default": "Enabled when a purchasable variant is provided",
+    "disabled": "variant null: natively disabled",
+    "outOfStock": "Unpurchasable variant: natively disabled with 'Out of stock' text",
+    "busy": "onBuyNow pending: aria-disabled + activation guard; duplicate activations swallowed (double-charge protection)",
+    "error": "Rejected: inline message, button back to idle",
+    "loading": "aria-hidden skeleton"
+  },
+  "behavior": [
+    "Identical contract to add-to-cart-button (variant | null, async handler) so the pair wires to one variant-selector emission",
+    "On resolve the button simply returns to idle — the consumer navigates to checkout; no held success label",
+    "Busy state guards ALL activation paths (click, Enter, Space) — double submission here risks double charging",
+    "Never renders as a second primary: default styling is outline/secondary; consumers overriding this are working against the research",
+    "Rejected promise → inline error + announcement, button recovers"
+  ],
+  "dataContract": {
+    "consumes": ["Variant"],
+    "emits": ["onBuyNow(variant: Variant) => Promise<void> | void"]
+  },
+  "patterns": [
+    { "pattern": "W3C APG button pattern", "source": "https://www.w3.org/WAI/ARIA/apg/patterns/button/" },
+    { "pattern": "Checkout acceleration and CTA hierarchy", "source": "https://baymard.com/learn/checkout-flow-ux-optimization" },
+    { "pattern": "Buy-box conventions", "source": "https://vervaunt.com/ecommerce-cart-drawers-examples-technologies-ux-best-practices" }
+  ],
+  "antiPatterns": [
+    "Two competing primary CTAs in one buy box",
+    "No busy state → double taps → duplicate orders",
+    "Native-disabling mid-request (screen-reader focus dump)",
+    "Buy-now visible and enabled for out-of-stock variants"
+  ],
+  "a11y": [
+    "Native button; busy via aria-disabled + guard, focus preserved",
+    "role=status announces 'Preparing checkout' and errors",
+    "Never-actionable states use native disabled with text reasons",
+    "Focus-visible ring from the theme tokens"
+  ],
+  "pairsWith": ["add-to-cart-button", "variant-selector", "express-checkout-buttons", "stock-indicator"]
+}

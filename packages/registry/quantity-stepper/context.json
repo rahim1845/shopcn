@@ -1,0 +1,61 @@
+{
+  "specVersion": "0.1",
+  "name": "quantity-stepper",
+  "purpose": "APG-spinbutton quantity control with the bounds carts actually need: floors at the minimum instead of deleting, clamps to real stock, and never lets an impossible quantity through to checkout.",
+  "whenToUse": [
+    "Product pages next to add-to-cart",
+    "Cart surfaces needing direct-type quantity editing (line-item's −/+ covers simple cases)",
+    "Any bounded numeric quantity tied to stock"
+  ],
+  "whenNotToUse": [
+    {
+      "situation": "Simple per-line ±1 controls in cart rows",
+      "useInstead": "line-item"
+    },
+    {
+      "situation": "Choosing among discrete product options",
+      "useInstead": "variant-selector"
+    }
+  ],
+  "anatomy": [
+    { "part": "label", "role": "Visible 'Quantity' label associated with the field (labelHidden collapses it to sr-only)" },
+    { "part": "decrease/increase", "role": "Named −/+ buttons; aria-disabled at the bounds" },
+    { "part": "field", "role": "role=spinbutton text input (inputmode=numeric) with aria-valuenow/min/max; typing commits on blur or Enter" }
+  ],
+  "states": {
+    "default": "Value within bounds; both buttons active",
+    "atMin": "Decrease aria-disabled; ArrowDown/typing cannot go below min",
+    "atMax": "Increase aria-disabled at the stock ceiling; out-of-range typed values clamp back",
+    "disabled": "Whole control natively disabled (no purchasable variant yet)",
+    "loading": "aria-hidden skeleton"
+  },
+  "behavior": [
+    "Controlled: value + onChange(next) — quantity is cart/PDP state, never component state (an internal draft exists only while typing)",
+    "min defaults to 1; max comes from quantityAvailable when the consumer passes it — the stepper is where stock ceilings are enforced client-side",
+    "Typed input commits on blur/Enter: non-numeric reverts, out-of-range clamps to the nearest bound",
+    "ArrowUp/ArrowDown step by 1; Home/End jump to min/max (APG spinbutton keys)",
+    "Buttons at their bound are aria-disabled (focusable, announced) — not removed or natively disabled",
+    "onChange only fires with a valid in-bounds integer"
+  ],
+  "dataContract": {
+    "consumes": ["Variant"],
+    "emits": ["onChange(quantity: number)"]
+  },
+  "patterns": [
+    { "pattern": "W3C APG spinbutton pattern", "source": "https://www.w3.org/WAI/ARIA/apg/patterns/spinbutton/" },
+    { "pattern": "Quantity limits and cart editing", "source": "https://baymard.com/learn/checkout-flow-ux-optimization" }
+  ],
+  "antiPatterns": [
+    "input[type=number] with accidental scroll-to-change and locale quirks",
+    "Unlabeled icon-only −/+ buttons",
+    "Allowing 0/empty and silently removing the line",
+    "No max clamp, failing at checkout with 'only 3 available'"
+  ],
+  "a11y": [
+    "role=spinbutton with aria-valuenow/aria-valuemin/aria-valuemax kept in sync",
+    "Visible label associated to the field; buttons named 'Decrease/Increase quantity'",
+    "ArrowUp/Down/Home/End per APG; typing allowed with inputmode=numeric",
+    "Bound buttons use aria-disabled (focusable) — state announced, focus preserved"
+  ],
+  "pairsWith": ["add-to-cart-button", "variant-selector", "line-item", "stock-indicator"]
+}

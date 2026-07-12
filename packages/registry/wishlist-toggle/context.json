@@ -1,0 +1,62 @@
+{
+  "specVersion": "0.1",
+  "name": "wishlist-toggle",
+  "purpose": "Save-for-later toggle done as a real APG toggle button — stable accessible name, aria-pressed state, optimistic flip with honest failure recovery.",
+  "whenToUse": [
+    "Product pages next to the buy box",
+    "Beside (never inside) product cards in grids",
+    "Any save/favorite affordance for a product"
+  ],
+  "whenNotToUse": [
+    {
+      "situation": "Inside product-card's stretched link — nested interactive elements are invalid",
+      "useInstead": "product-card"
+    },
+    {
+      "situation": "Compare/multi-select flows",
+      "useInstead": "filter-panel"
+    }
+  ],
+  "anatomy": [
+    { "part": "button", "role": "Native toggle button with aria-pressed; accessible name stays 'Save {product}' in BOTH states" },
+    { "part": "heart icon", "role": "Inline SVG, outline vs filled by pressed state; aria-hidden" },
+    { "part": "label", "role": "Optional visible 'Save'/'Saved' text (showLabel); icon-only keeps the aria-label" },
+    { "part": "status region", "role": "Polite announcements: 'Saved' / 'Removed from saved' / failure message" }
+  ],
+  "states": {
+    "default": "Not saved: outline heart, aria-pressed=false",
+    "saved": "aria-pressed=true, filled heart",
+    "busy": "Optimistic flip already shown; a failure reverts the state and announces it",
+    "disabled": "Natively disabled (e.g. product unavailable for saving)",
+    "loading": "aria-hidden skeleton"
+  },
+  "behavior": [
+    "Controlled: `saved` + onToggle(nextSaved) — wishlist membership is store state",
+    "Optimistic UX contract: consumers flip `saved` immediately and revert on failure; the component announces whatever state it's given plus the failureMessage when passed",
+    "The accessible NAME never changes with state — aria-pressed carries the state; a flipping name + pressed state double-signals and confuses screen readers",
+    "Icon is decorative; meaning lives in name + pressed + announcements",
+    "Standalone control — never nested inside a card's link"
+  ],
+  "dataContract": {
+    "consumes": ["Product"],
+    "emits": ["onToggle(saved: boolean)"]
+  },
+  "patterns": [
+    { "pattern": "W3C APG button pattern (toggle buttons)", "source": "https://www.w3.org/WAI/ARIA/apg/patterns/button/" },
+    { "pattern": "Wishlist and favorites UX", "source": "https://www.nngroup.com/articles/wish-list/" },
+    { "pattern": "WCAG use of color", "source": "https://www.w3.org/WAI/WCAG21/Understanding/use-of-color.html" }
+  ],
+  "antiPatterns": [
+    "Heart buttons nested inside product links",
+    "Accessible name flipping with state while aria-pressed also flips (double signal)",
+    "Silent failure after an optimistic flip",
+    "Fill-color-only state with no pressed semantics"
+  ],
+  "a11y": [
+    "button with aria-pressed; stable name 'Save {product title}'",
+    "SVG aria-hidden; visible label optional",
+    "role=status announces saved/removed/failure politely",
+    "Focus-visible ring; disabled only when truly never-actionable"
+  ],
+  "pairsWith": ["product-card", "add-to-cart-button", "product-grid"]
+}

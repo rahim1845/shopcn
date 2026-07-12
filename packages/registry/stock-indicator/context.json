@@ -1,0 +1,62 @@
+{
+  "specVersion": "0.1",
+  "name": "stock-indicator",
+  "purpose": "Honest availability messaging — in stock, low stock with REAL counts only, out of stock, backorder, preorder — announced when it changes and never conveyed by color alone.",
+  "whenToUse": [
+    "Product pages near variant-selector/add-to-cart, driven by the selected variant",
+    "Quick-shop overlays and anywhere availability affects the purchase decision",
+    "Backorder/preorder situations that need expected-date messaging"
+  ],
+  "whenNotToUse": [
+    {
+      "situation": "Merchandising chips like 'New' or '-30%'",
+      "useInstead": "product-badge"
+    },
+    {
+      "situation": "Disabling the purchase action itself",
+      "useInstead": "add-to-cart-button"
+    }
+  ],
+  "anatomy": [
+    { "part": "dot", "role": "aria-hidden colored dot from the status's token (success/warning/muted)" },
+    { "part": "text", "role": "The status message — the actual carrier of meaning" },
+    { "part": "detail", "role": "Optional count ('Only 3 left') or expected date for backorder/preorder" }
+  ],
+  "states": {
+    "default": "inStock: success token + 'In stock'",
+    "lowStock": "warning token + 'Only N left' where N is REAL quantityAvailable data — the component never fabricates counts",
+    "outOfStock": "muted (not alarm-red) + 'Out of stock'",
+    "backorder": "informational + 'Available on backorder' (+ date when given)",
+    "preorder": "informational + 'Available for preorder' (+ date when given)",
+    "loading": "aria-hidden skeleton"
+  },
+  "behavior": [
+    "Derives status from a Variant (availableForSale + stockStatus + quantityAvailable) or accepts explicit status/quantity props; variant prop wins",
+    "Counts render ONLY when quantityAvailable is present in the data — fabricated scarcity is a dark pattern (and illegal in some markets); the docs say so explicitly",
+    "Wrapped in role=status so selection-driven changes are announced politely",
+    "Out-of-stock renders muted, not destructive red — unavailability is information, not an error",
+    "Expected dates (backorder/preorder) are ISO strings formatted per locale"
+  ],
+  "dataContract": {
+    "consumes": ["Variant", "StockStatus"],
+    "emits": []
+  },
+  "patterns": [
+    { "pattern": "Scarcity messaging ethics", "source": "https://www.nngroup.com/articles/scarcity-principle-ux/" },
+    { "pattern": "Availability display conventions", "source": "https://baymard.com/blog/current-state-ecommerce-product-page-ux" },
+    { "pattern": "WCAG use of color", "source": "https://www.w3.org/WAI/WCAG21/Understanding/use-of-color.html" }
+  ],
+  "antiPatterns": [
+    "Fabricated 'only 2 left!' counters with no data behind them",
+    "Color-only dots with no text",
+    "Out-of-stock styled as a red error",
+    "Stock message contradicting the add-to-cart button's state"
+  ],
+  "a11y": [
+    "role=status polite wrapper — variant changes announce the new availability",
+    "Dot is aria-hidden; text carries all meaning",
+    "Token colors come from the AA-audited theme",
+    "Dates in <time> elements with machine-readable dateTime"
+  ],
+  "pairsWith": ["variant-selector", "add-to-cart-button", "quantity-stepper", "product-badge"]
+}
