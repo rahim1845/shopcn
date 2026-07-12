@@ -4,6 +4,39 @@ Newest entries first. Every session appends: did / why / result / half-finished.
 
 ---
 
+## 2026-07-12 — Step 3: variant-selector (Claude Code)
+
+**Did** — Full per-component loop, establishing the template:
+- Research → docs/research/components/variant-selector.md (APG spec fetched
+  directly; store patterns via public teardowns — noted method honestly).
+- context.json (schema v0) → component implements it literally.
+- Registry package tooling: vitest+jsdom+RTL+user-event+jest-axe, `@/lib`
+  aliases matching consumer projects, shared fixtures exercising awkward
+  cases (OOS combos, fully-OOS value, long names, 0 reviews).
+- **Schema gate**: lib/context-schema.ts validator + test that walks every
+  component folder — context.json valid + name matches + tsx/test/demo files
+  exist. This enforces the DoD automatically forever.
+- variant-selector: APG radiogroup per axis, roving tabindex, arrow-select
+  skipping unavailable (focus still reaches them → SR hears the reason),
+  RTL arrow flip, show-don't-hide with distinguished reasons (OOS vs
+  combination), never auto-corrects selection (emits null), loading
+  skeletons, swatch support (always with text). 22 registry tests green
+  incl. axe zero-violations on 4 states + full keyboard path.
+
+**Decisions**
+- Unavailable chips = aria-disabled + focusable (NOT native disabled): a
+  natively disabled control vanishes from keyboard/SR — recreating the
+  "hidden option" failure. Radix RadioGroup can't express this, so the
+  radiogroup is hand-rolled per APG. Documented as deliberate in research +
+  context.json (not a §2 violation: no shadcn primitive models this).
+- Components import types from "@/lib/commerce-types" (registry:lib item at
+  install time; monorepo alias internally).
+- eslint-plugin-react-hooks added to lint gates.
+
+**Result** — Step 3 done; template proven. **Next** — step 4 subset.
+
+---
+
 ## 2026-07-12 — Step 2: packages/tokens (Claude Code)
 
 **Did** — `@shopcn/tokens`: brand.json validation (hostile-input safe, incl.

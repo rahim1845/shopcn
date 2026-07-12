@@ -1,0 +1,74 @@
+{
+  "specVersion": "0.1",
+  "name": "variant-selector",
+  "purpose": "Lets a shopper pick a purchasable combination of product options (size, color, …) while always seeing what is and isn't available. Encodes the single biggest product-page failure — confusing option selection — into a safe default.",
+  "whenToUse": [
+    "Product pages for any product with more than one variant",
+    "Quick-shop overlays and cart upsell panels where the shopper must pick options before add-to-cart",
+    "Each option axis has roughly 2–10 values that benefit from being visible at once"
+  ],
+  "whenNotToUse": [
+    {
+      "situation": "Single-variant products — there is nothing to choose",
+      "useInstead": "add-to-cart-button"
+    },
+    {
+      "situation": "An option axis with many values (10+, e.g. 40 shoe sizes) where a chip grid becomes noise",
+      "useInstead": "sort-dropdown"
+    },
+    {
+      "situation": "Options that change price/configuration dramatically and deserve comparison (storage tiers, subscription plans)",
+      "useInstead": "category-card"
+    }
+  ],
+  "anatomy": [
+    { "part": "axis group", "role": "One radiogroup per product option (Color, Size, …); groups stack vertically" },
+    { "part": "axis label", "role": "Option name plus the currently selected value as text (never swatch-only) — labels the radiogroup" },
+    { "part": "value chip", "role": "role=radio button for one option value; selectable, focusable, shows selected ring" },
+    { "part": "swatch dot", "role": "Optional color preview inside a chip when swatchColors provides one; always accompanied by the value text" },
+    { "part": "unavailable chip", "role": "Visible, focusable, aria-disabled chip with strike styling for out-of-stock or impossible combinations" },
+    { "part": "availability note", "role": "Screen-reader text (aria-describedby) and visual hint explaining WHY a chip is unavailable" },
+    { "part": "combination warning", "role": "Inline status line shown when the current selection resolves to no purchasable variant" }
+  ],
+  "states": {
+    "default": "All axes rendered, nothing selected (or defaultVariantId preselected); first enabled chip of each axis is the keyboard entry point",
+    "selected": "Chip shows ring + filled style; axis label echoes the value; other axes' availability re-filters immediately",
+    "unavailableCombination": "Chips that cannot form a purchasable variant with the CURRENT other-axis selections are aria-disabled with explanation 'Unavailable with current selection'; if the full selection resolves to no variant, the combination warning appears and onVariantChange emits null — selection is never auto-corrected",
+    "outOfStock": "Values whose every variant is out of stock are aria-disabled with explanation 'Out of stock' and strike styling; they are never hidden",
+    "loading": "Skeleton chips (aria-hidden) with the axis structure preserved; the group is inert and labeled busy"
+  },
+  "behavior": [
+    "Selecting a value on one axis live-filters availability on every OTHER axis; the shopper's existing selections are never changed automatically",
+    "Unavailable values are shown disabled with a reason — never hidden (hiding availability is the top documented variant-selection failure)",
+    "Out-of-stock ('Out of stock') and impossible-combination ('Unavailable with current selection') reasons are distinguished, visually and for screen readers",
+    "Clicking or pressing Space on an unavailable chip does not select it; focus still reaches it so the explanation is discoverable",
+    "When every axis has a value and they resolve to a purchasable variant, onVariantChange(variant, selectedOptions) fires; when they resolve to nothing, onVariantChange(null, selectedOptions) fires so paired components (add-to-cart-button) can disable",
+    "Arrow-key selection skips unavailable chips (selection can never land on an impossible state); arrow navigation wraps at both ends",
+    "The selected value is always echoed as text next to the axis label — swatches alone never carry meaning"
+  ],
+  "dataContract": {
+    "consumes": ["Product", "Variant", "SelectedOption"],
+    "emits": ["onVariantChange(variant: Variant | null, selectedOptions: SelectedOption[])"]
+  },
+  "patterns": [
+    { "pattern": "W3C APG Radio Group — roles, roving tabindex, arrow-key model", "source": "https://www.w3.org/WAI/ARIA/apg/patterns/radio/" },
+    { "pattern": "Show-don't-hide unavailable variations; visible chips over dropdowns", "source": "https://baymard.com/blog/current-state-ecommerce-product-page-ux" },
+    { "pattern": "Variation-aware imagery and selection clarity", "source": "https://baymard.com/blog/color-and-variation-searches" }
+  ],
+  "antiPatterns": [
+    "Hiding out-of-stock values from the axis (shopper invests effort, then discovers unavailability)",
+    "Auto-switching the shopper's selection on another axis to force a valid combination",
+    "Swatch-only color selection with no text label",
+    "Native disabled attribute on unavailable chips — removes them from the keyboard/screen-reader experience entirely",
+    "Dropdowns for small value sets, hiding availability behind a click"
+  ],
+  "a11y": [
+    "One role=radiogroup per option axis, labeled via aria-labelledby pointing at the visible axis label",
+    "Chips are role=radio with aria-checked; roving tabindex (selected chip, else first enabled chip, is the single tab stop per group)",
+    "ArrowRight/ArrowDown select the next available chip, ArrowLeft/ArrowUp the previous, wrapping at both ends; Left/Right are direction-flipped under dir=rtl",
+    "Unavailable chips: aria-disabled=true, still focusable via arrows, aria-describedby names the reason; they are excluded from arrow SELECTION but not from focus traversal",
+    "Combination warning is role=status (polite live region) so resolution failures are announced",
+    "Loading skeletons are aria-hidden inside a group marked aria-busy"
+  ],
+  "pairsWith": ["add-to-cart-button", "stock-indicator", "price", "product-gallery", "quantity-stepper"]
+}
