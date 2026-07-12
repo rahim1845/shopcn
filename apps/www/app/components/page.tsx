@@ -9,7 +9,7 @@ export default function ComponentsIndex() {
     .filter((item) => item?.meta?.shopcn?.context);
 
   return (
-    <main className="mx-auto max-w-3xl space-y-8 px-6 py-12">
+    <main className="max-w-3xl space-y-8 py-8 md:py-10">
       <header className="space-y-2">
         <h1 className="text-3xl font-semibold tracking-tight">Components</h1>
         <p className="text-muted-foreground">

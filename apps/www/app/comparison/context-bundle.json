@@ -1,0 +1,318 @@
+{
+ "variant-selector": {
+  "specVersion": "0.1",
+  "name": "variant-selector",
+  "purpose": "Lets a shopper pick a purchasable combination of product options (size, color, \u00e2\u20ac\u00a6) while always seeing what is and isn't available. Encodes the single biggest product-page failure \u00e2\u20ac\u201d confusing option selection \u00e2\u20ac\u201d into a safe default.",
+  "whenToUse": [
+   "Product pages for any product with more than one variant",
+   "Quick-shop overlays and cart upsell panels where the shopper must pick options before add-to-cart",
+   "Each option axis has roughly 2\u00e2\u20ac\u201c10 values that benefit from being visible at once"
+  ],
+  "whenNotToUse": [
+   {
+    "situation": "Single-variant products \u00e2\u20ac\u201d there is nothing to choose",
+    "useInstead": "add-to-cart-button"
+   },
+   {
+    "situation": "An option axis with many values (10+, e.g. 40 shoe sizes) where a chip grid becomes noise",
+    "useInstead": "sort-dropdown"
+   },
+   {
+    "situation": "Options that change price/configuration dramatically and deserve comparison (storage tiers, subscription plans)",
+    "useInstead": "category-card"
+   }
+  ],
+  "anatomy": [
+   {
+    "part": "axis group",
+    "role": "One radiogroup per product option (Color, Size, \u00e2\u20ac\u00a6); groups stack vertically"
+   },
+   {
+    "part": "axis label",
+    "role": "Option name plus the currently selected value as text (never swatch-only) \u00e2\u20ac\u201d labels the radiogroup"
+   },
+   {
+    "part": "value chip",
+    "role": "role=radio button for one option value; selectable, focusable, shows selected ring"
+   },
+   {
+    "part": "swatch dot",
+    "role": "Optional color preview inside a chip when swatchColors provides one; always accompanied by the value text"
+   },
+   {
+    "part": "unavailable chip",
+    "role": "Visible, focusable, aria-disabled chip with strike styling for out-of-stock or impossible combinations"
+   },
+   {
+    "part": "availability note",
+    "role": "Screen-reader text (aria-describedby) and visual hint explaining WHY a chip is unavailable"
+   },
+   {
+    "part": "combination warning",
+    "role": "Inline status line shown when the current selection resolves to no purchasable variant"
+   }
+  ],
+  "states": {
+   "default": "All axes rendered, nothing selected (or defaultVariantId preselected); first enabled chip of each axis is the keyboard entry point",
+   "selected": "Chip shows ring + filled style; axis label echoes the value; other axes' availability re-filters immediately",
+   "unavailableCombination": "Chips that cannot form a purchasable variant with the CURRENT other-axis selections are aria-disabled with explanation 'Unavailable with current selection'; if the full selection resolves to no variant, the combination warning appears and onVariantChange emits null \u00e2\u20ac\u201d selection is never auto-corrected",
+   "outOfStock": "Values whose every variant is out of stock are aria-disabled with explanation 'Out of stock' and strike styling; they are never hidden",
+   "loading": "Skeleton chips (aria-hidden) with the axis structure preserved; the group is inert and labeled busy"
+  },
+  "behavior": [
+   "Selecting a value on one axis live-filters availability on every OTHER axis; the shopper's existing selections are never changed automatically",
+   "Unavailable values are shown disabled with a reason \u00e2\u20ac\u201d never hidden (hiding availability is the top documented variant-selection failure)",
+   "Out-of-stock ('Out of stock') and impossible-combination ('Unavailable with current selection') reasons are distinguished, visually and for screen readers",
+   "Clicking or pressing Space on an unavailable chip does not select it; focus still reaches it so the explanation is discoverable",
+   "When every axis has a value and they resolve to a purchasable variant, onVariantChange(variant, selectedOptions) fires; when they resolve to nothing, onVariantChange(null, selectedOptions) fires so paired components (add-to-cart-button) can disable",
+   "Arrow-key selection skips unavailable chips (selection can never land on an impossible state); arrow navigation wraps at both ends",
+   "The selected value is always echoed as text next to the axis label \u00e2\u20ac\u201d swatches alone never carry meaning"
+  ],
+  "dataContract": {
+   "consumes": [
+    "Product",
+    "Variant",
+    "SelectedOption"
+   ],
+   "emits": [
+    "onVariantChange(variant: Variant | null, selectedOptions: SelectedOption[])"
+   ]
+  },
+  "patterns": [
+   {
+    "pattern": "W3C APG Radio Group \u00e2\u20ac\u201d roles, roving tabindex, arrow-key model",
+    "source": "https://www.w3.org/WAI/ARIA/apg/patterns/radio/"
+   },
+   {
+    "pattern": "Show-don't-hide unavailable variations; visible chips over dropdowns",
+    "source": "https://baymard.com/blog/current-state-ecommerce-product-page-ux"
+   },
+   {
+    "pattern": "Variation-aware imagery and selection clarity",
+    "source": "https://baymard.com/blog/color-and-variation-searches"
+   }
+  ],
+  "antiPatterns": [
+   "Hiding out-of-stock values from the axis (shopper invests effort, then discovers unavailability)",
+   "Auto-switching the shopper's selection on another axis to force a valid combination",
+   "Swatch-only color selection with no text label",
+   "Native disabled attribute on unavailable chips \u00e2\u20ac\u201d removes them from the keyboard/screen-reader experience entirely",
+   "Dropdowns for small value sets, hiding availability behind a click"
+  ],
+  "a11y": [
+   "One role=radiogroup per option axis, labeled via aria-labelledby pointing at the visible axis label",
+   "Chips are role=radio with aria-checked; roving tabindex (selected chip, else first enabled chip, is the single tab stop per group)",
+   "ArrowRight/ArrowDown select the next available chip, ArrowLeft/ArrowUp the previous, wrapping at both ends; Left/Right are direction-flipped under dir=rtl",
+   "Unavailable chips: aria-disabled=true, still focusable via arrows, aria-describedby names the reason; they are excluded from arrow SELECTION but not from focus traversal",
+   "Combination warning is role=status (polite live region) so resolution failures are announced",
+   "Loading skeletons are aria-hidden inside a group marked aria-busy"
+  ],
+  "pairsWith": [
+   "add-to-cart-button",
+   "stock-indicator",
+   "price",
+   "product-gallery",
+   "quantity-stepper"
+  ]
+ },
+ "price": {
+  "specVersion": "0.1",
+  "name": "price",
+  "purpose": "Renders product and cart money correctly in every locale and accessibly in every sale state \u00e2\u20ac\u201d the one place price formatting and 'was/now' semantics are implemented, so no store re-guesses them.",
+  "whenToUse": [
+   "Anywhere a Money, Price, or PriceRange value is shown: product cards, product pages, line items, order summaries",
+   "Sale pricing that must communicate both the current and original price",
+   "Variant price ranges on listings ('From $29', '$29 \u00e2\u20ac\u201c $49')"
+  ],
+  "whenNotToUse": [
+   {
+    "situation": "Cost rows that may legitimately be 'not yet calculated' (shipping, tax) \u00e2\u20ac\u201d absent Money needs a pending message, not a price",
+    "useInstead": "order-summary"
+   },
+   {
+    "situation": "Editable amounts (gift card value input, pay-what-you-want)",
+    "useInstead": "quantity-stepper"
+   }
+  ],
+  "anatomy": [
+   {
+    "part": "current",
+    "role": "The price to pay now, Intl-formatted; carries the sale token color when discounted"
+   },
+   {
+    "part": "original",
+    "role": "Struck (<s>) pre-discount price with a visually-hidden 'Original price:' prefix"
+   },
+   {
+    "part": "sr labels",
+    "role": "Visually hidden 'Current price:' / 'Original price:' prefixes so screen readers never hear two bare numbers"
+   },
+   {
+    "part": "range",
+    "role": "Min\u00e2\u20ac\u201cmax presentation for PriceRange values ('From X' or 'X \u00e2\u20ac\u201c Y')"
+   },
+   {
+    "part": "unit price",
+    "role": "Optional per-measure suffix ('\u00e2\u201a\u00ac2.50 / 100 ml') for regulated markets"
+   }
+  ],
+  "states": {
+   "default": "Single current price, locale-formatted",
+   "sale": "Current price (sale color + labeled) next to struck original; only when compareAt > current \u00e2\u20ac\u201d equal or lower compareAt is treated as a data error and ignored",
+   "range": "PriceRange rendered as 'From X' (short variant) or 'X \u00e2\u20ac\u201c Y' (full variant); collapses to a single price when min equals max",
+   "unitPriced": "Current price with per-unit suffix",
+   "loading": "Skeleton bar, aria-hidden \u00e2\u20ac\u201d never a fake $0.00"
+  },
+  "behavior": [
+   "All formatting goes through Intl.NumberFormat with an explicit locale and the Money currencyCode \u00e2\u20ac\u201d never string concatenation; minor units are converted using the currency's own fraction digits (JPY has none)",
+   "Sale state renders ONLY when compareAt.amount > current.amount in the same currency; otherwise the component silently renders the current price alone",
+   "Sale color always travels with the strike semantics and text labels \u00e2\u20ac\u201d color is never the only signal",
+   "Ranges collapse to a single formatted price when min equals max",
+   "Unknown or invalid currency codes fall back to code-prefixed formatting rather than throwing in render"
+  ],
+  "dataContract": {
+   "consumes": [
+    "Money",
+    "Price",
+    "PriceRange"
+   ],
+   "emits": []
+  },
+  "patterns": [
+   {
+    "pattern": "Accessible sale prices: labels + semantic strikethrough",
+    "source": "https://accessicart.com/accessible-sale-prices/"
+   },
+   {
+    "pattern": "Strikethrough is not announced \u00e2\u20ac\u201d use <s>/<del> plus hidden text",
+    "source": "https://www.webaxe.org/strikethrough-html-accessibility/"
+   },
+   {
+    "pattern": "Price vocalization guidance",
+    "source": "https://a11y-guidelines.orange.com/en/articles/price-vocalization/"
+   }
+  ],
+  "antiPatterns": [
+   "Strikethrough-only sale price with no screen-reader labels (two bare numbers)",
+   "Hand-concatenated currency symbols ('$' + amount) \u00e2\u20ac\u201d wrong in most non-US locales and RTL",
+   "Sale price distinguished by color alone",
+   "Rendering $0.00 while price data loads",
+   "Showing a struck 'original' price that is lower than the current price"
+  ],
+  "a11y": [
+   "Original price wrapped in <s> with a visually-hidden 'Original price:' prefix; current price prefixed with hidden 'Current price:' in sale state",
+   "Formatting via Intl respects locale digit order and RTL; component adds no direction overrides",
+   "Sale styling uses the --price-sale token plus strike + labels, satisfying WCAG 1.4.1 (use of color)",
+   "Loading skeleton is aria-hidden with no announced value"
+  ],
+  "pairsWith": [
+   "product-card",
+   "variant-selector",
+   "line-item",
+   "order-summary",
+   "add-to-cart-button"
+  ]
+ },
+ "add-to-cart-button": {
+  "specVersion": "0.1",
+  "name": "add-to-cart-button",
+  "purpose": "The primary purchase CTA with correct async feedback baked in \u00e2\u20ac\u201d prevents the documented failures of silent adds (duplicate lines, doubt) and of focus-destroying disabled states during the request.",
+  "whenToUse": [
+   "Product pages and quick-shop panels, paired with variant-selector",
+   "Anywhere an item can be added to the cart asynchronously",
+   "Single-variant products (pass the only variant; no selector needed)"
+  ],
+  "whenNotToUse": [
+   {
+    "situation": "Skip-the-cart instant purchase flows",
+    "useInstead": "buy-now-button"
+   },
+   {
+    "situation": "Changing the quantity of a line already in the cart",
+    "useInstead": "quantity-stepper"
+   },
+   {
+    "situation": "Wallet/express flows (Apple Pay, Shop Pay)",
+    "useInstead": "express-checkout-buttons"
+   }
+  ],
+  "anatomy": [
+   {
+    "part": "button",
+    "role": "Native <button>; the page's highest-emphasis CTA (primary token)"
+   },
+   {
+    "part": "label",
+    "role": "State-driven text: 'Add to cart' / 'Adding\u00e2\u20ac\u00a6' / 'Added' / 'Out of stock' \u00e2\u20ac\u201d text changes, focus does not move"
+   },
+   {
+    "part": "status region",
+    "role": "role=status polite live region mirroring state changes for screen readers"
+   },
+   {
+    "part": "error note",
+    "role": "Inline failure message when the add rejects; button returns to idle"
+   }
+  ],
+  "states": {
+   "default": "Enabled 'Add to cart' when a purchasable variant is provided",
+   "disabled": "No variant resolved yet (variant is null): natively disabled with 'Add to cart' label \u00e2\u20ac\u201d paired selector drives this",
+   "outOfStock": "Variant provided but not purchasable: natively disabled, label 'Out of stock' (text, not just style)",
+   "busy": "onAdd promise pending: aria-disabled (focus preserved), label 'Adding\u00e2\u20ac\u00a6', duplicate clicks ignored",
+   "success": "Promise resolved: label 'Added' for ~2s, then back to default; announced via the status region",
+   "error": "Promise rejected: inline error message + announcement; button re-enabled at idle",
+   "loading": "Product data still streaming: skeleton bar, aria-hidden"
+  },
+  "behavior": [
+   "Takes `variant: Variant | null` \u00e2\u20ac\u201d wire directly to variant-selector's onVariantChange emission",
+   "While busy, the button uses aria-disabled and swallows activation instead of native disabled \u00e2\u20ac\u201d disabling a focused control dumps screen-reader focus to the body and loses the announcement",
+   "Never-actionable states (no variant, out of stock) DO use native disabled \u00e2\u20ac\u201d there is nothing to preserve focus for",
+   "Every state transition is mirrored in a polite live region ('Adding to cart', 'Added to cart', error text)",
+   "Success state auto-reverts after ~2s so repeat adds are obvious; timer is cleaned up on unmount",
+   "A rejected onAdd shows the error inline and re-enables \u00e2\u20ac\u201d the shopper is never left on a dead 'Adding\u00e2\u20ac\u00a6'"
+  ],
+  "dataContract": {
+   "consumes": [
+    "Variant"
+   ],
+   "emits": [
+    "onAdd(variant: Variant) => Promise<void> | void"
+   ]
+  },
+  "patterns": [
+   {
+    "pattern": "W3C APG button pattern",
+    "source": "https://www.w3.org/WAI/ARIA/apg/patterns/button/"
+   },
+   {
+    "pattern": "Add-to-cart feedback expectations, drawer-open confirmation",
+    "source": "https://vervaunt.com/ecommerce-cart-drawers-examples-technologies-ux-best-practices"
+   },
+   {
+    "pattern": "Product page CTA conventions (public summary)",
+    "source": "https://baymard.com/blog/current-state-ecommerce-product-page-ux"
+   }
+  ],
+  "antiPatterns": [
+   "No feedback after activation \u00e2\u20ac\u201d users re-add items or doubt the action",
+   "Natively disabling the button mid-request, destroying screen-reader focus",
+   "Allowing activation with no variant resolved, then failing with a toast afterward",
+   "Success conveyed only by a color flash",
+   "Leaving the button stuck on 'Adding\u00e2\u20ac\u00a6' after a failed request"
+  ],
+  "a11y": [
+   "Native <button type=\"button\"> \u00e2\u20ac\u201d no role gymnastics",
+   "Busy uses aria-disabled + activation guard; focus and announcement continuity preserved",
+   "role=status polite live region announces adding/added/error transitions",
+   "Out-of-stock is conveyed as label text, not styling alone",
+   "Skeleton loading state is aria-hidden"
+  ],
+  "pairsWith": [
+   "variant-selector",
+   "quantity-stepper",
+   "cart-drawer",
+   "price",
+   "stock-indicator"
+  ]
+ }
+}

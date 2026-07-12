@@ -49,7 +49,7 @@ export default async function ComponentPage({
   if (!item || !context) notFound();
 
   return (
-    <main className="mx-auto max-w-3xl space-y-10 px-6 py-12">
+    <main className="max-w-3xl space-y-10 py-8 md:py-10">
       <nav className="text-sm text-muted-foreground">
         <Link href="/components" className="hover:text-foreground">
           Components

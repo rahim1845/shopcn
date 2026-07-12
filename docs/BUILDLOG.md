@@ -4,6 +4,34 @@ Newest entries first. Every session appends: did / why / result / half-finished.
 
 ---
 
+## 2026-07-12 — One-site consolidation + detailed browser test pass (Claude Code)
+
+**Founder direction:** everything on ONE site like ui.shadcn.com (no second
+server). **Did:** demo store moved to /demo inside apps/www with a scoped
+`.demo-theme` generated from app/demo/brand.json (AA-audited; the drawer's
+portal gets the class explicitly so it themes outside the subtree);
+site-wide sticky nav (shopcn / Components / Demo store / registry.json);
+apps/demo-store deleted; launch.json = one server (www:3000). This is a
+founder-approved deviation from §3's separate demo-store app — logged.
+
+**Detailed browser test pass (everything live on localhost:3000):**
+- Every state of all 5 component demos exercised in the real browser
+  (variant-selector 5 states + emission; price 5; add-to-cart 6 incl.
+  error-recovery; product-card 6 incl. line-clamp; cart-drawer 4 + events)
+- /demo purchase flow: select → sale price labels → busy → drawer (themed,
+  portaled) → qty event → Esc close
+- Endpoints re-verified (registry.json, /r/*, MCP search over HTTP)
+- Keyboard: ArrowRight roving selection verified in real browser
+- Responsive: no horizontal overflow at 375px on /, /components, docs, /demo
+- 122 tests green; prod build clean (10 static pages)
+- One false alarm: add-to-cart error state "stuck" — was test-script racing
+  the demo remount; isolated retest passed (error message + recovery OK)
+
+**Next** — kill-criterion-2 side-by-side (two isolated agents, one with
+context.json, one without) → /comparison page for founder judgment.
+
+---
+
 ## 2026-07-12 — Security pass + session wrap (Claude Code)
 
 **Security pass**
