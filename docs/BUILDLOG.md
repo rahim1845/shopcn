@@ -4,6 +4,35 @@ Newest entries first. Every session appends: did / why / result / half-finished.
 
 ---
 
+## 2026-07-13 — shadcn-style docs shell + kill-criterion-2 comparison (Claude Code)
+
+**Docs shell** — per founder screenshot: sticky left sidebar (Sections +
+Components with active highlighting) beside the content pane, exactly the
+ui.shadcn.com docs pattern; stacks below md, no overflow at 375px.
+
+**Kill criterion 2 (§8) — comparison built and recorded at /comparison.**
+Method: two ISOLATED agents, identical brief and product data (sale variant,
+OOS combination, fully-OOS color); agent B additionally got the context.json
+files for variant-selector/price/add-to-cart-button. Artifacts mounted
+VERBATIM (lint-exempted as evidence; both typecheck). Probed live:
+
+| Failure point | A (plain) | B (context) |
+|---|---|---|
+| Fully-OOS color | plain clickable button, no reason | aria-disabled + describedby "Out of stock" |
+| OOS combination | selectable into impossible state, warns after | pre-disabled, unreachable |
+| Sale price | line-through CSS only (SR hears bare numbers) | real `<s>` element |
+| Busy add-to-cart | native disabled (SR focus dump) | aria-disabled + guard |
+| Initial state | silently preselects a full variant | no silent selection |
+
+B avoids every documented failure A commits, from the context files alone.
+**Founder judgment still required** ("visibly better" is Rahim's call) +
+recording for the video. Page: localhost:3000/comparison.
+
+**Session-limit note** — agent B's run was cut off by a usage limit but its
+file had already been written; verified complete via typecheck + behavior.
+
+---
+
 ## 2026-07-12 — One-site consolidation + detailed browser test pass (Claude Code)
 
 **Founder direction:** everything on ONE site like ui.shadcn.com (no second

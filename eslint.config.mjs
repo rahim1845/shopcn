@@ -10,6 +10,10 @@ export default tseslint.config(
       "**/.next/",
       "**/out/",
       "**/coverage/",
+      // Kill-criterion-2 experiment artifacts: two agent-authored builds kept
+      // VERBATIM as evidence (brief §8). Not shipped library code.
+      "apps/www/app/comparison/plain-shadcn.tsx",
+      "apps/www/app/comparison/with-context.tsx",
     ],
   },
   js.configs.recommended,
