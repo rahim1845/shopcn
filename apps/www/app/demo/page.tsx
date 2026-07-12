@@ -1,13 +1,13 @@
 "use client";
 
 /**
- * Field Supply storefront — one page, assembled ONLY from shopcn registry
- * components (variant-selector, price, add-to-cart-button, cart-drawer,
- * product-card) plus plain layout markup. This is the dogfood surface and
- * the set for the 90-second re-theme video.
+ * Field Supply storefront — assembled ONLY from shopcn registry components
+ * (variant-selector, price, add-to-cart-button, cart-drawer, product-card)
+ * plus plain layout markup. Restyled entirely by app/demo/brand.json.
  */
 
 import * as React from "react";
+import Link from "next/link";
 import type { Cart, LineItem, Variant } from "@shopcn/types";
 import { AddToCartButton } from "@/registry/add-to-cart-button/add-to-cart-button";
 import { CartDrawer } from "@/registry/cart-drawer/cart-drawer";
@@ -21,7 +21,11 @@ function upsertLine(lines: LineItem[], variant: Variant): LineItem[] {
   if (existing) {
     return lines.map((l) =>
       l.variantId === variant.id
-        ? { ...l, quantity: l.quantity + 1, lineTotal: { ...l.unitPrice, amount: l.unitPrice.amount * (l.quantity + 1) } }
+        ? {
+            ...l,
+            quantity: l.quantity + 1,
+            lineTotal: { ...l.unitPrice, amount: l.unitPrice.amount * (l.quantity + 1) },
+          }
         : l
     );
   }
@@ -68,6 +72,16 @@ export default function Store() {
 
   return (
     <div className="mx-auto max-w-5xl px-4">
+      <div className="flex items-center justify-between border-b border-border py-2 text-xs text-muted-foreground">
+        <span>
+          Demo store: every component below is installed from the registry;
+          the whole look comes from one brand.json.
+        </span>
+        <Link href="/" className="shrink-0 underline underline-offset-4">
+          ← shopcn docs
+        </Link>
+      </div>
+
       <header className="flex items-center justify-between border-b border-border py-4">
         <p className="text-lg font-semibold tracking-tight">Field Supply</p>
         <CartDrawer
@@ -84,6 +98,7 @@ export default function Store() {
           }
           onRemove={(lineId) => setLines((prev) => prev.filter((l) => l.id !== lineId))}
           onCheckout={() => setCartOpen(false)}
+          className="demo-theme"
         />
       </header>
 
@@ -98,10 +113,7 @@ export default function Store() {
             <h1 className="text-2xl font-semibold tracking-tight">{featured.title}</h1>
             <p className="mt-1 text-sm text-muted-foreground">{featured.description}</p>
           </div>
-          <Price
-            value={selected ? selected.price : featured.priceRange}
-            className="text-xl"
-          />
+          <Price value={selected ? selected.price : featured.priceRange} className="text-xl" />
           <VariantSelector
             product={featured}
             swatchColors={featuredSwatches}

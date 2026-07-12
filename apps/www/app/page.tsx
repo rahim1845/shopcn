@@ -58,9 +58,9 @@ export default function Home() {
         <Link href="/components" className="underline underline-offset-4">
           Browse components
         </Link>
-        <a href="http://localhost:3001" className="underline underline-offset-4">
+        <Link href="/demo" className="underline underline-offset-4">
           Demo store
-        </a>
+        </Link>
         <a href={`${REGISTRY_URL}/registry.json`} className="underline underline-offset-4">
           registry.json
         </a>

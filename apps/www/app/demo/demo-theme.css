@@ -1,0 +1,31 @@
+/* GENERATED from app/demo/brand.json — do not edit. */
+.demo-theme {
+  --font-sans: Inter, ui-sans-serif, system-ui, sans-serif;
+  --font-display: Inter, ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  --radius: 0.5rem;
+  --background: oklch(0.985 0.008 148.59);
+  --foreground: oklch(0.2 0.008 148.59);
+  --card: oklch(1 0 148.59);
+  --card-foreground: oklch(0.2 0.008 148.59);
+  --popover: oklch(1 0 148.59);
+  --popover-foreground: oklch(0.2 0.008 148.59);
+  --primary: oklch(0.54 0.0496 148.59);
+  --primary-foreground: oklch(0.985 0 148.59);
+  --secondary: oklch(0.96 0.008 148.59);
+  --secondary-foreground: oklch(0.28 0.008 148.59);
+  --muted: oklch(0.96 0.008 148.59);
+  --muted-foreground: oklch(0.46 0.008 148.59);
+  --accent: oklch(0.54 0.1166 40.02);
+  --accent-foreground: oklch(0.985 0 40.02);
+  --destructive: oklch(0.577 0.2353 27.3);
+  --destructive-foreground: oklch(0.985 0 27.3);
+  --border: oklch(0.92 0.008 148.59);
+  --input: oklch(0.92 0.008 148.59);
+  --ring: oklch(0.62 0.0496 148.59);
+  --success: oklch(0.527 0.1448 150.1);
+  --success-foreground: oklch(0.985 0 150.1);
+  --warning: oklch(0.666 0.157 58.3);
+  --warning-foreground: oklch(0.145 0 58.3);
+  --price-sale: oklch(0.577 0.2353 27.3);
+}

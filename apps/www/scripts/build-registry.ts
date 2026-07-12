@@ -19,7 +19,13 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { validateContext } from "../../../packages/registry/lib/context-schema";
 import type { ComponentContext } from "../../../packages/registry/lib/context-schema";
-import { defaultTheme, toStylesheet, toTailwindThemeBlock } from "@shopcn/tokens";
+import {
+  auditContrast,
+  defaultTheme,
+  generateTheme,
+  toStylesheet,
+  toTailwindThemeBlock,
+} from "@shopcn/tokens";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const wwwRoot = join(here, "..");
@@ -197,8 +203,25 @@ function main() {
   )}\n\n${toStylesheet(theme.cssVars)}\n`;
   writeFileSync(join(wwwRoot, "app", "theme.css"), css);
 
+  // --- scoped demo-store theme (one-site setup: /demo wraps in .demo-theme)
+  const demoBrand: unknown = JSON.parse(
+    readFileSync(join(wwwRoot, "app", "demo", "brand.json"), "utf8")
+  );
+  const demoTheme = generateTheme(demoBrand);
+  const failures = auditContrast(demoTheme.cssVars.light);
+  if (failures.length > 0) {
+    throw new Error(`Demo brand fails WCAG AA: ${JSON.stringify(failures)}`);
+  }
+  const demoVars = { ...demoTheme.cssVars.theme, ...demoTheme.cssVars.light };
+  const demoCss = `/* GENERATED from app/demo/brand.json — do not edit. */\n.demo-theme {\n${Object.entries(
+    demoVars
+  )
+    .map(([name, value]) => `  --${name}: ${value};`)
+    .join("\n")}\n}\n`;
+  writeFileSync(join(wwwRoot, "app", "demo", "demo-theme.css"), demoCss);
+
   console.log(
-    `registry: ${items.length} items → public/r (components: ${componentDirs.length}) + app/theme.css`
+    `registry: ${items.length} items → public/r (components: ${componentDirs.length}) + app/theme.css + demo theme (${demoTheme.brand.name})`
   );
 }
 

@@ -4,14 +4,12 @@
     {
       "name": "www",
       "runtimeExecutable": "pnpm",
-      "runtimeArgs": ["--filter", "www", "dev"],
+      "runtimeArgs": [
+        "--filter",
+        "www",
+        "dev"
+      ],
       "port": 3000
-    },
-    {
-      "name": "demo-store",
-      "runtimeExecutable": "pnpm",
-      "runtimeArgs": ["--filter", "demo-store", "dev"],
-      "port": 3001
     }
   ]
 }
