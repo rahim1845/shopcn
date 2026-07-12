@@ -1,0 +1,71 @@
+{
+  "specVersion": "0.1",
+  "name": "add-to-cart-button",
+  "purpose": "The primary purchase CTA with correct async feedback baked in — prevents the documented failures of silent adds (duplicate lines, doubt) and of focus-destroying disabled states during the request.",
+  "whenToUse": [
+    "Product pages and quick-shop panels, paired with variant-selector",
+    "Anywhere an item can be added to the cart asynchronously",
+    "Single-variant products (pass the only variant; no selector needed)"
+  ],
+  "whenNotToUse": [
+    {
+      "situation": "Skip-the-cart instant purchase flows",
+      "useInstead": "buy-now-button"
+    },
+    {
+      "situation": "Changing the quantity of a line already in the cart",
+      "useInstead": "quantity-stepper"
+    },
+    {
+      "situation": "Wallet/express flows (Apple Pay, Shop Pay)",
+      "useInstead": "express-checkout-buttons"
+    }
+  ],
+  "anatomy": [
+    { "part": "button", "role": "Native <button>; the page's highest-emphasis CTA (primary token)" },
+    { "part": "label", "role": "State-driven text: 'Add to cart' / 'Adding…' / 'Added' / 'Out of stock' — text changes, focus does not move" },
+    { "part": "status region", "role": "role=status polite live region mirroring state changes for screen readers" },
+    { "part": "error note", "role": "Inline failure message when the add rejects; button returns to idle" }
+  ],
+  "states": {
+    "default": "Enabled 'Add to cart' when a purchasable variant is provided",
+    "disabled": "No variant resolved yet (variant is null): natively disabled with 'Add to cart' label — paired selector drives this",
+    "outOfStock": "Variant provided but not purchasable: natively disabled, label 'Out of stock' (text, not just style)",
+    "busy": "onAdd promise pending: aria-disabled (focus preserved), label 'Adding…', duplicate clicks ignored",
+    "success": "Promise resolved: label 'Added' for ~2s, then back to default; announced via the status region",
+    "error": "Promise rejected: inline error message + announcement; button re-enabled at idle",
+    "loading": "Product data still streaming: skeleton bar, aria-hidden"
+  },
+  "behavior": [
+    "Takes `variant: Variant | null` — wire directly to variant-selector's onVariantChange emission",
+    "While busy, the button uses aria-disabled and swallows activation instead of native disabled — disabling a focused control dumps screen-reader focus to the body and loses the announcement",
+    "Never-actionable states (no variant, out of stock) DO use native disabled — there is nothing to preserve focus for",
+    "Every state transition is mirrored in a polite live region ('Adding to cart', 'Added to cart', error text)",
+    "Success state auto-reverts after ~2s so repeat adds are obvious; timer is cleaned up on unmount",
+    "A rejected onAdd shows the error inline and re-enables — the shopper is never left on a dead 'Adding…'"
+  ],
+  "dataContract": {
+    "consumes": ["Variant"],
+    "emits": ["onAdd(variant: Variant) => Promise<void> | void"]
+  },
+  "patterns": [
+    { "pattern": "W3C APG button pattern", "source": "https://www.w3.org/WAI/ARIA/apg/patterns/button/" },
+    { "pattern": "Add-to-cart feedback expectations, drawer-open confirmation", "source": "https://vervaunt.com/ecommerce-cart-drawers-examples-technologies-ux-best-practices" },
+    { "pattern": "Product page CTA conventions (public summary)", "source": "https://baymard.com/blog/current-state-ecommerce-product-page-ux" }
+  ],
+  "antiPatterns": [
+    "No feedback after activation — users re-add items or doubt the action",
+    "Natively disabling the button mid-request, destroying screen-reader focus",
+    "Allowing activation with no variant resolved, then failing with a toast afterward",
+    "Success conveyed only by a color flash",
+    "Leaving the button stuck on 'Adding…' after a failed request"
+  ],
+  "a11y": [
+    "Native <button type=\"button\"> — no role gymnastics",
+    "Busy uses aria-disabled + activation guard; focus and announcement continuity preserved",
+    "role=status polite live region announces adding/added/error transitions",
+    "Out-of-stock is conveyed as label text, not styling alone",
+    "Skeleton loading state is aria-hidden"
+  ],
+  "pairsWith": ["variant-selector", "quantity-stepper", "cart-drawer", "price", "stock-indicator"]
+}

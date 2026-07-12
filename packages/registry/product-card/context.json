@@ -1,0 +1,75 @@
+{
+  "specVersion": "0.1",
+  "name": "product-card",
+  "purpose": "The listing-grid unit that presents one product accessibly and without layout shift — one clean link target, sale-safe pricing, honest availability, and rating display that never misreads zero reviews as zero stars.",
+  "whenToUse": [
+    "Product grids and category listings (inside product-grid)",
+    "Search results, related-products rows, collection carousels",
+    "Anywhere a product needs a compact, linkable summary"
+  ],
+  "whenNotToUse": [
+    {
+      "situation": "The product detail page itself — the card is a teaser, not a PDP layout",
+      "useInstead": "product-gallery"
+    },
+    {
+      "situation": "Cart or order line presentations (needs quantity/price-per-line semantics)",
+      "useInstead": "line-item"
+    },
+    {
+      "situation": "Navigational tiles for categories/collections",
+      "useInstead": "category-card"
+    }
+  ],
+  "anatomy": [
+    { "part": "article", "role": "Card container with the product title as its heading" },
+    { "part": "stretched link", "role": "One anchor named by the product title whose hit area covers the card — the only interactive element inside" },
+    { "part": "image box", "role": "Fixed-aspect container (default 4/5) reserving space before load — zero CLS; alt from Image.alt" },
+    { "part": "badge", "role": "Optional text chip overlaid on the image ('New', '-30%') — text, never color-only" },
+    { "part": "title", "role": "Product title, clamped to 2 lines" },
+    { "part": "vendor", "role": "Optional brand/seller line" },
+    { "part": "price", "role": "Delegated to the price component (sale + range handling included)" },
+    { "part": "rating", "role": "Stars + count with a text alternative; hidden entirely at 0 reviews" },
+    { "part": "oos overlay", "role": "'Out of stock' text treatment when nothing is purchasable; card stays visible and linkable" }
+  ],
+  "states": {
+    "default": "Image, title, vendor, price (or range), rating when present",
+    "sale": "Price renders in its sale state (struck original + labels) via the price component",
+    "outOfStock": "Every variant unpurchasable: muted image + visible 'Out of stock' text; still linkable to the PDP",
+    "noReviews": "rating.count = 0 or rating absent: the rating row is omitted entirely — zero stars would read as a terrible score",
+    "longTitle": "Titles clamp at 2 lines with no card height explosion",
+    "loading": "aria-hidden skeleton: image box + text bars, same dimensions as the loaded card"
+  },
+  "behavior": [
+    "Exactly ONE interactive element: the stretched product link. Secondary actions (wishlist, quick-add) do not belong inside this component's v1 scope — nesting interactives inside a link is invalid and chaotic for AT",
+    "The image box reserves its aspect ratio before the image loads so grids never shift",
+    "Price display, including sale and range presentation, is delegated to the price component — one implementation of money a11y",
+    "Out-of-stock products remain visible and linkable (the PDP may offer restock signup); availability is text, not just opacity",
+    "Rating renders only when count > 0, with an accessible text form ('4.6 out of 5, 128 reviews')",
+    "href comes from hrefBase + product.handle by default; an explicit href prop wins"
+  ],
+  "dataContract": {
+    "consumes": ["Product", "PriceRange", "ProductRating"],
+    "emits": []
+  },
+  "patterns": [
+    { "pattern": "Single-link card (stretched link), no nested interactives", "source": "https://www.nngroup.com/articles/cards-component/" },
+    { "pattern": "Resource item conventions: one primary action per item", "source": "https://polaris.shopify.com/components" },
+    { "pattern": "Listing imagery should reflect the variation context", "source": "https://baymard.com/blog/color-and-variation-searches" }
+  ],
+  "antiPatterns": [
+    "Wishlist/quick-add buttons nested inside the card link",
+    "Zero stars shown for products with no reviews",
+    "Unlabeled image-only links (empty alt on the only link)",
+    "Layout shift when images load (no reserved aspect box)",
+    "Out-of-stock conveyed by image opacity alone"
+  ],
+  "a11y": [
+    "Card is an <article> with the title in a heading element; the link's accessible name IS the product title",
+    "Stretched-link pattern: the anchor is the single tab stop; decorative overlays are aria-hidden",
+    "Rating has a sr-only text alternative; star glyphs are aria-hidden",
+    "Out-of-stock is announced as text within the card, not styling alone",
+    "Skeleton state is aria-hidden"
+  ],
+  "pairsWith": ["product-grid", "price", "product-badge", "rating-stars", "pagination-load-more"]
+}

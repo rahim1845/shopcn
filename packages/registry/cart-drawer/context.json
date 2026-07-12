@@ -1,0 +1,75 @@
+{
+  "specVersion": "0.1",
+  "name": "cart-drawer",
+  "purpose": "Slide-over cart that confirms adds and enables quick review without leaving the page — with the modal-dialog accessibility (focus trap, restore, Esc) and honest totals ('calculated at checkout') that ad-hoc drawers get wrong.",
+  "whenToUse": [
+    "Immediate feedback surface after add-to-cart",
+    "Quick cart review/edit from the store header on any page",
+    "Stores where shoppers keep browsing after adding (fashion, multi-item baskets)"
+  ],
+  "whenNotToUse": [
+    {
+      "situation": "The full pre-checkout review (promo codes, shipping estimates, detailed editing) — drawers underperform on mobile for this",
+      "useInstead": "cart-page"
+    },
+    {
+      "situation": "Non-modal cart summaries embedded in checkout layouts",
+      "useInstead": "order-summary"
+    }
+  ],
+  "anatomy": [
+    { "part": "trigger", "role": "Optional consumer-provided element (usually the store-nav cart button) that opens the drawer" },
+    { "part": "overlay", "role": "Dimmed backdrop; clicking it closes the drawer" },
+    { "part": "panel", "role": "Right-side (inline-end; RTL-aware) modal dialog panel" },
+    { "part": "header", "role": "Visible 'Cart (N)' title labelling the dialog + always-visible close button" },
+    { "part": "line list", "role": "<ul> of cart lines: thumbnail, title, variant, unit price, quantity controls, remove" },
+    { "part": "quantity controls", "role": "Per-line decrease/increase buttons emitting onQuantityChange; never below 1 (removal is explicit)" },
+    { "part": "remove button", "role": "Per-line, accessibly named 'Remove {product title}'" },
+    { "part": "footer", "role": "Subtotal (live region), 'calculated at checkout' note, checkout CTA" },
+    { "part": "empty state", "role": "Message + close CTA so the drawer is never a dead end" }
+  ],
+  "states": {
+    "default": "Open with line items, subtotal, checkout CTA",
+    "empty": "No lines: 'Your cart is empty' + a close/continue-shopping button — never a dead end",
+    "updating": "A line mutation is in flight: affected controls aria-disabled, subtotal marked busy",
+    "loading": "Cart data streaming: skeleton lines, footer hidden",
+    "closed": "Nothing rendered but the trigger; focus where the shopper left it"
+  },
+  "behavior": [
+    "Presentational only: quantity/remove/checkout are emitted via callbacks — the drawer never owns cart state",
+    "Totals show subtotal ONLY, plus 'Taxes and shipping calculated at checkout' — absent cost fields are never rendered as $0.00",
+    "Quantity decrease stops at 1; removing a line is always the explicit, labeled remove action",
+    "Closing works three ways: close button, overlay click, Escape — and focus returns to the trigger",
+    "Subtotal changes are announced politely (live region), not re-focused",
+    "Content stays focused: items + totals + checkout; upsell slots are out of scope in v1"
+  ],
+  "dataContract": {
+    "consumes": ["Cart", "LineItem", "Money"],
+    "emits": [
+      "onOpenChange(open: boolean)",
+      "onQuantityChange(lineId: string, quantity: number)",
+      "onRemove(lineId: string)",
+      "onCheckout()"
+    ]
+  },
+  "patterns": [
+    { "pattern": "W3C APG modal dialog — trap, restore, Escape", "source": "https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/" },
+    { "pattern": "Drawer as feedback + quick review, not final review; keep content focused", "source": "https://vervaunt.com/ecommerce-cart-drawers-examples-technologies-ux-best-practices" },
+    { "pattern": "Drawer vs page conversion trade-offs (desktop vs mobile)", "source": "https://ecomhint.com/blog/cart-drawer-vs-cart-page" }
+  ],
+  "antiPatterns": [
+    "No obvious close affordance — the drawer becomes a dead end",
+    "Focus not trapped while open, or dropped to <body> on close instead of the trigger",
+    "Estimated tax/shipping rendered as $0.00 before calculation",
+    "Icon-only remove buttons with no accessible name",
+    "Upsell carousels pushing the checkout CTA below the fold"
+  ],
+  "a11y": [
+    "Modal dialog semantics via the dialog primitive: role=dialog, aria-modal, focus trap, focus restore to trigger, Escape closes",
+    "Dialog labeled by the visible 'Cart' heading (includes item count)",
+    "Line items are a semantic <ul>; every control is individually named ('Remove Heavyweight Organic Tee', 'Increase quantity')",
+    "Subtotal wrapped in a polite live region so edits are announced",
+    "Panel slides from inline-end (start in RTL) using logical properties"
+  ],
+  "pairsWith": ["add-to-cart-button", "line-item", "order-summary", "store-nav", "shipping-progress-bar"]
+}

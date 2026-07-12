@@ -1,0 +1,64 @@
+{
+  "specVersion": "0.1",
+  "name": "price",
+  "purpose": "Renders product and cart money correctly in every locale and accessibly in every sale state — the one place price formatting and 'was/now' semantics are implemented, so no store re-guesses them.",
+  "whenToUse": [
+    "Anywhere a Money, Price, or PriceRange value is shown: product cards, product pages, line items, order summaries",
+    "Sale pricing that must communicate both the current and original price",
+    "Variant price ranges on listings ('From $29', '$29 – $49')"
+  ],
+  "whenNotToUse": [
+    {
+      "situation": "Cost rows that may legitimately be 'not yet calculated' (shipping, tax) — absent Money needs a pending message, not a price",
+      "useInstead": "order-summary"
+    },
+    {
+      "situation": "Editable amounts (gift card value input, pay-what-you-want)",
+      "useInstead": "quantity-stepper"
+    }
+  ],
+  "anatomy": [
+    { "part": "current", "role": "The price to pay now, Intl-formatted; carries the sale token color when discounted" },
+    { "part": "original", "role": "Struck (<s>) pre-discount price with a visually-hidden 'Original price:' prefix" },
+    { "part": "sr labels", "role": "Visually hidden 'Current price:' / 'Original price:' prefixes so screen readers never hear two bare numbers" },
+    { "part": "range", "role": "Min–max presentation for PriceRange values ('From X' or 'X – Y')" },
+    { "part": "unit price", "role": "Optional per-measure suffix ('€2.50 / 100 ml') for regulated markets" }
+  ],
+  "states": {
+    "default": "Single current price, locale-formatted",
+    "sale": "Current price (sale color + labeled) next to struck original; only when compareAt > current — equal or lower compareAt is treated as a data error and ignored",
+    "range": "PriceRange rendered as 'From X' (short variant) or 'X – Y' (full variant); collapses to a single price when min equals max",
+    "unitPriced": "Current price with per-unit suffix",
+    "loading": "Skeleton bar, aria-hidden — never a fake $0.00"
+  },
+  "behavior": [
+    "All formatting goes through Intl.NumberFormat with an explicit locale and the Money currencyCode — never string concatenation; minor units are converted using the currency's own fraction digits (JPY has none)",
+    "Sale state renders ONLY when compareAt.amount > current.amount in the same currency; otherwise the component silently renders the current price alone",
+    "Sale color always travels with the strike semantics and text labels — color is never the only signal",
+    "Ranges collapse to a single formatted price when min equals max",
+    "Unknown or invalid currency codes fall back to code-prefixed formatting rather than throwing in render"
+  ],
+  "dataContract": {
+    "consumes": ["Money", "Price", "PriceRange"],
+    "emits": []
+  },
+  "patterns": [
+    { "pattern": "Accessible sale prices: labels + semantic strikethrough", "source": "https://accessicart.com/accessible-sale-prices/" },
+    { "pattern": "Strikethrough is not announced — use <s>/<del> plus hidden text", "source": "https://www.webaxe.org/strikethrough-html-accessibility/" },
+    { "pattern": "Price vocalization guidance", "source": "https://a11y-guidelines.orange.com/en/articles/price-vocalization/" }
+  ],
+  "antiPatterns": [
+    "Strikethrough-only sale price with no screen-reader labels (two bare numbers)",
+    "Hand-concatenated currency symbols ('$' + amount) — wrong in most non-US locales and RTL",
+    "Sale price distinguished by color alone",
+    "Rendering $0.00 while price data loads",
+    "Showing a struck 'original' price that is lower than the current price"
+  ],
+  "a11y": [
+    "Original price wrapped in <s> with a visually-hidden 'Original price:' prefix; current price prefixed with hidden 'Current price:' in sale state",
+    "Formatting via Intl respects locale digit order and RTL; component adds no direction overrides",
+    "Sale styling uses the --price-sale token plus strike + labels, satisfying WCAG 1.4.1 (use of color)",
+    "Loading skeleton is aria-hidden with no announced value"
+  ],
+  "pairsWith": ["product-card", "variant-selector", "line-item", "order-summary", "add-to-cart-button"]
+}
