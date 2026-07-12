@@ -8,9 +8,9 @@ ship as variants of these, not separate components.
 variant-selector → product-card → price → add-to-cart-button → cart-drawer
 
 ## Product display (8)
-- [ ] product-card
+- [x] product-card
 - [ ] product-gallery
-- [ ] price
+- [x] price
 - [ ] product-badge
 - [ ] rating-stars
 - [ ] reviews-section
@@ -18,19 +18,19 @@ variant-selector → product-card → price → add-to-cart-button → cart-draw
 - [ ] product-grid
 
 ## Buying (6)
-- [ ] variant-selector  ← BUILD FIRST (template for all others)
+- [x] variant-selector  ← BUILD FIRST (template for all others)
 - [ ] quantity-stepper
-- [ ] add-to-cart-button
+- [x] add-to-cart-button
 - [ ] buy-now-button
 - [ ] stock-indicator
 - [ ] wishlist-toggle
 
 ## Cart (5)
-- [ ] cart-drawer
-- [ ] cart-page
-- [ ] line-item
-- [ ] order-summary
-- [ ] promo-code-input
+- [x] cart-drawer
+- [x] cart-page
+- [x] line-item
+- [x] order-summary
+- [x] promo-code-input
 
 ## Checkout (6)
 - [ ] checkout-steps

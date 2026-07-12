@@ -1,0 +1,65 @@
+{
+  "specVersion": "0.1",
+  "name": "order-summary",
+  "purpose": "The cost breakdown block for carts, checkout, and orders — subtotal, discounts, shipping, tax, total — with the 'absent means not yet calculated' rule built in, so shoppers never see a fake $0.00 or a surprise cost at the last step.",
+  "whenToUse": [
+    "Cart page sidebar and checkout review column",
+    "Order confirmation and order detail pages (static mode)",
+    "Anywhere a CostBreakdown value needs presenting"
+  ],
+  "whenNotToUse": [
+    {
+      "situation": "The compact subtotal-only footer of a slide-over cart",
+      "useInstead": "cart-drawer"
+    },
+    {
+      "situation": "Listing the purchased items themselves",
+      "useInstead": "line-item"
+    }
+  ],
+  "anatomy": [
+    { "part": "container", "role": "Group labeled 'Order summary' (visible heading optional via prop)" },
+    { "part": "rows", "role": "<dl> of term/value pairs: Subtotal, one row per Discount, Shipping, Tax" },
+    { "part": "pending value", "role": "Text placeholder ('Calculated at checkout') for absent shipping/tax — never $0.00" },
+    { "part": "discount rows", "role": "Label + optional code, negative formatted amount, distinct styling" },
+    { "part": "total", "role": "Emphasized final row, visually separated" },
+    { "part": "live region", "role": "Optional polite wrapper (announceChanges) so cart edits are heard once" }
+  ],
+  "states": {
+    "default": "All known values rendered; absent shipping/tax show the pending text",
+    "complete": "Shipping and tax present (checkout review, orders): full breakdown, no pending text",
+    "discounted": "One row per applied discount with label/code and negative amount",
+    "loading": "aria-hidden skeleton rows; totals never flash as zero"
+  },
+  "behavior": [
+    "Consumes CostBreakdown as-is; performs NO arithmetic — the server's cart is the source of truth and the component never recomputes or 'fixes' totals",
+    "Absent optional fields render the pending text ('Calculated at checkout'), configurable per row via labels",
+    "Discount amounts render as negative values with the minus sign from the locale formatter, one row per discount",
+    "All money formatting is delegated to the price component (locale + currency correct)",
+    "With announceChanges, the block is a polite live region so quantity/promo edits announce the new totals once"
+  ],
+  "dataContract": {
+    "consumes": ["CostBreakdown", "Discount", "Money"],
+    "emits": []
+  },
+  "patterns": [
+    { "pattern": "Surface costs before the last step; no surprise fees", "source": "https://baymard.com/learn/checkout-flow-ux-optimization" },
+    { "pattern": "Show discounts as separate verifiable rows", "source": "https://www.designstudiouiux.com/blog/ecommerce-checkout-ux-best-practices/" },
+    { "pattern": "Description list semantics for key/value pairs", "source": "https://developer.mozilla.org/en-US/docs/Web/HTML/Element/dl" }
+  ],
+  "antiPatterns": [
+    "Rendering $0.00 for uncalculated shipping or tax (reads as free, then 'jumps')",
+    "Merging discounts into the subtotal so shoppers can't verify the code applied",
+    "Recomputing totals client-side and drifting from the server cart",
+    "Total row not visually distinct from the other rows",
+    "Announcing every intermediate row change separately (live-region spam)"
+  ],
+  "a11y": [
+    "role=group with an accessible 'Order summary' name",
+    "<dl>/<dt>/<dd> semantics — announced as paired term and value",
+    "Pending values are real text, readable by everyone, not styling tricks",
+    "Optional single polite live region for cart contexts (announceChanges)",
+    "Total emphasized by weight/size AND the explicit 'Total' term — not color alone"
+  ],
+  "pairsWith": ["cart-page", "cart-drawer", "promo-code-input", "order-review-block", "order-confirmation"]
+}

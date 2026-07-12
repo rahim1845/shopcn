@@ -1,0 +1,66 @@
+{
+  "specVersion": "0.1",
+  "name": "line-item",
+  "purpose": "One cart or order row — thumbnail, title, variant, price, quantity controls, remove — with every control accessibly named and quantity semantics that never delete a line by accident.",
+  "whenToUse": [
+    "Rows inside cart-drawer and cart-page lists",
+    "Order review and confirmation line listings (read-only mode: omit the callbacks)",
+    "Any surface listing purchasable lines from the shared LineItem type"
+  ],
+  "whenNotToUse": [
+    {
+      "situation": "Catalog/browsing surfaces — products that are not yet in a cart",
+      "useInstead": "product-card"
+    },
+    {
+      "situation": "Compact order rows in an account's order list (order-level, not line-level)",
+      "useInstead": "order-history-item"
+    }
+  ],
+  "anatomy": [
+    { "part": "row", "role": "<li> — line items only ever render inside a labeled <ul>/<ol> owned by the parent surface" },
+    { "part": "thumbnail", "role": "Product image with its own alt; gray placeholder block when absent (aria-hidden)" },
+    { "part": "title + variant", "role": "Product title (truncated) with variant text ('Black / M') beneath" },
+    { "part": "quantity controls", "role": "Named decrease/increase buttons around a live quantity readout; decrease floors at 1" },
+    { "part": "remove", "role": "Explicit text button named 'Remove {title}' — the only way a line leaves the cart" },
+    { "part": "price", "role": "Unit price via the price component (sale-aware); optional emphasized line total for page contexts" }
+  ],
+  "states": {
+    "default": "Editable row: quantity controls and remove active",
+    "readOnly": "No callbacks passed: quantity renders as plain text ('Qty 2'), no remove — order review/confirmation mode",
+    "updating": "A mutation is in flight for this line: controls aria-disabled (focus preserved), row keeps its content",
+    "loading": "aria-hidden skeleton row with identical dimensions"
+  },
+  "behavior": [
+    "Presentational: emits onQuantityChange(lineId, newQuantity) and onRemove(lineId); cart state always lives in the store",
+    "Quantity decrease stops at 1 — removing a line is only ever the explicit, labeled remove action",
+    "While updating, controls use aria-disabled and swallow activation (never native disabled mid-focus)",
+    "Sale lines show compareAt via the price component's accessible sale semantics",
+    "Quantity changes are announced by the parent surface's subtotal live region — the row itself adds no live region (avoids double announcements)",
+    "showLineTotal adds the emphasized row total for page contexts; drawers omit it"
+  ],
+  "dataContract": {
+    "consumes": ["LineItem", "Money"],
+    "emits": ["onQuantityChange(lineId: string, quantity: number)", "onRemove(lineId: string)"]
+  },
+  "patterns": [
+    { "pattern": "Cart row anatomy and editing expectations", "source": "https://baymard.com/learn/checkout-flow-ux-optimization" },
+    { "pattern": "Explicit removal over zero-quantity deletion", "source": "https://belvg.com/blog/best-practices-for-ecommerce-shopping-carts.html" },
+    { "pattern": "Accessible names for repeated controls", "source": "https://www.w3.org/WAI/ARIA/apg/practices/names-and-descriptions/" }
+  ],
+  "antiPatterns": [
+    "Icon-only remove buttons with no accessible name (screen readers hear 'button' three times per row)",
+    "Quantity decrease silently deleting the line at zero",
+    "Native-disabling controls mid-interaction and dumping focus",
+    "Per-row live regions that stack announcements on every cart edit",
+    "Client-side line totals drifting from the server cart"
+  ],
+  "a11y": [
+    "<li> semantics inside the parent's labeled list",
+    "Every control named with the product title: 'Decrease quantity of X', 'Increase quantity of X', 'Remove X'",
+    "Quantity readout pairs a visible number with sr-only 'Quantity: N'",
+    "aria-disabled (focusable) for updating state",
+    "Thumbnail alt from Image.alt; placeholder blocks are aria-hidden"
+  ],
+  "pairsWith": ["cart-drawer", "cart-page", "order-summary", "quantity-stepper", "price"]
+}

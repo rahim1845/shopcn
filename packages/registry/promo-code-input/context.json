@@ -1,0 +1,67 @@
+{
+  "specVersion": "0.1",
+  "name": "promo-code-input",
+  "purpose": "Promo/coupon entry that doesn't sabotage checkout: collapsed behind a disclosure by default (a prominent empty field sends shoppers off hunting for codes), with async apply, inline errors, and a removable applied-code chip.",
+  "whenToUse": [
+    "Cart page next to the order summary",
+    "Checkout review step, near the totals",
+    "Any surface where a Discount can be applied by code"
+  ],
+  "whenNotToUse": [
+    {
+      "situation": "Automatic discounts that need no code entry — just show them",
+      "useInstead": "order-summary"
+    },
+    {
+      "situation": "Gift card balance entry (different validation and PCI-ish handling)",
+      "useInstead": "payment-method-selector"
+    }
+  ],
+  "anatomy": [
+    { "part": "disclosure toggle", "role": "'Have a promo code?' button (aria-expanded/aria-controls) — the collapsed default that protects conversion" },
+    { "part": "input", "role": "Labeled single-line text field; value preserved on failure" },
+    { "part": "apply button", "role": "Submits the code; async-safe (aria-disabled while applying)" },
+    { "part": "error", "role": "Inline message tied to the input via aria-describedby, announced politely" },
+    { "part": "applied chip", "role": "The active code + a labeled remove button; replaces the input while applied" }
+  ],
+  "states": {
+    "default": "Collapsed disclosure ('Have a promo code?'); expandedByDefault/collapsible=false renders the field directly for promo-heavy stores",
+    "expanded": "Input + apply visible, input focused on expand",
+    "applying": "Apply is aria-disabled with busy label; input read-only; focus preserved",
+    "applied": "Code chip + remove button shown; input hidden; discount itself appears in order-summary",
+    "error": "Rejected apply: inline message, input keeps the typed code for correction",
+    "loading": "Skeleton (cart still streaming)"
+  },
+  "behavior": [
+    "Collapsed by default behind a disclosure — exposing an empty code field to everyone measurably drives code-hunting abandonment; `collapsible={false}` opts out for promo-heavy brands",
+    "onApply(code) returns a promise: resolve = applied (parent passes the resulting `applied` Discount down), reject = error state with the rejection message (or default copy)",
+    "The typed code is trimmed but never cleared on failure",
+    "Empty submissions are blocked client-side without an error dance",
+    "While applying: aria-disabled + activation guard (focus never dumped), same async pattern as add-to-cart-button",
+    "Removing the applied code calls onRemove and returns to the expanded input"
+  ],
+  "dataContract": {
+    "consumes": ["Discount"],
+    "emits": ["onApply(code: string) => Promise<void>", "onRemove()"]
+  },
+  "patterns": [
+    { "pattern": "Collapse the promo field; balance visibility vs code-hunting", "source": "https://www.voucherify.io/blog/coupon-promotions-ui-ux-best-practices-inspirations" },
+    { "pattern": "Checkout cost transparency and field guidance", "source": "https://baymard.com/learn/checkout-flow-ux-optimization" },
+    { "pattern": "W3C APG disclosure pattern", "source": "https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/" }
+  ],
+  "antiPatterns": [
+    "A big empty promo field front and center in checkout",
+    "Clearing the field after a failed code (forces retyping near-misses)",
+    "Errors as detached toasts instead of inline, associated messages",
+    "Applied code with no remove affordance",
+    "Native-disabling the apply button mid-request"
+  ],
+  "a11y": [
+    "Disclosure button with aria-expanded + aria-controls per APG",
+    "Input has a real <label>; error linked via aria-describedby and announced via role=status",
+    "Focus moves to the input when the disclosure expands",
+    "Applied chip's remove button is named ('Remove code SUMMER10')",
+    "Busy state keeps focus (aria-disabled, no native disabled)"
+  ],
+  "pairsWith": ["order-summary", "cart-page", "cart-drawer"]
+}

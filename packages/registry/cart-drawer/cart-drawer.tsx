@@ -8,8 +8,9 @@
 
 import * as React from "react";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
-import type { Cart, LineItem } from "@/lib/commerce-types";
+import type { Cart } from "@/lib/commerce-types";
 import { cn } from "@/lib/utils";
+import { LineItem } from "@/registry/line-item/line-item";
 import { Price } from "@/registry/price/price";
 
 const DEFAULT_LABELS = {
@@ -20,10 +21,6 @@ const DEFAULT_LABELS = {
   subtotal: "Subtotal",
   totalsNote: "Taxes and shipping calculated at checkout.",
   checkout: "Checkout",
-  decrease: (title: string) => `Decrease quantity of ${title}`,
-  increase: (title: string) => `Increase quantity of ${title}`,
-  quantity: (quantity: number) => `Quantity: ${quantity}`,
-  remove: (title: string) => `Remove ${title}`,
   loading: "Loading cart",
 };
 
@@ -43,89 +40,6 @@ export interface CartDrawerProps {
   loading?: boolean;
   labels?: Partial<typeof DEFAULT_LABELS>;
   className?: string;
-}
-
-function Line({
-  line,
-  updating,
-  labels,
-  onQuantityChange,
-  onRemove,
-}: {
-  line: LineItem;
-  updating: boolean;
-  labels: typeof DEFAULT_LABELS;
-  onQuantityChange?: (lineId: string, quantity: number) => void;
-  onRemove?: (lineId: string) => void;
-}) {
-  const controlCls =
-    "inline-flex size-7 items-center justify-center rounded-md border border-input text-sm hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring aria-disabled:pointer-events-none aria-disabled:opacity-50";
-  const guard = (fn: () => void) => () => {
-    if (!updating) fn();
-  };
-  return (
-    <li className="flex gap-3 py-4">
-      {line.image ? (
-        <img
-          src={line.image.src}
-          alt={line.image.alt}
-          className="size-16 shrink-0 rounded-md border border-border object-cover"
-        />
-      ) : (
-        <div aria-hidden="true" className="size-16 shrink-0 rounded-md bg-muted" />
-      )}
-      <div className="flex min-w-0 flex-1 flex-col gap-1">
-        <p className="truncate text-sm font-medium">{line.title}</p>
-        {line.variantTitle ? (
-          <p className="text-xs text-muted-foreground">{line.variantTitle}</p>
-        ) : null}
-        <div className="mt-auto flex items-center gap-1.5">
-          <button
-            type="button"
-            className={controlCls}
-            aria-label={labels.decrease(line.title)}
-            aria-disabled={updating || line.quantity <= 1 || undefined}
-            onClick={guard(() => {
-              if (line.quantity > 1) onQuantityChange?.(line.id, line.quantity - 1);
-            })}
-          >
-            −
-          </button>
-          <span className="min-w-6 text-center text-sm tabular-nums">
-            <span className="sr-only">{labels.quantity(line.quantity)}</span>
-            <span aria-hidden="true">{line.quantity}</span>
-          </span>
-          <button
-            type="button"
-            className={controlCls}
-            aria-label={labels.increase(line.title)}
-            aria-disabled={updating || undefined}
-            onClick={guard(() => onQuantityChange?.(line.id, line.quantity + 1))}
-          >
-            +
-          </button>
-          <button
-            type="button"
-            className="ms-2 text-xs text-muted-foreground underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring aria-disabled:pointer-events-none aria-disabled:opacity-50"
-            aria-disabled={updating || undefined}
-            onClick={guard(() => onRemove?.(line.id))}
-          >
-            {labels.remove(line.title)}
-          </button>
-        </div>
-      </div>
-      <div className="text-end">
-        <Price
-          value={
-            line.compareAtUnitPrice
-              ? { current: line.unitPrice, compareAt: line.compareAtUnitPrice }
-              : line.unitPrice
-          }
-          className="text-sm"
-        />
-      </div>
-    </li>
-  );
 }
 
 export function CartDrawer({
@@ -191,13 +105,14 @@ export function CartDrawer({
             <>
               <ul className="flex-1 divide-y divide-border overflow-y-auto px-4">
                 {cart.lines.map((line) => (
-                  <Line
+                  <LineItem
                     key={line.id}
                     line={line}
                     updating={updatingLineIds.includes(line.id)}
-                    labels={labels}
-                    onQuantityChange={onQuantityChange}
-                    onRemove={onRemove}
+                    // The drawer is an editing surface by contract — keep rows
+                    // editable even when the consumer wires callbacks later.
+                    onQuantityChange={onQuantityChange ?? (() => {})}
+                    onRemove={onRemove ?? (() => {})}
                   />
                 ))}
               </ul>

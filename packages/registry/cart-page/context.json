@@ -1,0 +1,66 @@
+{
+  "specVersion": "0.1",
+  "name": "cart-page",
+  "purpose": "The full-page pre-checkout review surface — editable line items, complete cost breakdown, promo entry, and a checkout CTA that's never buried. The drawer confirms; this page is where shoppers decide.",
+  "whenToUse": [
+    "The /cart route of any store — especially critical on mobile, where drawers underperform in published A/B data",
+    "As the landing surface for 'view cart' links in emails and drawers",
+    "Stores with multi-item baskets that need real review before checkout"
+  ],
+  "whenNotToUse": [
+    {
+      "situation": "Immediate add-to-cart feedback while browsing",
+      "useInstead": "cart-drawer"
+    },
+    {
+      "situation": "The read-only summary inside checkout itself",
+      "useInstead": "order-review-block"
+    }
+  ],
+  "anatomy": [
+    { "part": "heading", "role": "h-level heading 'Your cart' with live item count" },
+    { "part": "line list", "role": "Labeled <ul> of line-item rows (editable, with line totals)" },
+    { "part": "summary column", "role": "order-summary + optional promo slot + checkout CTA; sticky on desktop" },
+    { "part": "totals note", "role": "'Taxes and shipping calculated at checkout' when those fields are absent" },
+    { "part": "continue shopping", "role": "Link back to the catalog — always present" },
+    { "part": "empty state", "role": "Message + catalog link; a recovery surface, not a dead end" }
+  ],
+  "states": {
+    "default": "Items + summary in a two-column layout (stacked on mobile)",
+    "empty": "No lines: message + continue-shopping link, no summary or CTA",
+    "updating": "Mutating lines show disabled controls; summary announces the new totals once",
+    "loading": "Skeleton rows + skeleton summary, no CTA"
+  },
+  "behavior": [
+    "Pure composition: line-item rows + order-summary + promo slot — no re-implementation of any of them, and no cart math of its own",
+    "Same callback contract as cart-drawer (onQuantityChange / onRemove / onCheckout) so stores wire one set of handlers",
+    "Checkout CTA renders as a link when checkoutHref is given (real navigation), else a button calling onCheckout",
+    "Summary column is sticky on desktop so the CTA stays visible on long carts",
+    "promoSlot accepts a promo-code-input (or nothing) — the page doesn't hardcode promo policy",
+    "Empty state links back to the catalog via continueHref"
+  ],
+  "dataContract": {
+    "consumes": ["Cart", "LineItem", "CostBreakdown"],
+    "emits": ["onQuantityChange(lineId, quantity)", "onRemove(lineId)", "onCheckout()"]
+  },
+  "patterns": [
+    { "pattern": "Cart as review surface; costs surfaced before checkout", "source": "https://baymard.com/learn/checkout-flow-ux-optimization" },
+    { "pattern": "Drawer vs page trade-offs (mobile)", "source": "https://ecomhint.com/blog/cart-drawer-vs-cart-page" },
+    { "pattern": "Cart editing expectations", "source": "https://belvg.com/blog/best-practices-for-ecommerce-shopping-carts.html" }
+  ],
+  "antiPatterns": [
+    "A cart page that can't edit quantities",
+    "Checkout CTA pushed below upsell walls",
+    "Empty cart with no path back to the catalog",
+    "Recomputing totals in the page and drifting from the server cart",
+    "Hiding the continue-shopping path to 'trap' shoppers into checkout"
+  ],
+  "a11y": [
+    "Single page heading with the item count; the list is labeled",
+    "All row controls inherit line-item's named-control guarantees",
+    "Totals changes announced once via order-summary's live region (announceChanges)",
+    "Checkout CTA is a real link or button with the visible name 'Checkout'",
+    "Empty state message is plain text with a real link"
+  ],
+  "pairsWith": ["line-item", "order-summary", "promo-code-input", "cart-drawer", "shipping-progress-bar"]
+}
