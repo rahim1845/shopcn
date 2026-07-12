@@ -4,6 +4,40 @@ Newest entries first. Every session appends: did / why / result / half-finished.
 
 ---
 
+## 2026-07-12 — Step 4: demo subset complete (Claude Code)
+
+**Did** — price, add-to-cart-button, product-card, cart-drawer, each through
+the full loop (research → context.json → build → tests+axe → demo). 75
+registry tests green. Notables per component:
+- **price**: all money through Intl.NumberFormat (fraction digits from the
+  currency itself — JPY safe); sale = `<s>` + sr-only "Current/Original
+  price:" labels (strikethrough alone is silent to SRs); compareAt ≤ current
+  or cross-currency → treated as data error, renders plain. Loading skeleton,
+  never a fake $0.00.
+- **add-to-cart-button**: busy uses aria-disabled + activation guard (native
+  disabled would dump SR focus to body); never-actionable states use native
+  disabled; role=status live region announces adding/added/error; success
+  auto-reverts; rejected onAdd recovers to idle with inline error.
+- **product-card**: stretched-link pattern — exactly ONE interactive element;
+  fixed-aspect image box (zero CLS); rating hidden entirely at 0 reviews;
+  OOS = text + mute, still linkable; price delegated to price component.
+- **cart-drawer**: Radix Dialog (APG modal correctness for free — §2 says
+  use primitives); tests verify focus trap, Esc-close, focus restore to
+  trigger; subtotal-only totals + "calculated at checkout"; per-line named
+  controls; empty state is never a dead end; presentational (no cart state).
+
+**Fix of note** — replaced a fake-timers test that hung (vitest fake timers
+don't drive RTL waitFor) with a short real-timer hold.
+
+**Founder note** — line-item markup currently lives inside cart-drawer;
+extracting the standalone line-item component happens in step 11 (cart
+group) per the build order.
+
+**Result** — Phase-2 component set done. **Next** — step 5: apps/www +
+registry endpoints + CLI install verification.
+
+---
+
 ## 2026-07-12 — Step 3: variant-selector (Claude Code)
 
 **Did** — Full per-component loop, establishing the template:
