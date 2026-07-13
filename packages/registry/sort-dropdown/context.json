@@ -1,0 +1,55 @@
+{
+  "specVersion": "0.1",
+  "name": "sort-dropdown",
+  "purpose": "Listing sort as a native labeled <select> — the one dropdown that should never be custom: OS pickers on mobile, native keyboard and screen-reader behavior, zero re-implementation risk.",
+  "whenToUse": [
+    "Above product grids and search results",
+    "Any 'order this list by' control",
+    "As the pattern for long single-choice lists elsewhere (variant-selector's whenNotToUse points here for 10+ values)"
+  ],
+  "whenNotToUse": [
+    {
+      "situation": "Multi-select refinement",
+      "useInstead": "filter-panel"
+    },
+    {
+      "situation": "2–5 visible mutually exclusive choices",
+      "useInstead": "variant-selector"
+    }
+  ],
+  "anatomy": [
+    { "part": "label", "role": "Visible 'Sort by' label (labelHidden collapses to sr-only), associated with the select" },
+    { "part": "select", "role": "Native <select> with the sort options" }
+  ],
+  "states": {
+    "default": "Current sort selected and visible in the closed control",
+    "disabled": "Natively disabled while results are unavailable",
+    "loading": "aria-hidden skeleton"
+  },
+  "behavior": [
+    "Native select, deliberately: custom listboxes break mobile OS pickers and add ARIA risk for zero commerce value",
+    "Controlled: value + onChange(value); sorting is listing state",
+    "Changing sort must never reset the consumer's filters — coupling warning documented for integrators",
+    "The current option is always visible in the closed control (no placeholder-style 'Sort by…')"
+  ],
+  "dataContract": {
+    "consumes": [],
+    "emits": ["onChange(value: string)"]
+  },
+  "patterns": [
+    { "pattern": "Native select component guidance", "source": "https://design-system.service.gov.uk/components/select/" },
+    { "pattern": "Drop-down menu usage research", "source": "https://www.nngroup.com/articles/drop-down-menus/" }
+  ],
+  "antiPatterns": [
+    "Custom dropdowns that break iOS/Android native pickers",
+    "Unlabeled sort icon buttons",
+    "Sort changes silently resetting active filters",
+    "Placeholder-only display hiding the current sort"
+  ],
+  "a11y": [
+    "Native select semantics — keyboard, SR, mobile pickers all free",
+    "Real <label> association; labelHidden keeps it for screen readers",
+    "Focus ring from theme tokens"
+  ],
+  "pairsWith": ["product-grid", "filter-panel", "search-bar", "pagination-load-more"]
+}

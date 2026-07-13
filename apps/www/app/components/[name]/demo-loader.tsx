@@ -9,13 +9,17 @@
 import type * as React from "react";
 import AddToCartButtonDemo from "@/registry/add-to-cart-button/demo";
 import AddressFormDemo from "@/registry/address-form/demo";
+import BreadcrumbsDemo from "@/registry/breadcrumbs/demo";
 import BuyNowButtonDemo from "@/registry/buy-now-button/demo";
 import CartDrawerDemo from "@/registry/cart-drawer/demo";
 import CartPageDemo from "@/registry/cart-page/demo";
 import CheckoutStepsDemo from "@/registry/checkout-steps/demo";
+import CategoryCardDemo from "@/registry/category-card/demo";
 import ExpressCheckoutButtonsDemo from "@/registry/express-checkout-buttons/demo";
+import FilterPanelDemo from "@/registry/filter-panel/demo";
 import LineItemDemo from "@/registry/line-item/demo";
 import OrderReviewBlockDemo from "@/registry/order-review-block/demo";
+import PaginationLoadMoreDemo from "@/registry/pagination-load-more/demo";
 import OrderSummaryDemo from "@/registry/order-summary/demo";
 import PaymentMethodSelectorDemo from "@/registry/payment-method-selector/demo";
 import PriceDemo from "@/registry/price/demo";
@@ -28,7 +32,10 @@ import PromoCodeInputDemo from "@/registry/promo-code-input/demo";
 import QuantityStepperDemo from "@/registry/quantity-stepper/demo";
 import RatingStarsDemo from "@/registry/rating-stars/demo";
 import ReviewsSectionDemo from "@/registry/reviews-section/demo";
+import SearchBarDemo from "@/registry/search-bar/demo";
 import ShippingMethodSelectorDemo from "@/registry/shipping-method-selector/demo";
+import SortDropdownDemo from "@/registry/sort-dropdown/demo";
+import StoreNavDemo from "@/registry/store-nav/demo";
 import StockIndicatorDemo from "@/registry/stock-indicator/demo";
 import VariantSelectorDemo from "@/registry/variant-selector/demo";
 import WishlistToggleDemo from "@/registry/wishlist-toggle/demo";
@@ -36,13 +43,17 @@ import WishlistToggleDemo from "@/registry/wishlist-toggle/demo";
 const DEMOS: Record<string, React.ComponentType> = {
   "add-to-cart-button": AddToCartButtonDemo,
   "address-form": AddressFormDemo,
+  breadcrumbs: BreadcrumbsDemo,
+  "category-card": CategoryCardDemo,
   "buy-now-button": BuyNowButtonDemo,
   "cart-drawer": CartDrawerDemo,
   "cart-page": CartPageDemo,
   "checkout-steps": CheckoutStepsDemo,
   "express-checkout-buttons": ExpressCheckoutButtonsDemo,
+  "filter-panel": FilterPanelDemo,
   "line-item": LineItemDemo,
   "order-review-block": OrderReviewBlockDemo,
+  "pagination-load-more": PaginationLoadMoreDemo,
   "order-summary": OrderSummaryDemo,
   "payment-method-selector": PaymentMethodSelectorDemo,
   price: PriceDemo,
@@ -55,7 +66,10 @@ const DEMOS: Record<string, React.ComponentType> = {
   "quantity-stepper": QuantityStepperDemo,
   "rating-stars": RatingStarsDemo,
   "reviews-section": ReviewsSectionDemo,
+  "search-bar": SearchBarDemo,
   "shipping-method-selector": ShippingMethodSelectorDemo,
+  "sort-dropdown": SortDropdownDemo,
+  "store-nav": StoreNavDemo,
   "stock-indicator": StockIndicatorDemo,
   "variant-selector": VariantSelectorDemo,
   "wishlist-toggle": WishlistToggleDemo,

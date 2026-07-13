@@ -1,0 +1,64 @@
+{
+  "specVersion": "0.1",
+  "name": "filter-panel",
+  "purpose": "Faceted filtering with the honesty rules: options never vanish (zero-count values stay visible and muted), applied filters are removable chips in plain sight, and everything is a real checkbox.",
+  "whenToUse": [
+    "Category and search pages beside product-grid",
+    "Any multi-select refinement over a listing",
+    "Inside a mobile drawer/sheet (the consumer provides the container)"
+  ],
+  "whenNotToUse": [
+    {
+      "situation": "Single mutually exclusive ordering choice",
+      "useInstead": "sort-dropdown"
+    },
+    {
+      "situation": "Free-text queries",
+      "useInstead": "search-bar"
+    }
+  ],
+  "anatomy": [
+    { "part": "applied chips", "role": "Removable chips for every active filter + a Clear all button; rendered above the groups when anything is selected" },
+    { "part": "group", "role": "Disclosure button (aria-expanded/controls) over each facet's option list; open by default" },
+    { "part": "option", "role": "Native checkbox with visible label and muted result count" },
+    { "part": "count", "role": "Per-option result count — zero-count options stay visible, muted" }
+  ],
+  "states": {
+    "default": "All groups open, nothing selected, no chips row",
+    "filtered": "Selections checked + chips row with per-chip remove and Clear all",
+    "collapsedGroup": "A group the user closed stays closed (never auto-reopens)",
+    "zeroCount": "Options with count 0 remain visible and muted — filtered-out is not nonexistent",
+    "loading": "aria-hidden skeleton groups"
+  },
+  "behavior": [
+    "Controlled: selected = { [groupId]: string[] } + onChange(next) — filter state belongs to the listing",
+    "Changes apply immediately (public research favors immediate on desktop); batch-apply stores debounce in their handler",
+    "Chips are accessibly named 'Remove filter: {group}: {option}'; Clear all resets everything",
+    "Groups are disclosures the user controls; the component never auto-collapses or auto-expands after mount",
+    "Zero-count options render disabled-looking but still toggleable (counts can be stale; the grid is the truth)",
+    "Result-count feedback is the grid's job (its totalCount) — the panel adds no competing live region"
+  ],
+  "dataContract": {
+    "consumes": [],
+    "emits": ["onChange(selected: Record<string, string[]>)"]
+  },
+  "patterns": [
+    { "pattern": "Filters and facets research", "source": "https://www.nngroup.com/articles/filters-vs-facets/" },
+    { "pattern": "W3C APG disclosure pattern", "source": "https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/" },
+    { "pattern": "Listing refinement conventions", "source": "https://baymard.com/learn/checkout-flow-ux-optimization" }
+  ],
+  "antiPatterns": [
+    "Hiding zero-count options (users can't tell filtered-out from nonexistent)",
+    "Applied filters buried in groups with no chips row",
+    "Div-checkboxes without form semantics",
+    "Auto-collapsing groups the user opened",
+    "A live region announcing every checkbox toggle (the grid count is the feedback)"
+  ],
+  "a11y": [
+    "Group headers are disclosure buttons with aria-expanded + aria-controls",
+    "Native checkboxes with full visible labels; counts inside the label text",
+    "Chips named 'Remove filter: …'; Clear all is a plain named button",
+    "No competing live regions — the listing announces result changes"
+  ],
+  "pairsWith": ["product-grid", "sort-dropdown", "search-bar", "pagination-load-more"]
+}

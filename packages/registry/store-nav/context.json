@@ -1,0 +1,63 @@
+{
+  "specVersion": "0.1",
+  "name": "store-nav",
+  "purpose": "The store header shell: labeled navigation landmark, a cart trigger whose accessible name carries the live item count, and a mobile disclosure menu — with search/account/cart slots so stores compose their own pieces in.",
+  "whenToUse": [
+    "The site-wide store header",
+    "Composing search-bar and cart-drawer's trigger into one coherent landmark",
+    "Simple category navigation (a handful of links)"
+  ],
+  "whenNotToUse": [
+    {
+      "situation": "Mega-menus with nested category panels — a separate pattern",
+      "useInstead": "category-card"
+    },
+    {
+      "situation": "In-page hierarchy trails",
+      "useInstead": "breadcrumbs"
+    }
+  ],
+  "anatomy": [
+    { "part": "header", "role": "<header> containing one <nav> landmark labeled 'Store'" },
+    { "part": "logo", "role": "Home link named by the store name (text or consumer logo node)" },
+    { "part": "links", "role": "<ul> of primary links; active page gets aria-current=\"page\"" },
+    { "part": "mobile toggle", "role": "Disclosure button (aria-expanded/controls) named 'Menu'; collapses links on small screens" },
+    { "part": "slots", "role": "searchSlot / accountSlot / cartTrigger ReactNodes — composition over configuration" },
+    { "part": "cart count", "role": "Built-in cart button variant whose NAME includes the count ('Cart, 3 items'); badge visual aria-hidden; count changes announced politely" }
+  ],
+  "states": {
+    "default": "Desktop row: logo, links, slots, cart",
+    "mobileMenuOpen": "Disclosure expanded: links stack below the bar",
+    "cartUpdated": "Count change reflected in the button name and announced politely",
+    "loading": "aria-hidden skeleton bar"
+  },
+  "behavior": [
+    "One nav landmark; links as a list; activeHref drives aria-current",
+    "The built-in cart button (cartCount + onCartClick) names itself with the live count; stores using cart-drawer pass its trigger via cartTrigger instead and own the naming there",
+    "Mobile menu is a plain disclosure — no focus trap (it's not modal), Escape not required; the toggle reflects aria-expanded",
+    "Slots render verbatim: search-bar in searchSlot, account links in accountSlot",
+    "Sticky positioning is the consumer layout's decision"
+  ],
+  "dataContract": {
+    "consumes": ["Cart"],
+    "emits": ["onCartClick()"]
+  },
+  "patterns": [
+    { "pattern": "Disclosure navigation menus", "source": "https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/examples/disclosure-navigation/" },
+    { "pattern": "Hamburger menu trade-offs", "source": "https://www.nngroup.com/articles/hamburger-menus/" },
+    { "pattern": "Cart visibility conventions", "source": "https://baymard.com/learn/checkout-flow-ux-optimization" }
+  ],
+  "antiPatterns": [
+    "Cart count only as a visual badge (screen readers hear 'button')",
+    "Hamburger toggles without aria-expanded or a name",
+    "Logo links with no accessible name",
+    "Nav links as bare divs outside any landmark"
+  ],
+  "a11y": [
+    "header + labeled nav landmark; links in a list with aria-current",
+    "Cart button named with the live count; visual badge aria-hidden; changes announced via role=status",
+    "Mobile toggle is a named disclosure button with aria-expanded + aria-controls",
+    "All slots keep their own components' semantics"
+  ],
+  "pairsWith": ["search-bar", "cart-drawer", "breadcrumbs", "announcement-bar"]
+}

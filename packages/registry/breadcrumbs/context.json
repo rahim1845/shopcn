@@ -1,0 +1,58 @@
+{
+  "specVersion": "0.1",
+  "name": "breadcrumbs",
+  "purpose": "Location trail per the APG breadcrumb pattern exactly: nav landmark, ordered list, unlinked current page with aria-current, separators that screen readers never hear.",
+  "whenToUse": [
+    "Product pages (Home / Category / Product)",
+    "Category and search pages deeper than one level",
+    "Any hierarchy deeper than two levels"
+  ],
+  "whenNotToUse": [
+    {
+      "situation": "Linear multi-step flows",
+      "useInstead": "checkout-steps"
+    },
+    {
+      "situation": "Primary navigation",
+      "useInstead": "store-nav"
+    }
+  ],
+  "anatomy": [
+    { "part": "nav", "role": "<nav aria-label=\"Breadcrumb\"> landmark" },
+    { "part": "list", "role": "<ol> — trails are ordered" },
+    { "part": "crumb", "role": "Link for ancestors; plain text with aria-current=\"page\" for the current page" },
+    { "part": "separator", "role": "aria-hidden glyph between crumbs — never part of link text" }
+  ],
+  "states": {
+    "default": "Ancestors linked, current page unlinked with aria-current",
+    "single": "Only one item: renders nothing (a one-crumb trail is noise)",
+    "loading": "aria-hidden skeleton"
+  },
+  "behavior": [
+    "items: { label, href? }[]; the LAST item is the current page — rendered unlinked with aria-current regardless of href",
+    "Separators are decorative and aria-hidden",
+    "One item renders nothing; trails need at least an ancestor to be useful",
+    "No truncation logic in v1 — long trails are an information-architecture problem first (documented)"
+  ],
+  "dataContract": {
+    "consumes": [],
+    "emits": []
+  },
+  "patterns": [
+    { "pattern": "W3C APG breadcrumb pattern", "source": "https://www.w3.org/WAI/ARIA/apg/patterns/breadcrumb/" },
+    { "pattern": "Breadcrumb usability research", "source": "https://www.nngroup.com/articles/breadcrumbs/" }
+  ],
+  "antiPatterns": [
+    "Separators read aloud ('Home slash Shoes slash…')",
+    "Current page rendered as a self-link",
+    "Chevron divs with no nav/list semantics",
+    "Breadcrumbs replacing primary navigation"
+  ],
+  "a11y": [
+    "nav landmark labeled 'Breadcrumb'; ordered list",
+    "aria-current=\"page\" on the current item",
+    "Separators aria-hidden",
+    "Links are real anchors"
+  ],
+  "pairsWith": ["store-nav", "product-gallery", "product-grid", "category-card"]
+}

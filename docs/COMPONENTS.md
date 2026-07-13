@@ -41,13 +41,13 @@ variant-selector → product-card → price → add-to-cart-button → cart-draw
 - [x] order-review-block
 
 ## Discovery / nav (7)
-- [ ] search-bar
-- [ ] filter-panel
-- [ ] sort-dropdown
-- [ ] breadcrumbs
-- [ ] pagination-load-more
-- [ ] category-card
-- [ ] store-nav
+- [x] search-bar
+- [x] filter-panel
+- [x] sort-dropdown
+- [x] breadcrumbs
+- [x] pagination-load-more
+- [x] category-card
+- [x] store-nav
 
 ## Post-purchase (3)
 - [ ] order-confirmation

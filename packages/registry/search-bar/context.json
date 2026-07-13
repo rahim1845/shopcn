@@ -1,0 +1,62 @@
+{
+  "specVersion": "0.1",
+  "name": "search-bar",
+  "purpose": "The store search form done right: a real search landmark with a labeled field, working Enter submit, a clear button that doesn't strand focus, and polite busy announcements. Search users convert at roughly twice the rate of browsers — this field earns its pixels.",
+  "whenToUse": [
+    "Store headers (inside store-nav's search slot)",
+    "Search pages and empty-state 'try searching' prompts",
+    "Any product query entry"
+  ],
+  "whenNotToUse": [
+    {
+      "situation": "Autocomplete/suggestion dropdowns — that's an APG combobox, a separate heavier pattern",
+      "useInstead": "sort-dropdown"
+    },
+    {
+      "situation": "Filtering an already-loaded listing",
+      "useInstead": "filter-panel"
+    }
+  ],
+  "anatomy": [
+    { "part": "form", "role": "<form role=search> landmark; native submit so Enter works" },
+    { "part": "input", "role": "type=search field with a real (visually hidden) label" },
+    { "part": "clear", "role": "× button, rendered only when text exists; clears and returns focus to the input" },
+    { "part": "submit", "role": "Named 'Search' button" },
+    { "part": "status", "role": "Polite live region announcing the searching state" }
+  ],
+  "states": {
+    "default": "Empty field; no clear button",
+    "filled": "Text present: clear button appears",
+    "searching": "Consumer sets searching: polite announcement, input stays editable",
+    "disabled": "Whole form disabled (catalog offline)",
+    "loading": "aria-hidden skeleton"
+  },
+  "behavior": [
+    "Native form submission — Enter submits; onSearch(query) receives the trimmed query; empty queries are swallowed",
+    "Controlled or uncontrolled: `value`+`onValueChange` for live-updating consumers, internal state otherwise",
+    "Clear empties the field, fires onValueChange(''), and returns focus to the input — never to body",
+    "`searching` is display state from the consumer (they own the request); announced politely",
+    "No suggestion logic — composing a combobox on top is a future component"
+  ],
+  "dataContract": {
+    "consumes": [],
+    "emits": ["onSearch(query: string)", "onValueChange(value: string)"]
+  },
+  "patterns": [
+    { "pattern": "Search landmark", "source": "https://www.w3.org/WAI/ARIA/apg/patterns/landmarks/examples/search.html" },
+    { "pattern": "Visible, simple search", "source": "https://www.nngroup.com/articles/search-visible-and-simple/" }
+  ],
+  "antiPatterns": [
+    "Icon-only search buttons with no accessible name",
+    "Clear buttons that strand focus on body",
+    "Click-handler-only search that ignores Enter",
+    "Placeholder as the only label"
+  ],
+  "a11y": [
+    "role=search landmark; input labeled (sr-only label + placeholder)",
+    "Clear and submit buttons individually named",
+    "Searching announced via role=status",
+    "Focus returned to the input after clearing"
+  ],
+  "pairsWith": ["store-nav", "product-grid", "filter-panel", "sort-dropdown"]
+}

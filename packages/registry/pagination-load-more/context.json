@@ -1,0 +1,59 @@
+{
+  "specVersion": "0.1",
+  "name": "pagination-load-more",
+  "purpose": "The load-more pattern research favors for commerce listings: a real button with 'Showing X of Y' context and polite announcements when items arrive — user control without the infinite-scroll footer trap.",
+  "whenToUse": [
+    "Below product-grid on category and search pages",
+    "Review lists (reviews-section) and order history",
+    "Any appendable collection with a known total"
+  ],
+  "whenNotToUse": [
+    {
+      "situation": "Content where deep-linking specific pages matters (SEO archives)",
+      "useInstead": "breadcrumbs"
+    },
+    {
+      "situation": "Small collections that fit on one screen",
+      "useInstead": "product-grid"
+    }
+  ],
+  "anatomy": [
+    { "part": "progress", "role": "'Showing X of Y products' text — real context, always visible" },
+    { "part": "button", "role": "Named 'Load more' button; aria-disabled while loading" },
+    { "part": "status", "role": "Polite live region announcing '{n} more loaded' after each append" }
+  ],
+  "states": {
+    "default": "Progress + active button",
+    "loadingMore": "Button aria-disabled with 'Loading…' label; focus stays on it",
+    "complete": "All items shown: button gone, progress text remains",
+    "loading": "Initial listing still loading: skeleton (progress unknown)"
+  },
+  "behavior": [
+    "shownCount/totalCount drive everything: button renders only while shown < total",
+    "onLoadMore fires on activation; the consumer appends items and updates shownCount",
+    "When shownCount grows, the delta is announced politely ('12 more products loaded')",
+    "Focus remains on the button after loading (the natural next action is loading more); when the button disappears at completion, focus falls back naturally to the document flow",
+    "Item label ('products', 'reviews') is configurable for reuse across list types"
+  ],
+  "dataContract": {
+    "consumes": [],
+    "emits": ["onLoadMore()"]
+  },
+  "patterns": [
+    { "pattern": "Infinite scroll vs load-more research", "source": "https://www.nngroup.com/articles/infinite-scrolling/" },
+    { "pattern": "Listing pagination conventions", "source": "https://baymard.com/blog/current-state-ecommerce-product-page-ux" }
+  ],
+  "antiPatterns": [
+    "Infinite scroll making footers unreachable",
+    "Silent item appends screen readers never hear",
+    "Load-more with no progress context",
+    "Scroll position jumping after append"
+  ],
+  "a11y": [
+    "Native named button; busy = aria-disabled (focus preserved)",
+    "Appends announced once via role=status",
+    "Progress is plain text",
+    "No scroll hijacking"
+  ],
+  "pairsWith": ["product-grid", "reviews-section", "order-history-item", "filter-panel"]
+}

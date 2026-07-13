@@ -1,0 +1,59 @@
+{
+  "specVersion": "0.1",
+  "name": "category-card",
+  "purpose": "Navigational category tile with product-card's structural guarantees (one stretched link, reserved image aspect) but tuned for wayfinding: label-first naming and real text that never gets baked into imagery.",
+  "whenToUse": [
+    "Homepage category sections",
+    "Collection index pages",
+    "'Shop by' navigation blocks"
+  ],
+  "whenNotToUse": [
+    {
+      "situation": "Individual products",
+      "useInstead": "product-card"
+    },
+    {
+      "situation": "Primary header navigation",
+      "useInstead": "store-nav"
+    }
+  ],
+  "anatomy": [
+    { "part": "article", "role": "Tile container; heading holds the category name" },
+    { "part": "stretched link", "role": "One anchor named by the category label, covering the tile" },
+    { "part": "image box", "role": "Reserved aspect (default 4/3); category imagery is decorative when the label carries the meaning (alt may be empty)" },
+    { "part": "label", "role": "Real text below the image (default) — never baked into imagery" },
+    { "part": "count", "role": "Optional 'N products' line" }
+  ],
+  "states": {
+    "default": "Image + label (+ count)",
+    "noImage": "Text-only tile keeps identical link semantics",
+    "loading": "aria-hidden skeleton tile"
+  },
+  "behavior": [
+    "Exactly one interactive element: the stretched link",
+    "Label is HTML text — translatable, findable, restyled by tokens; imagery never contains the words",
+    "Image alt may be empty when the visible label names the destination (decorative imagery rule)",
+    "Fixed aspect box reserves space (zero CLS)"
+  ],
+  "dataContract": {
+    "consumes": ["Image"],
+    "emits": []
+  },
+  "patterns": [
+    { "pattern": "Card component conventions (single link)", "source": "https://www.nngroup.com/articles/cards-component/" },
+    { "pattern": "Decorative images and empty alt", "source": "https://www.w3.org/WAI/tutorials/images/decorative/" }
+  ],
+  "antiPatterns": [
+    "Category names baked into image files",
+    "Nested 'Shop now' links inside the tile link",
+    "Unreserved image space causing grid shift",
+    "Tiles that are divs with onClick"
+  ],
+  "a11y": [
+    "article + heading + one stretched link named by the label",
+    "Decorative imagery with empty alt when the label names the destination",
+    "Count is supplementary text",
+    "Focus ring on the stretched link's overlay"
+  ],
+  "pairsWith": ["product-grid", "store-nav", "breadcrumbs"]
+}
