@@ -1,0 +1,61 @@
+{
+  "specVersion": "0.1",
+  "name": "order-confirmation",
+  "purpose": "The anxiety-resolving success page: unmistakable confirmation heading with the order number, the email it went to, and the full order composed from read-only sub-components — because 'did it work?' drives duplicate orders and support tickets.",
+  "whenToUse": [
+    "The post-purchase thank-you page",
+    "Order detail pages in accounts (retitled via labels)",
+    "Web views of confirmation emails"
+  ],
+  "whenNotToUse": [
+    {
+      "situation": "Pre-purchase review",
+      "useInstead": "order-review-block"
+    },
+    {
+      "situation": "Live fulfillment progress (compose it below via its own component)",
+      "useInstead": "order-tracking-timeline"
+    }
+  ],
+  "anatomy": [
+    { "part": "header", "role": "h1 'Thanks — your order is confirmed' + order number emphasized + optional 'sent to {email}' note" },
+    { "part": "details", "role": "order-review-block rows (read-only): address, shipping method — composed, not re-implemented" },
+    { "part": "items", "role": "Read-only line-item list" },
+    { "part": "totals", "role": "order-summary in complete mode" },
+    { "part": "continue", "role": "Continue-shopping link — never a dead end" },
+    { "part": "extra slot", "role": "children for tracking timeline, support links, referral CTAs" }
+  ],
+  "states": {
+    "default": "Full composition with details, items, totals",
+    "minimal": "Order without address/shipping data still confirms cleanly (digital goods)",
+    "loading": "aria-hidden skeleton page"
+  },
+  "behavior": [
+    "Consumes an Order and composes read-only sub-components — zero re-implementation, zero recomputation",
+    "The order number is in the heading's section as emphasized text; confirmationEmail renders the 'sent to' note showing WHICH email",
+    "Address and shipping rows appear only when present on the Order",
+    "The page IS the announcement — navigation to it conveys success; no extra live regions",
+    "continueHref is always rendered"
+  ],
+  "dataContract": {
+    "consumes": ["Order", "Address", "LineItem", "CostBreakdown"],
+    "emits": []
+  },
+  "patterns": [
+    { "pattern": "Post-purchase confirmation expectations", "source": "https://baymard.com/learn/checkout-flow-ux-optimization" },
+    { "pattern": "Check-answers composition", "source": "https://design-system.service.gov.uk/patterns/check-answers/" }
+  ],
+  "antiPatterns": [
+    "No visible order number",
+    "Totals differing from the charged amount",
+    "Dead-end page with no continue path",
+    "'Check your email' without naming the email"
+  ],
+  "a11y": [
+    "Single h1 carrying the success message",
+    "Composed sub-components keep their own semantics (dl rows, list items, summary group)",
+    "Order number as emphasized text, not color alone",
+    "Real link for continue-shopping"
+  ],
+  "pairsWith": ["order-review-block", "line-item", "order-summary", "order-tracking-timeline"]
+}

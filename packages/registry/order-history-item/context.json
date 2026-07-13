@@ -1,0 +1,60 @@
+{
+  "specVersion": "0.1",
+  "name": "order-history-item",
+  "purpose": "One order row in the account's order list — number, locale date, text-carrying status, total, and exactly one link — so 'where's my stuff' starts from a scannable, accessible list.",
+  "whenToUse": [
+    "Account order-history lists",
+    "'Recent orders' dashboard blocks",
+    "Support-facing order lookups"
+  ],
+  "whenNotToUse": [
+    {
+      "situation": "The full order detail view",
+      "useInstead": "order-confirmation"
+    },
+    {
+      "situation": "Fulfillment progress",
+      "useInstead": "order-tracking-timeline"
+    }
+  ],
+  "anatomy": [
+    { "part": "row", "role": "<li> + <article>; heading is the order number" },
+    { "part": "stretched link", "role": "One anchor named 'View order {number}' covering the row" },
+    { "part": "meta", "role": "Locale-formatted <time> date + item count" },
+    { "part": "status", "role": "Token-colored chip with TEXT (delivered=success, cancelled/refunded=muted, else neutral)" },
+    { "part": "total", "role": "Order total via the price component" }
+  ],
+  "states": {
+    "default": "Row with all metadata",
+    "delivered": "Status chip in success tokens",
+    "cancelled": "Status chip muted (not alarm-red — it's history, not an error)",
+    "loading": "aria-hidden skeleton row"
+  },
+  "behavior": [
+    "Consumes an Order; renders orderNumber, createdAt (locale <time>), status, cost.total, line count",
+    "Exactly one interactive element: the stretched view link (same rule as every card/row in shopcn)",
+    "Status text comes from a labels map (i18n-ready); color pairs from theme tokens",
+    "Totals render as given — never recomputed"
+  ],
+  "dataContract": {
+    "consumes": ["Order", "OrderStatus"],
+    "emits": []
+  },
+  "patterns": [
+    { "pattern": "Single-link rows", "source": "https://www.nngroup.com/articles/cards-component/" },
+    { "pattern": "Order status communication", "source": "https://baymard.com/learn/checkout-flow-ux-optimization" }
+  ],
+  "antiPatterns": [
+    "Status by chip color alone",
+    "Three competing links per row",
+    "Raw ISO dates",
+    "Client-side recomputed totals"
+  ],
+  "a11y": [
+    "List-item + article semantics; heading names the order",
+    "One stretched link named 'View order {number}'",
+    "<time dateTime> dates; status as text",
+    "Token colors AA-guaranteed by the theme"
+  ],
+  "pairsWith": ["order-tracking-timeline", "order-confirmation", "pagination-load-more"]
+}

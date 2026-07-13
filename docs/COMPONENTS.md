@@ -50,14 +50,14 @@ variant-selector → product-card → price → add-to-cart-button → cart-draw
 - [x] store-nav
 
 ## Post-purchase (3)
-- [ ] order-confirmation
-- [ ] order-tracking-timeline
-- [ ] order-history-item
+- [x] order-confirmation
+- [x] order-tracking-timeline
+- [x] order-history-item
 
 ## Trust / merch (3)
-- [ ] trust-badges
-- [ ] announcement-bar
-- [ ] shipping-progress-bar
+- [x] trust-badges
+- [x] announcement-bar
+- [x] shipping-progress-bar
 
 A component gets its checkbox ONLY at full Definition of Done (brief §8):
 research file + schema-valid context.json + all states + green tests

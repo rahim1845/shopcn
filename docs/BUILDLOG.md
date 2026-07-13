@@ -4,6 +4,49 @@ Newest entries first. Every session appends: did / why / result / half-finished.
 
 ---
 
+## 2026-07-13 — ALL 38 COMPONENTS COMPLETE (Claude Code)
+
+**Founder override:** Rahim instructed building all remaining components now,
+overriding the brief's launch-metrics gate on step 11 ("build all the
+components that are common in all the ecommerce") — logged per §7.
+
+**Did** — the remaining 33 components, each through the full §7 loop
+(research file → context.json → build → tests+axe → demo), committed per
+group:
+- Cart: line-item (extracted; cart-drawer refactored onto it), order-summary,
+  promo-code-input, cart-page
+- Product display: product-gallery (APG tabs + variant-driven), product-badge,
+  rating-stars, reviews-section, product-description-tabs (Radix Tabs),
+  product-grid
+- Buying: quantity-stepper (APG spinbutton), buy-now-button, stock-indicator,
+  wishlist-toggle
+- Checkout: checkout-steps, address-form (GOV.UK pattern: autocomplete
+  tokens, error summary), shipping-method-selector, payment-method-selector
+  (structural PCI boundary), express-checkout-buttons (no fake wallet
+  branding), order-review-block
+- Discovery: search-bar, filter-panel, sort-dropdown (native select),
+  breadcrumbs (APG), pagination-load-more, category-card, store-nav
+- Post-purchase: order-confirmation (pure composition), order-tracking-timeline,
+  order-history-item
+- Trust: trust-badges, announcement-bar, shipping-progress-bar
+
+**Verified** — 394 tests green (347 registry + 25 tokens + 8 types + 14 www);
+lint/typecheck clean; prod build clean (44 static pages); registry serves
+40 items (38 components + commerce-types + theme-default); docs site shows
+38/38 with live demos; MCP search returns new components; address-form's
+error-summary state browser-verified.
+
+**Notes / flags**
+- reviews-section defines a local Review type — promoting it to
+  @shopcn/types needs founder sign-off.
+- Test-tooling learnings: dom-accessibility-api concatenates label fragments
+  without spaces (use loose regexes); identical section landmarks must be
+  axe-tested separately.
+- Steps 9 (video) + 10 (launch) remain founder actions; step 12 (theme
+  playground + full docs polish) is the last build item.
+
+---
+
 ## 2026-07-13 — shadcn-style docs shell + kill-criterion-2 comparison (Claude Code)
 
 **Docs shell** — per founder screenshot: sticky left sidebar (Sections +

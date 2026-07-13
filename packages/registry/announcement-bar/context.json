@@ -1,0 +1,58 @@
+{
+  "specVersion": "0.1",
+  "name": "announcement-bar",
+  "purpose": "The slim sitewide message bar done without the two classic sins: no auto-rotation, and no live-region abuse announcing a static promo on every page load.",
+  "whenToUse": [
+    "Shipping thresholds and promo codes above the store header",
+    "Holiday shipping deadlines and service notices",
+    "One message at a time, sitewide"
+  ],
+  "whenNotToUse": [
+    {
+      "situation": "Cart-specific threshold progress",
+      "useInstead": "shipping-progress-bar"
+    },
+    {
+      "situation": "Dynamic event feedback (added to cart, errors)",
+      "useInstead": "add-to-cart-button"
+    }
+  ],
+  "anatomy": [
+    { "part": "aside", "role": "<aside> landmark labeled 'Announcement' — supplementary content, NOT an alert" },
+    { "part": "message", "role": "The text; optional single real link (href + linkLabel)" },
+    { "part": "dismiss", "role": "Optional labeled × button emitting onDismiss — persistence is the store's job" }
+  ],
+  "states": {
+    "default": "Message visible",
+    "withLink": "Message + trailing CTA link",
+    "dismissed": "onDismiss fired → consumer unmounts it (and persists the choice)",
+    "loading": "aria-hidden skeleton strip"
+  },
+  "behavior": [
+    "Static landmark, deliberately NOT role=alert/status — announcing a promo on every page load is screen-reader spam",
+    "One message; NO rotation/carousel logic exists (motion + missed content — documented)",
+    "Dismiss emits onDismiss; storing the dismissal (cookie/localStorage) belongs to the store, and re-showing a dismissed bar in-session is an anti-pattern",
+    "intent maps to token pairs (neutral/sale) — AA guaranteed by the theme"
+  ],
+  "dataContract": {
+    "consumes": [],
+    "emits": ["onDismiss()"]
+  },
+  "patterns": [
+    { "pattern": "Landmark regions", "source": "https://www.w3.org/WAI/ARIA/apg/patterns/landmarks/" },
+    { "pattern": "Auto-forwarding/rotation harm", "source": "https://www.nngroup.com/articles/auto-forwarding/" }
+  ],
+  "antiPatterns": [
+    "Auto-rotating announcement carousels",
+    "role=alert on static promos",
+    "Unlabeled dismiss buttons",
+    "Bars reappearing right after dismissal"
+  ],
+  "a11y": [
+    "aside landmark with an accessible name",
+    "Dismiss button named 'Dismiss announcement'",
+    "Real link when a CTA exists",
+    "Token pairs keep text AA against the bar background"
+  ],
+  "pairsWith": ["store-nav", "shipping-progress-bar", "trust-badges"]
+}

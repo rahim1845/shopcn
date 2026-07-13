@@ -1,0 +1,62 @@
+{
+  "specVersion": "0.1",
+  "name": "order-tracking-timeline",
+  "purpose": "Fulfillment progress as an honest ordered timeline: chronological events with machine-readable timestamps, the current state marked with aria-current, and state never conveyed by dot color alone.",
+  "whenToUse": [
+    "Order status/tracking pages",
+    "Order detail views in accounts",
+    "Post-purchase status emails' web views"
+  ],
+  "whenNotToUse": [
+    {
+      "situation": "Pre-purchase checkout progress",
+      "useInstead": "checkout-steps"
+    },
+    {
+      "situation": "Compact status text in order lists",
+      "useInstead": "order-history-item"
+    }
+  ],
+  "anatomy": [
+    { "part": "list", "role": "<ol> of events, oldest first (chronological reading order)" },
+    { "part": "event", "role": "Dot (aria-hidden) + label + <time> timestamp + optional description" },
+    { "part": "current", "role": "The latest event: aria-current=\"step\", emphasized text + filled dot" },
+    { "part": "upcoming", "role": "Optional expected future steps, muted, clearly not yet reached" },
+    { "part": "tracking link", "role": "Labeled external carrier link (trackingNumber + trackingUrl) with rel=noopener" }
+  ],
+  "states": {
+    "default": "Events so far; latest is current",
+    "withUpcoming": "expectedSteps render muted after the current event",
+    "delivered": "Final event current; no upcoming",
+    "empty": "No events yet: single 'Preparing your order' placeholder step",
+    "loading": "aria-hidden skeleton rows"
+  },
+  "behavior": [
+    "Consumes FulfillmentEvent[] (chronological, per the type contract); the LAST event is current",
+    "Timestamps are ISO in, locale-formatted out, in <time dateTime>",
+    "expectedSteps (labels only) render as muted upcoming steps — visibly distinct from completed ones",
+    "Tracking link renders only when both trackingNumber and trackingUrl exist; opens with rel=noopener noreferrer",
+    "No client-side status invention: the component renders exactly the events given"
+  ],
+  "dataContract": {
+    "consumes": ["FulfillmentEvent", "Order"],
+    "emits": []
+  },
+  "patterns": [
+    { "pattern": "aria-current=step for progress position", "source": "https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Attributes/aria-current" },
+    { "pattern": "Post-purchase communication expectations", "source": "https://baymard.com/learn/checkout-flow-ux-optimization" }
+  ],
+  "antiPatterns": [
+    "State conveyed by dot color alone",
+    "Raw ISO strings shown to shoppers",
+    "Carrier links without noopener",
+    "Fabricated 'arriving soon' steps with no data"
+  ],
+  "a11y": [
+    "Ordered list semantics; aria-current on the latest event",
+    "Dots aria-hidden; labels and dates carry the meaning",
+    "<time dateTime> for machine-readable stamps",
+    "External tracking link named ('Track with carrier — 1Z…')"
+  ],
+  "pairsWith": ["order-confirmation", "order-history-item", "order-summary"]
+}

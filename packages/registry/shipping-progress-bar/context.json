@@ -1,0 +1,60 @@
+{
+  "specVersion": "0.1",
+  "name": "shipping-progress-bar",
+  "purpose": "'You're $12 away from free shipping' with a real progressbar role, exact minor-unit math (no 99% rounding limbo), and exactly ONE polite announcement — when the threshold unlocks, not on every cent.",
+  "whenToUse": [
+    "Top of cart-drawer and cart-page (above the line items — the placement research supports)",
+    "Mini-cart summaries",
+    "Any spend-threshold incentive (free shipping, free gift)"
+  ],
+  "whenNotToUse": [
+    {
+      "situation": "Sitewide static promo messaging",
+      "useInstead": "announcement-bar"
+    },
+    {
+      "situation": "Fulfillment progress",
+      "useInstead": "order-tracking-timeline"
+    }
+  ],
+  "anatomy": [
+    { "part": "message", "role": "Visible text: remaining amount or the unlocked message — the meaning never lives in the bar alone" },
+    { "part": "bar", "role": "role=progressbar with aria-valuenow/min/max (labelled by the message); fill switches to the success token when unlocked" },
+    { "part": "announcement", "role": "Polite live region that fires ONCE when the threshold is crossed" }
+  ],
+  "states": {
+    "default": "Below threshold: remaining amount + partial fill",
+    "reached": "Subtotal ≥ threshold: unlocked message + full success-colored fill",
+    "empty": "Zero subtotal renders the full remaining amount (still honest)",
+    "loading": "aria-hidden skeleton strip"
+  },
+  "behavior": [
+    "Consumes subtotal + threshold (Money, SAME currency); remaining = threshold − subtotal in integer minor units — no float drift, no 99.4% limbo",
+    "Mismatched currencies render nothing (data-error tolerance, same rule as price)",
+    "Crossing the threshold announces the unlocked message once, politely; recrossing downward stays silent (no nagging)",
+    "The threshold must reflect the store's REAL shipping policy — lying progress bars are the documented anti-pattern",
+    "Formatting via the price component's money formatter"
+  ],
+  "dataContract": {
+    "consumes": ["Money", "Cart"],
+    "emits": []
+  },
+  "patterns": [
+    { "pattern": "Threshold messaging placement and effects", "source": "https://baymard.com/learn/checkout-flow-ux-optimization" },
+    { "pattern": "Meter/progress semantics", "source": "https://www.w3.org/WAI/ARIA/apg/patterns/meter/" },
+    { "pattern": "Cart incentive conventions", "source": "https://belvg.com/blog/best-practices-for-ecommerce-shopping-carts.html" }
+  ],
+  "antiPatterns": [
+    "Bar-only progress with no textual amount",
+    "Live regions announcing every subtotal change",
+    "Thresholds that don't match the actual shipping policy",
+    "Float math leaving the bar at 99% when the threshold is met"
+  ],
+  "a11y": [
+    "role=progressbar with aria-valuenow/valuemin/valuemax, labelled by the visible message",
+    "Unlock announced once via polite status",
+    "Success color paired with the unlocked text",
+    "All amounts as formatted text"
+  ],
+  "pairsWith": ["cart-drawer", "cart-page", "order-summary", "announcement-bar"]
+}

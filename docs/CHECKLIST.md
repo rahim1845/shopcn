@@ -14,7 +14,7 @@ otherwise. Tick an item only at its Definition of Done (brief §8).
 - [x] **8. www hero + 5 docs pages** _(2026-07-12; generated from context.json; visual direction = founder pass)_
 - [ ] **9. Record 90-sec re-theme video**
 - [ ] **10. Phase 3 launch** _(founder action — escalate, never publish alone)_
-- [ ] **11. (gated on launch metrics) remaining 33 components** — cart → product display → checkout → discovery → post-purchase → trust
+- [x] **11. remaining 33 components** — cart → product display → buying → checkout → discovery → post-purchase → trust _(2026-07-13; founder override of the launch gate — ALL 38 COMPONENTS DONE)_
 - [ ] **12. Theme playground + full docs site**
 
 ## Open items (brief §10 — founder)

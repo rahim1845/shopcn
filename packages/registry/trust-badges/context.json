@@ -1,0 +1,56 @@
+{
+  "specVersion": "0.1",
+  "name": "trust-badges",
+  "purpose": "Concrete reassurance near the buy box — '30-day returns', 'Free shipping over $75' — as honest text-first items. Perceived security is mostly visual reassurance, and concrete claims beat vague shields.",
+  "whenToUse": [
+    "Under add-to-cart in the buy box",
+    "Checkout payment step (reassurance at the anxiety peak)",
+    "Footers with guarantee/returns/shipping policies"
+  ],
+  "whenNotToUse": [
+    {
+      "situation": "Per-product merchandising ('New', '-30%')",
+      "useInstead": "product-badge"
+    },
+    {
+      "situation": "Sitewide promos",
+      "useInstead": "announcement-bar"
+    }
+  ],
+  "anatomy": [
+    { "part": "list", "role": "<ul> of trust items, horizontal (buy box) or stacked (footer)" },
+    { "part": "item", "role": "Optional consumer icon (aria-hidden) + REQUIRED label + optional description" }
+  ],
+  "states": {
+    "default": "Horizontal row",
+    "stacked": "Vertical list with descriptions (footer/checkout)",
+    "loading": "aria-hidden skeleton row"
+  },
+  "behavior": [
+    "Text is required per item — icons are decorative consumer nodes; shopcn ships NO fake security seals or payment marks (trademark + honesty)",
+    "Static content: no links, no handlers — trust claims are statements, not actions",
+    "Docs guidance: claim only what's true (real returns window, real thresholds) — false trust claims are legal exposure",
+    "orientation switches row/stacked layout only"
+  ],
+  "dataContract": {
+    "consumes": [],
+    "emits": []
+  },
+  "patterns": [
+    { "pattern": "Perceived security of payment forms", "source": "https://baymard.com/blog/perceived-security-of-payment-form" },
+    { "pattern": "Trustworthy design signals", "source": "https://www.nngroup.com/articles/trustworthy-design/" }
+  ],
+  "antiPatterns": [
+    "Fake or unearned security seals",
+    "Vague '100% secure' claims with no concrete policy",
+    "Icon-only marks with no text",
+    "Trust badges as dead links"
+  ],
+  "a11y": [
+    "Plain list semantics; labels as real text",
+    "Icons aria-hidden",
+    "No fake interactivity",
+    "Token colors AA-guaranteed"
+  ],
+  "pairsWith": ["add-to-cart-button", "payment-method-selector", "order-summary", "announcement-bar"]
+}
