@@ -4,7 +4,6 @@
  */
 
 import type * as React from "react";
-import { cn } from "@/lib/utils";
 
 const DEFAULT_LABELS = {
   nav: "Breadcrumb",
