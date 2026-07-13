@@ -1,0 +1,62 @@
+{
+  "specVersion": "0.1",
+  "name": "shipping-method-selector",
+  "purpose": "Shipping options as native radios with the pricing honesty rules: 'Free' instead of $0.00, delivery promises visible per option, and an explicit 'enter address first' state instead of a mysterious empty box.",
+  "whenToUse": [
+    "The shipping step of checkout, after an address is known",
+    "Shipping estimates on cart pages (paired with a partial address input)",
+    "Any choice among ShippingMethod values"
+  ],
+  "whenNotToUse": [
+    {
+      "situation": "Choosing payment instruments",
+      "useInstead": "payment-method-selector"
+    },
+    {
+      "situation": "Displaying the already-chosen method in review",
+      "useInstead": "order-review-block"
+    }
+  ],
+  "anatomy": [
+    { "part": "fieldset", "role": "Native fieldset with a visible 'Shipping method' legend" },
+    { "part": "option", "role": "Native radio input; the label contains name, delivery promise, and price together" },
+    { "part": "price", "role": "Right-aligned; zero renders as 'Free' — the one legitimate zero price" },
+    { "part": "promise", "role": "estimatedDelivery text ('2–4 business days') under the name" },
+    { "part": "awaiting state", "role": "'Enter your address to see shipping options' before methods exist" }
+  ],
+  "states": {
+    "default": "Methods listed; selectedId checked",
+    "free": "A zero-price method renders 'Free' instead of a formatted zero",
+    "awaitingAddress": "No methods yet: explanatory text, no empty fieldset",
+    "loading": "aria-hidden skeleton rows"
+  },
+  "behavior": [
+    "NATIVE radio inputs (not ARIA re-creation) — forms get native semantics, keyboard, and autofill for free; APG custom patterns are for non-form widgets",
+    "Controlled: selectedId + onSelect(id); stores decide preselection policy (cheapest/fastest) by passing selectedId",
+    "price.amount === 0 renders the free label — everywhere else in the system zero is suspicious, here it's meaningful",
+    "estimatedDelivery renders verbatim (the type stores displayable text)",
+    "methods.length === 0 renders the awaiting-address message"
+  ],
+  "dataContract": {
+    "consumes": ["ShippingMethod", "Money"],
+    "emits": ["onSelect(methodId: string)"]
+  },
+  "patterns": [
+    { "pattern": "Native radios with full labels", "source": "https://design-system.service.gov.uk/components/radios/" },
+    { "pattern": "Shipping cost transparency", "source": "https://baymard.com/learn/checkout-flow-ux-optimization" },
+    { "pattern": "Form grouping with fieldset/legend", "source": "https://www.w3.org/WAI/tutorials/forms/grouping/" }
+  ],
+  "antiPatterns": [
+    "Custom div-radios that lose keyboard and form semantics",
+    "$0.00 instead of 'Free'",
+    "No preselected method, failing validation invisibly later",
+    "Methods with no delivery promise at all"
+  ],
+  "a11y": [
+    "fieldset + legend group; native radio semantics",
+    "The whole option (name + promise + price) is inside the label — one coherent announcement",
+    "Checked state is native; focus ring from tokens",
+    "Awaiting state is plain text, not an empty landmark"
+  ],
+  "pairsWith": ["address-form", "checkout-steps", "order-summary", "payment-method-selector"]
+}

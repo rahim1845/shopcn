@@ -8,11 +8,16 @@
 
 import type * as React from "react";
 import AddToCartButtonDemo from "@/registry/add-to-cart-button/demo";
+import AddressFormDemo from "@/registry/address-form/demo";
 import BuyNowButtonDemo from "@/registry/buy-now-button/demo";
 import CartDrawerDemo from "@/registry/cart-drawer/demo";
 import CartPageDemo from "@/registry/cart-page/demo";
+import CheckoutStepsDemo from "@/registry/checkout-steps/demo";
+import ExpressCheckoutButtonsDemo from "@/registry/express-checkout-buttons/demo";
 import LineItemDemo from "@/registry/line-item/demo";
+import OrderReviewBlockDemo from "@/registry/order-review-block/demo";
 import OrderSummaryDemo from "@/registry/order-summary/demo";
+import PaymentMethodSelectorDemo from "@/registry/payment-method-selector/demo";
 import PriceDemo from "@/registry/price/demo";
 import ProductBadgeDemo from "@/registry/product-badge/demo";
 import ProductCardDemo from "@/registry/product-card/demo";
@@ -23,17 +28,23 @@ import PromoCodeInputDemo from "@/registry/promo-code-input/demo";
 import QuantityStepperDemo from "@/registry/quantity-stepper/demo";
 import RatingStarsDemo from "@/registry/rating-stars/demo";
 import ReviewsSectionDemo from "@/registry/reviews-section/demo";
+import ShippingMethodSelectorDemo from "@/registry/shipping-method-selector/demo";
 import StockIndicatorDemo from "@/registry/stock-indicator/demo";
 import VariantSelectorDemo from "@/registry/variant-selector/demo";
 import WishlistToggleDemo from "@/registry/wishlist-toggle/demo";
 
 const DEMOS: Record<string, React.ComponentType> = {
   "add-to-cart-button": AddToCartButtonDemo,
+  "address-form": AddressFormDemo,
   "buy-now-button": BuyNowButtonDemo,
   "cart-drawer": CartDrawerDemo,
   "cart-page": CartPageDemo,
+  "checkout-steps": CheckoutStepsDemo,
+  "express-checkout-buttons": ExpressCheckoutButtonsDemo,
   "line-item": LineItemDemo,
+  "order-review-block": OrderReviewBlockDemo,
   "order-summary": OrderSummaryDemo,
+  "payment-method-selector": PaymentMethodSelectorDemo,
   price: PriceDemo,
   "product-badge": ProductBadgeDemo,
   "product-card": ProductCardDemo,
@@ -44,6 +55,7 @@ const DEMOS: Record<string, React.ComponentType> = {
   "quantity-stepper": QuantityStepperDemo,
   "rating-stars": RatingStarsDemo,
   "reviews-section": ReviewsSectionDemo,
+  "shipping-method-selector": ShippingMethodSelectorDemo,
   "stock-indicator": StockIndicatorDemo,
   "variant-selector": VariantSelectorDemo,
   "wishlist-toggle": WishlistToggleDemo,

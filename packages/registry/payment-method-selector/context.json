@@ -1,0 +1,60 @@
+{
+  "specVersion": "0.1",
+  "name": "payment-method-selector",
+  "purpose": "Payment method CHOICE as native radios with per-method detail slots — structurally incapable of touching card data: the PSP's own elements render in the slot, shopcn never owns a payment input.",
+  "whenToUse": [
+    "The payment step of checkout",
+    "Choosing among card / wallet / PayPal / cash-on-delivery style options",
+    "Any flow where the selected method reveals PSP-owned fields below it"
+  ],
+  "whenNotToUse": [
+    {
+      "situation": "Wallet fast-paths at the top of checkout",
+      "useInstead": "express-checkout-buttons"
+    },
+    {
+      "situation": "Displaying the chosen method in the review step",
+      "useInstead": "order-review-block"
+    }
+  ],
+  "anatomy": [
+    { "part": "fieldset", "role": "Native fieldset with 'Payment method' legend" },
+    { "part": "option", "role": "Native radio; label holds method name + description; optional consumer icon (aria-hidden)" },
+    { "part": "detail slot", "role": "The SELECTED method's detail ReactNode (PSP elements, COD note) rendered directly below its option in DOM order" }
+  ],
+  "states": {
+    "default": "Methods listed; selected method's detail slot expanded",
+    "collapsed": "No selection yet: no detail visible",
+    "disabledOption": "Individually disabled methods (e.g. COD unavailable for region) stay visible with a reason in their description",
+    "loading": "aria-hidden skeleton rows"
+  },
+  "behavior": [
+    "UI ONLY (brief §2): the component owns ZERO payment inputs — card fields, IBANs, wallets all live in the consumer's `detail` node (their PSP's elements). This is a structural PCI boundary, not a convention",
+    "Native radios; controlled selectedId + onSelect",
+    "Only the selected method's detail renders, immediately after its option (conditional-reveal pattern)",
+    "Disabled options stay visible with their reason (same show-don't-hide rule as everywhere in shopcn)",
+    "Icons are decorative consumer nodes next to the text label"
+  ],
+  "dataContract": {
+    "consumes": [],
+    "emits": ["onSelect(methodId: string)"]
+  },
+  "patterns": [
+    { "pattern": "Conditionally revealing content on radio selection", "source": "https://design-system.service.gov.uk/components/radios/" },
+    { "pattern": "PSP-owned payment fields boundary", "source": "https://stripe.com/docs/payments/elements" },
+    { "pattern": "Payment step conventions", "source": "https://baymard.com/learn/checkout-flow-ux-optimization" }
+  ],
+  "antiPatterns": [
+    "Hand-rolled card number inputs (PCI scope explosion) — structurally impossible here",
+    "Icon-only method options",
+    "The selected method's fields rendered far away from the option",
+    "Hiding unavailable methods instead of disabling with a reason"
+  ],
+  "a11y": [
+    "fieldset + legend; native radio semantics and keyboard",
+    "Detail follows the checked radio in DOM order — natural reading flow, no aria-controls gymnastics",
+    "Icons aria-hidden; text labels carry meaning",
+    "Disabled options use native disabled with the reason in the visible description"
+  ],
+  "pairsWith": ["express-checkout-buttons", "shipping-method-selector", "order-review-block", "checkout-steps"]
+}

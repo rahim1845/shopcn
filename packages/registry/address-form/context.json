@@ -1,0 +1,66 @@
+{
+  "specVersion": "0.1",
+  "name": "address-form",
+  "purpose": "The checkout address form built on the best public form research that exists (GOV.UK address pattern): correct autocomplete tokens on every field, single international-safe name field, honest optional markers, and the error-summary pattern instead of vanishing toasts.",
+  "whenToUse": [
+    "Shipping and billing address entry in checkout (autocompleteSection distinguishes them)",
+    "Account address book add/edit forms",
+    "Any collection of the shared Address type"
+  ],
+  "whenNotToUse": [
+    {
+      "situation": "Displaying a saved address in review",
+      "useInstead": "order-review-block"
+    },
+    {
+      "situation": "Payment card details — never build those inputs",
+      "useInstead": "payment-method-selector"
+    }
+  ],
+  "anatomy": [
+    { "part": "form", "role": "Native <form> with onSubmit; Enter submits" },
+    { "part": "error summary", "role": "role=alert block listing all errors as links that focus their fields (GOV.UK error-summary pattern), rendered above the fields when errors exist" },
+    { "part": "field", "role": "Label ABOVE input (never placeholder-as-label), exact autocomplete token, hint text where useful" },
+    { "part": "optional marker", "role": "'(optional)' in the label of non-required fields — the exception is marked, not the rule" },
+    { "part": "country select", "role": "Native <select> with autocomplete=country from the consumer's countries list" },
+    { "part": "submit", "role": "Always-enabled submit; validation happens on attempt, not by gating the button" }
+  ],
+  "states": {
+    "default": "Empty or prefilled (defaultValue) fields",
+    "invalid": "errors map present: error summary + per-field inline messages (aria-describedby + aria-invalid)",
+    "submitting": "Submit aria-disabled with busy label; fields read-only",
+    "loading": "aria-hidden skeleton fields"
+  },
+  "behavior": [
+    "Every field carries its exact WHATWG autocomplete token (name, address-line1, address-line2, address-level2, postal-code, country, tel), section-scoped by autocompleteSection ('shipping'/'billing') — browser autofill is the single highest-leverage checkout detail",
+    "Single full-name field (GOV.UK): first/last splits break international names; the Address type supports both, the form collects one",
+    "Validation ownership: the consumer passes `errors: Partial<Record<field, string>>` — country-specific rules are data, not component logic; the component renders, wires, focuses, and announces them",
+    "Error summary appears above the form on errors, focuses itself, and its links move focus to the failing fields",
+    "line2, region, postalCode, phone are optional and labeled so; requiring a postcode breaks countries that have none",
+    "onSubmit(address) emits the assembled Address only from a native submit (Enter included)"
+  ],
+  "dataContract": {
+    "consumes": ["Address"],
+    "emits": ["onSubmit(address: Address)"]
+  },
+  "patterns": [
+    { "pattern": "GOV.UK address pattern (fields, optionality, autocomplete)", "source": "https://design-system.service.gov.uk/patterns/addresses/" },
+    { "pattern": "GOV.UK error summary", "source": "https://design-system.service.gov.uk/components/error-summary/" },
+    { "pattern": "WHATWG autofill tokens", "source": "https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofill" }
+  ],
+  "antiPatterns": [
+    "Placeholder-as-label (context vanishes on focus)",
+    "Forced first/last name split for international users",
+    "Postal code required for countries without one",
+    "Errors only as toasts with focus left in place",
+    "Submit button disabled until 'valid' (users can't discover what's wrong)"
+  ],
+  "a11y": [
+    "Every input has a visible <label>; hints and errors linked via aria-describedby",
+    "aria-invalid on failing fields; error summary role=alert receives focus on submit failure",
+    "Optional fields marked in the label text itself",
+    "Native form semantics: Enter submits, autofill works",
+    "Submitting state keeps focus (aria-disabled + readOnly fields)"
+  ],
+  "pairsWith": ["checkout-steps", "shipping-method-selector", "order-review-block"]
+}

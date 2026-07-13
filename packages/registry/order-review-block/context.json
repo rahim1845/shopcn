@@ -1,0 +1,60 @@
+{
+  "specVersion": "0.1",
+  "name": "order-review-block",
+  "purpose": "The check-your-answers block before place-order: contact, address, shipping, payment summary as labeled rows with per-row Edit controls that are actually distinguishable — and structurally no raw payment data.",
+  "whenToUse": [
+    "The review step of checkout, above the final place-order action",
+    "Order confirmation pages (read-only: omit edit targets)",
+    "Account 'saved details' summaries"
+  ],
+  "whenNotToUse": [
+    {
+      "situation": "Purchased items and totals",
+      "useInstead": "order-summary"
+    },
+    {
+      "situation": "Editing the values themselves",
+      "useInstead": "address-form"
+    }
+  ],
+  "anatomy": [
+    { "part": "section", "role": "Labeled 'Review your order' section" },
+    { "part": "row", "role": "dl term/value pair: label ('Shipping address') + value node" },
+    { "part": "edit control", "role": "Per-row link (editHref) or button (onEdit) accessibly named 'Edit {label}'" },
+    { "part": "address value", "role": "formatAddress helper renders Address values line-by-line inside <address>" }
+  ],
+  "states": {
+    "default": "Rows with edit controls",
+    "readOnly": "Rows without edit targets (confirmation pages)",
+    "loading": "aria-hidden skeleton rows"
+  },
+  "behavior": [
+    "Rows are { id, label, value: ReactNode, editHref?, onEdit? } — generic across contact/address/shipping/payment",
+    "Edit controls are named per row ('Edit shipping address') — four bare 'Edit' links are indistinguishable to screen reader users",
+    "Payment rows receive consumer-provided display text ('Visa ending 4242') — the component never sees or formats raw payment data (brief §2)",
+    "formatAddress(address) helper renders the shared Address type as stacked lines (name, line1, line2, city+region+postal, country), skipping absent fields",
+    "editHref renders a link (real navigation back to the step); onEdit renders a button; href wins"
+  ],
+  "dataContract": {
+    "consumes": ["Address"],
+    "emits": ["onEdit(rowId: string)"]
+  },
+  "patterns": [
+    { "pattern": "Check-answers pattern", "source": "https://design-system.service.gov.uk/patterns/check-answers/" },
+    { "pattern": "Review step reduces order errors", "source": "https://baymard.com/learn/checkout-flow-ux-optimization" },
+    { "pattern": "Distinguishable link purpose", "source": "https://www.w3.org/WAI/WCAG21/Understanding/link-purpose-in-context.html" }
+  ],
+  "antiPatterns": [
+    "Multiple identical bare 'Edit' links",
+    "Raw card numbers on the review screen",
+    "Edit links that restart checkout instead of jumping to the step",
+    "Address squashed into a comma run-on instead of readable lines"
+  ],
+  "a11y": [
+    "Section labeled; dl/dt/dd row semantics",
+    "Edit controls individually named with their row label",
+    "Addresses in <address> elements with line breaks",
+    "Read-only mode is genuinely non-interactive"
+  ],
+  "pairsWith": ["checkout-steps", "order-summary", "address-form", "payment-method-selector", "order-confirmation"]
+}

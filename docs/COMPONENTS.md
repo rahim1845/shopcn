@@ -33,12 +33,12 @@ variant-selector → product-card → price → add-to-cart-button → cart-draw
 - [x] promo-code-input
 
 ## Checkout (6)
-- [ ] checkout-steps
-- [ ] address-form
-- [ ] shipping-method-selector
-- [ ] payment-method-selector (UI only)
-- [ ] express-checkout-buttons
-- [ ] order-review-block
+- [x] checkout-steps
+- [x] address-form
+- [x] shipping-method-selector
+- [x] payment-method-selector (UI only)
+- [x] express-checkout-buttons
+- [x] order-review-block
 
 ## Discovery / nav (7)
 - [ ] search-bar

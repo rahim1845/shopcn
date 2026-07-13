@@ -1,0 +1,61 @@
+{
+  "specVersion": "0.1",
+  "name": "express-checkout-buttons",
+  "purpose": "The accessible shell for wallet fast-paths — lays out the wallets' OWN SDK buttons in a labeled group with the 'or' divider, renders nothing when no wallet is available, and ships zero fake wallet branding.",
+  "whenToUse": [
+    "Top of cart page and checkout, above the regular flow",
+    "Product pages offering instant wallet purchase",
+    "Any surface hosting Apple Pay / Google Pay / Shop Pay / PayPal SDK buttons"
+  ],
+  "whenNotToUse": [
+    {
+      "situation": "Choosing a payment method within the standard flow",
+      "useInstead": "payment-method-selector"
+    },
+    {
+      "situation": "Store-native instant purchase without wallets",
+      "useInstead": "buy-now-button"
+    }
+  ],
+  "anatomy": [
+    { "part": "group", "role": "role=group labeled 'Express checkout'" },
+    { "part": "wallet slots", "role": "Consumer-provided nodes — each wallet's real SDK button (brand rules live there)" },
+    { "part": "fallback buttons", "role": "Generic labeled buttons for prototyping only, documented as placeholders" },
+    { "part": "divider", "role": "Visible 'or' separator between wallets and the regular checkout below" }
+  ],
+  "states": {
+    "default": "Available wallets in a responsive row + divider",
+    "single": "One wallet full-width + divider",
+    "empty": "No wallets available: renders NOTHING (no empty frame, no divider)",
+    "loading": "aria-hidden skeleton row (wallet availability detection in flight)"
+  },
+  "behavior": [
+    "Renders consumer-provided wallet nodes verbatim — shopcn ships no imitation Apple Pay/Google Pay buttons (trademark guidelines require each wallet's own assets/SDK)",
+    "Consumers pass ONLY wallets that are actually available in the current browser/session (availability detection is wallet-SDK logic)",
+    "Fallback { id, label, onClick } buttons exist for prototyping and are visually generic on purpose",
+    "Empty input renders nothing at all — an empty express row erodes trust",
+    "The divider renders only when there's content above it"
+  ],
+  "dataContract": {
+    "consumes": [],
+    "emits": ["fallback onClick(id: string)"]
+  },
+  "patterns": [
+    { "pattern": "Apple Pay button requirements (own assets only)", "source": "https://developer.apple.com/design/human-interface-guidelines/apple-pay" },
+    { "pattern": "Google Pay brand guidelines", "source": "https://developers.google.com/pay/api/web/guides/brand-guidelines" },
+    { "pattern": "Express checkout placement", "source": "https://baymard.com/learn/checkout-flow-ux-optimization" }
+  ],
+  "antiPatterns": [
+    "Home-made wallet buttons violating brand guidelines",
+    "Showing wallets the current browser can't use",
+    "An express section with no 'or' path to regular checkout",
+    "Icon-only unlabeled fallback buttons"
+  ],
+  "a11y": [
+    "role=group with the 'Express checkout' name",
+    "Wallet SDK buttons bring their own accessibility; fallbacks are labeled native buttons",
+    "Divider text is real visible text, not a styled border pretending to say 'or'",
+    "Nothing rendered = nothing announced when no wallets exist"
+  ],
+  "pairsWith": ["payment-method-selector", "cart-page", "buy-now-button", "checkout-steps"]
+}

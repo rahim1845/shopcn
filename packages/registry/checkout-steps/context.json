@@ -1,0 +1,62 @@
+{
+  "specVersion": "0.1",
+  "name": "checkout-steps",
+  "purpose": "Checkout progress indicator that answers 'where am I?' — labeled numbered steps with aria-current, back-navigable completed steps, and inert future steps that can't skip validation.",
+  "whenToUse": [
+    "Multi-step checkouts (information → shipping → payment → review)",
+    "Any linear commerce flow needing orientation (returns, registration)",
+    "3–5 step flows — more steps means the flow needs redesign, not a bigger indicator"
+  ],
+  "whenNotToUse": [
+    {
+      "situation": "Single-page checkouts with sections, not steps",
+      "useInstead": "order-review-block"
+    },
+    {
+      "situation": "Post-purchase fulfillment progress",
+      "useInstead": "order-tracking-timeline"
+    }
+  ],
+  "anatomy": [
+    { "part": "nav", "role": "<nav aria-label=\"Checkout progress\"> landmark" },
+    { "part": "list", "role": "<ol> — checkout steps are inherently ordered" },
+    { "part": "completed step", "role": "Link (when navigable) with sr 'completed' suffix — going back is a shopper right" },
+    { "part": "current step", "role": "aria-current=\"step\", emphasized visually AND by weight (not color alone)" },
+    { "part": "future step", "role": "Plain muted text; never interactive (skipping ahead breaks validation)" }
+  ],
+  "states": {
+    "default": "Current step highlighted; earlier steps completed; later steps inert",
+    "firstStep": "Nothing completed; all later steps inert",
+    "lastStep": "All earlier steps completed and navigable",
+    "loading": "aria-hidden skeleton row"
+  },
+  "behavior": [
+    "Steps are { id, label, href? }; currentStepId picks the active one — position determines completed/future automatically",
+    "Completed steps render as links only when href (or onNavigate) is provided — read-only flows can omit both",
+    "Future steps are NEVER interactive regardless of props",
+    "Numbers are visible but supplementary — labels carry the meaning",
+    "onNavigate(id) fires for completed-step activation when using buttons instead of links"
+  ],
+  "dataContract": {
+    "consumes": [],
+    "emits": ["onNavigate(stepId: string)"]
+  },
+  "patterns": [
+    { "pattern": "aria-current=step is the exact semantic for this", "source": "https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Attributes/aria-current" },
+    { "pattern": "Checkout step count and orientation", "source": "https://baymard.com/learn/checkout-flow-ux-optimization" },
+    { "pattern": "Multi-step task patterns", "source": "https://design-system.service.gov.uk/" }
+  ],
+  "antiPatterns": [
+    "Progress bars with no step labels",
+    "Completed steps that aren't navigable (forces checkout restart to fix a typo)",
+    "Clickable future steps skipping validation",
+    "Current step indicated by color alone"
+  ],
+  "a11y": [
+    "nav landmark labeled 'Checkout progress'; ordered list semantics",
+    "aria-current=\"step\" on the active item",
+    "Completed steps announced with a 'completed' suffix",
+    "State conveyed by weight + text, not color alone"
+  ],
+  "pairsWith": ["address-form", "shipping-method-selector", "payment-method-selector", "order-review-block"]
+}
