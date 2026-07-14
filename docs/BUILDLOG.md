@@ -1,5 +1,59 @@
 # BUILDLOG
 
+## 2026-07-14 — Manual browser test pass, all 38 components (Claude Code)
+
+**Did** — Hands-on manual testing in the live browser against the running
+dev server (not just jsdom). Full-suite baseline first: **394 tests green**
+(8 types + 25 tokens + 347 registry + 14 www), lint + typecheck clean,
+`pnpm audit` clean, `next build` generates all 44 pages.
+
+**Page sweep** — all 43 routes (hero, /components index, /demo, /comparison,
+registry.json, 38 component pages) return 200. Static SSR sweep across all
+38 component pages: expected accessible markup present; zero unnamed
+buttons/links leaking through server render.
+
+**Interactive checks driven like a real shopper:**
+- /demo full journey: select Moss/M → sale price with accessible labels →
+  add to cart → drawer opens → +qty recalcs subtotal ($35→$70) → remove →
+  empty state → Continue shopping closes drawer, focus returns to trigger,
+  count back to 0. Zero console errors.
+- quantity-stepper: +button, ArrowUp, type 99→clamps to max 9, Home→min 1,
+  minus aria-disabled at min. All live.
+- promo-code-input: disclosure collapsed→expands+focuses input; invalid code
+  shows inline error + aria-invalid + preserves value; SUMMER10 applies with
+  announcement + removable chip.
+- address-form: all 8 autocomplete tokens correct (shipping-scoped); submit
+  assembles Address; invalid tab focuses error summary, summary links move
+  focus to the failing field (aria-invalid).
+- filter-panel: check→chip appears, collapse group hides options + persists,
+  zero-count Clay still toggleable, Clear all resets.
+- product-gallery: thumbnail tabs, click swaps panel image, ArrowRight
+  moves+activates, roving tabindex (1 tabbable).
+- search-bar: search landmark, clear hidden until typed, Enter emits query,
+  clear empties + returns focus.
+- pagination-load-more: progress text, busy label, polite "12 more loaded",
+  button disappears at 48/48.
+- wishlist-toggle: aria-pressed flips, accessible NAME stays stable, "Saved"
+  announced.
+- payment-method-selector: card detail reveals, hides when COD selected,
+  ZERO payment inputs in the fieldset (PCI boundary holds live).
+- store-nav: labeled landmark, cart button named "Cart, 1 item", mobile
+  disclosure toggles aria-expanded.
+- reviews-section: all 4 state tabs + distribution filter exercised, zero
+  console errors.
+- CLI install re-verified against the full 38-item registry: cart-page +
+  address-form + product-gallery installed into scratch consumer, deps
+  auto-resolved, consumer typechecks.
+
+**Registry payload audit** — all 38 items carry embedded context.json; all
+npm deps (radix dialog/tabs, cva) declared; no missing declarations.
+
+**Result** — No bugs found in manual testing. One earlier false alarm on
+promo-code (test harness raced the 500ms demo delay) confirmed working with
+real keyboard input. Everything behaves as specified.
+
+
+
 Newest entries first. Every session appends: did / why / result / half-finished.
 
 ---
