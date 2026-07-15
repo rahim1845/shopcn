@@ -28,18 +28,26 @@ import { useStore } from "../../lib/store";
 
 export function ProductDetail({ product }: { product: DemoProduct }) {
   const router = useRouter();
-  const { addVariant } = useStore();
+  const { addVariant, savedIds, toggleSaved } = useStore();
   const noOptions = product.options.length === 0;
 
   const [selected, setSelected] = React.useState<Variant | null>(
     noOptions ? (product.variants[0] ?? null) : null
   );
-  const [, setSelectedOptions] = React.useState<SelectedOption[]>([]);
+  const [selectedOptions, setSelectedOptions] = React.useState<SelectedOption[]>([]);
   const [quantity, setQuantity] = React.useState(1);
-  const [saved, setSaved] = React.useState(false);
+  const saved = savedIds.includes(product.id);
 
   const category = categoryById(product.categoryId);
   const maxQty = selected?.availableForSale ? selected.quantityAvailable : undefined;
+
+  // Explain the disabled add-to-cart while the selection is incomplete. The
+  // variant-selector only emits a complete selection (its contract), so we
+  // key off `selected` rather than trying to name a half-chosen axis — a
+  // generic prompt that's always accurate. `selectedOptions` is retained for
+  // future use (e.g. analytics) once partial emits are available.
+  void selectedOptions;
+  const selectionHint = !noOptions && !selected ? "Select options to add to cart" : null;
 
   const chooseVariant = (variant: Variant | null, options: SelectedOption[]) => {
     setSelected(variant);
@@ -115,12 +123,17 @@ export function ProductDetail({ product }: { product: DemoProduct }) {
             <WishlistToggle
               productTitle={product.title}
               saved={saved}
-              onToggle={setSaved}
+              onToggle={() => toggleSaved(product.id)}
               className="mb-0"
             />
           </div>
 
           <div className="flex flex-col gap-2">
+            {selectionHint ? (
+              <p role="status" className="text-sm text-muted-foreground">
+                {selectionHint}
+              </p>
+            ) : null}
             <AddToCartButton variant={selected} onAdd={addToCart} />
             <BuyNowButton variant={selected} onBuyNow={buyNow} />
           </div>

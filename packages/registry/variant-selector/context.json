@@ -63,7 +63,7 @@
     "Dropdowns for small value sets, hiding availability behind a click"
   ],
   "a11y": [
-    "One role=radiogroup per option axis, labeled via aria-labelledby pointing at the visible axis label",
+    "One role=radiogroup per option axis, labeled via aria-labelledby pointing at the visible axis label, marked aria-required (a value on each axis is required to purchase)",
     "Chips are role=radio with aria-checked; roving tabindex (selected chip, else first enabled chip, is the single tab stop per group)",
     "ArrowRight/ArrowDown select the next available chip, ArrowLeft/ArrowUp the previous, wrapping at both ends; Left/Right are direction-flipped under dir=rtl",
     "Unavailable chips: aria-disabled=true, still focusable via arrows, aria-describedby names the reason; they are excluded from arrow SELECTION but not from focus traversal",

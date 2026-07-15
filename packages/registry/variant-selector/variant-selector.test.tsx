@@ -36,6 +36,12 @@ describe("rendering & states (context.json states)", () => {
     expect(within(groupFor("Color")).getAllByRole("radio")).toHaveLength(3);
   });
 
+  it("marks each axis radiogroup as required for assistive tech", () => {
+    render(<VariantSelector product={tee} />);
+    expect(groupFor("Color")).toHaveAttribute("aria-required", "true");
+    expect(groupFor("Size")).toHaveAttribute("aria-required", "true");
+  });
+
   it("never hides unavailable values — disables with a reason instead", () => {
     render(<VariantSelector product={tee} />);
     const clay = chipIn("Color", "Clay");

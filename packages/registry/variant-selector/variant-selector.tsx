@@ -253,6 +253,9 @@ export function VariantSelector({
             <div
               role="radiogroup"
               aria-labelledby={labelId}
+              // Choosing a value on each axis is required to reach a
+              // purchasable variant; convey that to assistive tech.
+              aria-required={true}
               className="flex flex-wrap gap-2"
             >
               {option.values.map((value, index) => {

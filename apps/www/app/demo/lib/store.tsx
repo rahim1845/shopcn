@@ -39,6 +39,7 @@ interface StoreState {
   cartOpen: boolean;
   promo: AppliedPromo | null;
   updatingLineIds: string[];
+  savedIds: string[];
   checkout: CheckoutDetails;
   lastOrder: Order | null;
   lastOrderEmail: string | null;
@@ -53,6 +54,7 @@ interface StoreContextValue extends StoreState {
   setCartOpen: (open: boolean) => void;
   applyPromo: (code: string) => Promise<void>;
   removePromo: () => void;
+  toggleSaved: (productId: string) => void;
   setCheckout: (patch: Partial<CheckoutDetails>) => void;
   completeOrder: (order: Order, email: string) => void;
   reset: () => void;
@@ -82,19 +84,25 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   const [lines, setLines] = React.useState<LineItem[]>([]);
   const [cartOpen, setCartOpen] = React.useState(false);
   const [promo, setPromo] = React.useState<AppliedPromo | null>(null);
+  const [savedIds, setSavedIds] = React.useState<string[]>([]);
 
-  // Persist the cart so it survives reloads, like a real store. Hydrate once
-  // on mount (empty initial state matches the server render — no mismatch).
+  // Persist cart + wishlist so they survive reloads, like a real store.
+  // Hydrate once on mount (empty initial state matches the server render).
   const hydrated = React.useRef(false);
   React.useEffect(() => {
     try {
       const raw = window.localStorage.getItem(STORAGE_KEY);
       if (raw) {
-        const saved = JSON.parse(raw) as { lines?: LineItem[]; promo?: AppliedPromo | null };
+        const saved = JSON.parse(raw) as {
+          lines?: LineItem[];
+          promo?: AppliedPromo | null;
+          savedIds?: string[];
+        };
         // One-time hydration from localStorage (an external store), not a render loop.
         // eslint-disable-next-line react-hooks/set-state-in-effect
         if (saved.lines?.length) setLines(saved.lines);
         if (saved.promo) setPromo(saved.promo);
+        if (saved.savedIds?.length) setSavedIds(saved.savedIds);
       }
     } catch {
       /* ignore corrupt storage */
@@ -104,11 +112,11 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   React.useEffect(() => {
     if (!hydrated.current) return;
     try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify({ lines, promo }));
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify({ lines, promo, savedIds }));
     } catch {
       /* ignore quota errors */
     }
-  }, [lines, promo]);
+  }, [lines, promo, savedIds]);
   const [updatingLineIds, setUpdating] = React.useState<string[]>([]);
   const [checkout, setCheckoutState] = React.useState<CheckoutDetails>({
     email: "",
@@ -153,6 +161,12 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
 
   const removePromo = React.useCallback(() => setPromo(null), []);
 
+  const toggleSaved = React.useCallback((productId: string) => {
+    setSavedIds((prev) =>
+      prev.includes(productId) ? prev.filter((id) => id !== productId) : [...prev, productId]
+    );
+  }, []);
+
   const setCheckout = React.useCallback((patch: Partial<CheckoutDetails>) => {
     setCheckoutState((prev) => ({ ...prev, ...patch }));
   }, []);
@@ -190,6 +204,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     cartOpen,
     promo,
     updatingLineIds,
+    savedIds,
     checkout,
     lastOrder,
     lastOrderEmail,
@@ -201,6 +216,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     setCartOpen,
     applyPromo,
     removePromo,
+    toggleSaved,
     setCheckout,
     completeOrder,
     reset,
