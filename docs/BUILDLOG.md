@@ -1,5 +1,53 @@
 # BUILDLOG
 
+## 2026-07-15 — Demo rebuilt as a full multi-page storefront (Claude Code)
+
+**Founder ask:** the single `/demo` page wasn't good enough — make it a real
+e-commerce website using all the components.
+
+**Did** — Replaced the one-pager with a complete Field Supply storefront under
+`/demo`, exercising all 38 components across real routes:
+- **home** — hero, category-card grid (4), featured product-grid (8),
+  editorial band, trust footer.
+- **/products** — breadcrumbs + filter-panel (honest facet counts, URL-seeded
+  category) + sort-dropdown + product-grid + pagination-load-more; search via
+  `?q=`.
+- **/products/[handle]** — 13 SSG pages: product-gallery (variant-driven),
+  product-badge, price, rating-stars, variant-selector, stock-indicator,
+  quantity-stepper (stock-clamped), add-to-cart, buy-now, wishlist-toggle,
+  product-description-tabs, reviews-section.
+- **/cart** — shipping-progress-bar + cart-page + promo-code-input.
+- **/checkout** — 4-step: checkout-steps + express-checkout + address-form
+  (GOV.UK pattern) + shipping/payment selectors + order-review-block + live
+  order-summary sidebar.
+- **/order** — order-confirmation + order-tracking-timeline.
+- Chrome (announcement-bar + store-nav w/ search + cart-drawer + trust
+  footer) wraps every page.
+
+**State** — `lib/store.tsx` shared cart context (add/update/remove, promo,
+checkout details, completed-order snapshot) **persisted to localStorage** so
+the cart survives reloads like a real store. `lib/catalog.ts` = 13 products /
+4 categories with reviews, distributions, and the awkward cases (sale, OOS
+combo, fully-OOS, low-stock, single/multi-variant). `lib/checkout.ts` =
+shipping methods + free-shipping/tax math shared by cart/checkout/order.
+
+**Change of note** — header cart icon now routes to the full `/cart` page;
+the drawer stays the auto-open add-confirmation with direct checkout. Old
+`app/demo/catalog.ts` removed; richer themed SVG imagery added under
+`public/img/demo/`.
+
+**Verified live end to end** — browse → category filter → search → PDP →
+select variant (sale price + "Only 3 left") → add → **persist across hard
+reload** → cart → apply SUMMER10 (−$8.40) → 4-step checkout (tax/shipping
+recalc, Total $81.65) → place order → confirmation #FS1027 + tracking,
+cart+storage cleared. **Zero console errors.** Lint/typecheck clean, 394
+tests green, `next build` = 61 pages.
+
+**Founder note** — this is still the placeholder "Field Supply" brand; swap
+`app/demo/brand.json` to re-theme the whole store from one file.
+
+
+
 ## 2026-07-14 — Manual browser test pass, all 38 components (Claude Code)
 
 **Did** — Hands-on manual testing in the live browser against the running
