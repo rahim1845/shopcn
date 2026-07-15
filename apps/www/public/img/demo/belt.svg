@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e7ded3"/><stop offset="1" stop-color="#d4c3ad"/></linearGradient></defs>
+<rect width="800" height="1000" fill="url(#g)"/>
+<circle cx="400.0" cy="460.0" r="128.0" fill="#5a4632" opacity="0.9"/><path d="M272.0 460.0 Q400.0 340.0 528.0 460.0" fill="none" stroke="#5a4632" stroke-width="16" opacity="0.9"/>
+<text x="400.0" y="900.0" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="45.0" fill="#5a4632" opacity="0.8">LEATHER</text>
+</svg>

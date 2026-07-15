@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ece6da"/><stop offset="1" stop-color="#d8ccb6"/></linearGradient></defs>
+<rect width="800" height="600" fill="url(#g)"/>
+<rect x="272.0" y="204.00000000000003" width="208.0" height="204.00000000000003" rx="16" fill="#8a5a3b" opacity="0.9"/><path d="M480.0 240.0 q96.0 0 96.0 60.0 q0 60.0 -96.0 60.0" fill="none" stroke="#8a5a3b" stroke-width="14" opacity="0.9"/>
+<text x="400.0" y="540.0" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="27.0" fill="#8a5a3b" opacity="0.8">DRINKWARE</text>
+</svg>

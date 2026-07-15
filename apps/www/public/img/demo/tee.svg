@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8e6dc"/><stop offset="1" stop-color="#d7d2c0"/></linearGradient></defs>
+<rect width="800" height="1000" fill="url(#g)"/>
+<path d="M224.00000000000003 320.0 L320.0 260.0 Q400.0 320.0 480.0 260.0 L576.0 320.0 L528.0 440.0 L480.0 400.0 L480.0 720.0 L320.0 720.0 L320.0 400.0 L272.0 440.0 Z" fill="#3f5a43" opacity="0.9"/>
+<text x="400.0" y="900.0" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="45.0" fill="#3f5a43" opacity="0.8">FIELD SUPPLY</text>
+</svg>

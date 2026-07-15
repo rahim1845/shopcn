@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dbe1de"/><stop offset="1" stop-color="#c6d1cb"/></linearGradient></defs>
+<rect width="800" height="1000" fill="url(#g)"/>
+<rect x="272.0" y="340.0" width="208.0" height="340.0" rx="16" fill="#3f5a43" opacity="0.9"/><path d="M480.0 400.0 q96.0 0 96.0 100.0 q0 100.0 -96.0 100.0" fill="none" stroke="#3f5a43" stroke-width="14" opacity="0.9"/>
+<text x="400.0" y="900.0" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="45.0" fill="#3f5a43" opacity="0.8">TRAIL</text>
+</svg>

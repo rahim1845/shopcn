@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e5dccb"/><stop offset="1" stop-color="#d3c3a6"/></linearGradient></defs>
+<rect width="800" height="1000" fill="url(#g)"/>
+<circle cx="400.0" cy="460.0" r="128.0" fill="#c26d4f" opacity="0.9"/><path d="M272.0 460.0 Q400.0 340.0 528.0 460.0" fill="none" stroke="#c26d4f" stroke-width="16" opacity="0.9"/>
+<text x="400.0" y="900.0" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="45.0" fill="#c26d4f" opacity="0.8">CANVAS</text>
+</svg>
