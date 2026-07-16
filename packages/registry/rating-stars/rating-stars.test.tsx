@@ -18,6 +18,18 @@ describe("states (context.json)", () => {
     expect(screen.getByRole("link", { name: /rated 4.6/i })).toHaveAttribute("href", "#reviews");
   });
 
+  it("linked: exactly one link, and it wraps the VISIBLE stars/count", () => {
+    const { container } = render(<RatingStars rating={rating} href="#reviews" />);
+    const links = container.querySelectorAll("a");
+    // A lone sr-only link would be focusable but invisible — focus would vanish
+    // for sighted keyboard users (WCAG 2.4.7).
+    expect(links).toHaveLength(1);
+    const link = links[0]!;
+    expect(link.className).not.toContain("sr-only");
+    expect(link).toContainElement(screen.getByText("★★★★★"));
+    expect(link).toContainElement(screen.getByText("(128)"));
+  });
+
   it("zero: renders nothing by default", () => {
     const { container } = render(<RatingStars rating={{ average: 0, count: 0 }} />);
     expect(container).toBeEmptyDOMElement();

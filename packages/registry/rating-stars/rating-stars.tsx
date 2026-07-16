@@ -71,8 +71,12 @@ export function RatingStars({
   const averageText = numberFormat.format(Math.round(clamped * 10) / 10);
   const countText = `(${new Intl.NumberFormat(locale).format(rating.count)})`;
 
-  return (
-    <p className={cn("inline-flex items-center gap-1 text-xs", className)} {...rest}>
+  // The glyphs/average/count are decorative; the sr-only sentence carries the
+  // meaning. When linked, ALL of it lives inside a single anchor so the link is
+  // visible where it's focused (a lone sr-only link would make focus vanish for
+  // sighted keyboard users) and takes its accessible name from that sentence.
+  const inner = (
+    <>
       <span aria-hidden="true" className="relative inline-block leading-none">
         <span className="text-muted-foreground">☆☆☆☆☆</span>
         <span
@@ -84,27 +88,25 @@ export function RatingStars({
       </span>
       {showAverage ? <span aria-hidden="true">{averageText}</span> : null}
       {showCount ? (
-        href ? (
-          <a
-            href={href}
-            aria-hidden="true"
-            tabIndex={-1}
-            className="text-muted-foreground underline-offset-2 hover:underline"
-          >
-            {countText}
-          </a>
-        ) : (
-          <span aria-hidden="true" className="text-muted-foreground">
-            {countText}
-          </span>
-        )
+        <span aria-hidden="true" className="text-muted-foreground">
+          {countText}
+        </span>
       ) : null}
+      <span className="sr-only">{labels.rated(averageText, rating.count)}</span>
+    </>
+  );
+
+  return (
+    <p className={cn("inline-flex items-center gap-1 text-xs", className)} {...rest}>
       {href ? (
-        <a href={href} className="sr-only">
-          {labels.rated(averageText, rating.count)}
+        <a
+          href={href}
+          className="inline-flex items-center gap-1 rounded-sm underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        >
+          {inner}
         </a>
       ) : (
-        <span className="sr-only">{labels.rated(averageText, rating.count)}</span>
+        inner
       )}
     </p>
   );

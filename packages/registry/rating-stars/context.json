@@ -52,7 +52,7 @@
   ],
   "a11y": [
     "Glyph row fully aria-hidden; one sr-only sentence carries the meaning",
-    "Visible count is real text (or a real link when href is given)",
+    "When href is given, a SINGLE anchor wraps the visible stars/count and takes its accessible name from the sr-only sentence — never a lone sr-only link, which would be focusable but invisible (WCAG 2.4.7 Focus Visible)",
     "No interactive roles on a display-only component",
     "Fill contrast pairs come from theme tokens"
   ],

@@ -1,5 +1,6 @@
 "use client";
 
+import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
@@ -11,9 +12,31 @@ export interface SidebarGroup {
 
 export function SidebarNav({ groups }: { groups: SidebarGroup[] }) {
   const pathname = usePathname();
+  // The full list is 40+ links. Left expanded on mobile it buries the page
+  // content two screens down, so collapse it behind a disclosure below md;
+  // from md up the sidebar is always shown and the toggle is hidden.
+  const [open, setOpen] = React.useState(false);
+  const navId = React.useId();
 
   return (
-    <nav aria-label="Docs" className="flex flex-col gap-6">
+    <>
+      <button
+        type="button"
+        aria-expanded={open}
+        aria-controls={navId}
+        onClick={() => setOpen((v) => !v)}
+        className="flex w-full items-center justify-between rounded-md border border-border px-3 py-2 text-sm font-medium md:hidden"
+      >
+        Browse docs
+        <span aria-hidden="true" className="text-muted-foreground">
+          {open ? "−" : "+"}
+        </span>
+      </button>
+      <nav
+        id={navId}
+        aria-label="Docs"
+        className={cn("flex-col gap-6 md:flex", open ? "flex pt-4 md:pt-0" : "hidden")}
+      >
       {groups.map((group) => (
         <div key={group.title}>
           <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
@@ -49,6 +72,7 @@ export function SidebarNav({ groups }: { groups: SidebarGroup[] }) {
           </ul>
         </div>
       ))}
-    </nav>
+      </nav>
+    </>
   );
 }
