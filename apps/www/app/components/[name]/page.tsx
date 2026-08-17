@@ -9,7 +9,7 @@ import { notFound } from "next/navigation";
 import { listItemNames, loadItem } from "@/lib/registry-data";
 import { DemoLoader } from "./demo-loader";
 
-const REGISTRY_URL = process.env.REGISTRY_URL ?? "http://localhost:3000";
+import { REGISTRY_URL } from "@/lib/registry-url";
 
 export const dynamicParams = false;
 

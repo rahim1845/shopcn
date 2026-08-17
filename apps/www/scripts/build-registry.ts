@@ -26,15 +26,14 @@ import {
   toStylesheet,
   toTailwindThemeBlock,
 } from "@shopcn/tokens";
+// Base URL baked into registryDependencies/homepage — see lib/registry-url.ts.
+import { REGISTRY_URL } from "../lib/registry-url";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const wwwRoot = join(here, "..");
 const registryRoot = join(wwwRoot, "..", "..", "packages", "registry");
 const typesRoot = join(wwwRoot, "..", "..", "packages", "types", "src");
 const outDir = join(wwwRoot, "public", "r");
-
-/** Base URL used in registryDependencies; override for production deploys. */
-const REGISTRY_URL = process.env.REGISTRY_URL ?? "http://localhost:3000";
 
 /** npm packages a component may use → version ranges consumers get. */
 const KNOWN_DEPENDENCIES: Record<string, string> = {

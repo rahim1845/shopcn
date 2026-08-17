@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { listItemNames } from "@/lib/registry-data";
 
-const REGISTRY_URL = process.env.REGISTRY_URL ?? "http://localhost:3000";
+import { REGISTRY_URL } from "@/lib/registry-url";
 
 /**
  * Hero. Layout is deliberately minimal-typographic — visual design direction
