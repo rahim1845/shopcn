@@ -1,5 +1,40 @@
 # BUILDLOG
 
+## 2026-08-17 — Alpha deploy review: registry URLs pointed at localhost (Claude Code)
+
+**Founder ask:** review the alpha deploy (`www-vert-alpha.vercel.app`).
+
+**Found (blocker)** — every absolute URL the deployed registry publishes was
+`http://localhost:3000`, because `REGISTRY_URL` was never set on the deploy and
+each of the four call sites defaulted to localhost independently. Live evidence:
+- `/registry.json` → `"homepage": "http://localhost:3000"`
+- `/r/variant-selector.json` → `registryDependencies: ["http://localhost:3000/r/commerce-types.json"]`
+- home + `/components/<name>` install snippets and the MCP address line
+- `/api/mcp` `get_component` returned the same localhost install command
+
+Net effect: `npx shadcn@latest add …` copied from the live site installs
+nothing, and any item with a registry dependency fails outright. This is the
+product's primary call to action, so nothing else was worth reporting first.
+
+**Fixed** — one resolver, `apps/www/lib/registry-url.ts`, now used by the build
+script, home page, docs pages and the MCP route: `REGISTRY_URL` override →
+production build uses `VERCEL_PROJECT_PRODUCTION_URL` (stable domain) → any
+other Vercel build uses that deployment's own `VERCEL_URL` (a preview installs
+what it displays) → `http://localhost:3000` in dev. Trailing slashes stripped;
+a bare host gets `https://`.
+
+**Verified** — rebuilt the registry with the alpha's env: homepage and
+registryDependencies come out `https://www-vert-alpha.vercel.app/…`; with no
+env, still localhost for dev. Lint + typecheck clean, 401 tests green (7 new
+for the resolver).
+
+**Rest of the deploy looked healthy** — `/`, `/components`, `/components/<name>`,
+`/demo` and `/registry.json` all 200, correct titles, no other localhost leaks.
+
+**Founder note** — the fix needs no dashboard change, but if shopcn gets a
+custom domain, set `REGISTRY_URL` to it so published URLs stay stable across
+project renames.
+
 ## 2026-07-15 — Demo rebuilt as a full multi-page storefront (Claude Code)
 
 **Founder ask:** the single `/demo` page wasn't good enough — make it a real
