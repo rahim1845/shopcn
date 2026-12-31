@@ -53,13 +53,44 @@ const PAYMENT_METHODS = [
   { id: "cod", label: "Cash on delivery", description: "Pay when it arrives" },
 ];
 
+type AddressErrors = NonNullable<React.ComponentProps<typeof AddressForm>["errors"]>;
+
+/** Countries on our list where addresses have no postal code. */
+const NO_POSTAL_CODE = new Set(["AE"]);
+
+function checkAddress(address: Address): AddressErrors {
+  const errors: AddressErrors = {};
+  if (!address.name) errors.name = "Enter your full name";
+  if (!address.line1) errors.line1 = "Enter the street address";
+  if (!address.city) errors.city = "Enter the town or city";
+  if (!address.countryCode) errors.countryCode = "Choose a country";
+  if (!address.postalCode && !NO_POSTAL_CODE.has(address.countryCode)) {
+    errors.postalCode = "Enter the postal or ZIP code";
+  }
+  return errors;
+}
+
 export default function CheckoutRoute() {
   const router = useRouter();
-  const { cart, checkout, setCheckout, completeOrder } = useStore();
+  const { ready, cart, checkout, setCheckout, completeOrder } = useStore();
   const [step, setStep] = React.useState("information");
   const [emailError, setEmailError] = React.useState<string | undefined>();
+  const [addressErrors, setAddressErrors] = React.useState<AddressErrors>({});
+
+  // Each step replaces the last one, so take focus to the new step. Otherwise
+  // it falls back to <body> and keyboard shoppers start again from the top.
+  const stepRef = React.useRef<HTMLDivElement>(null);
+  const shownStep = React.useRef(step);
+  React.useEffect(() => {
+    if (shownStep.current === step) return;
+    shownStep.current = step;
+    stepRef.current?.focus({ preventScroll: true });
+    window.scrollTo({ top: 0 });
+  }, [step]);
 
   const cost = buildCost(cart.cost.subtotal, cart.cost.discounts, checkout.shippingMethodId);
+
+  if (!ready) return <div aria-busy="true" className="min-h-[70vh]" />;
 
   if (cart.lines.length === 0) {
     return (
@@ -85,11 +116,12 @@ export default function CheckoutRoute() {
   const submitInformation = (address: Address) => {
     const emailField = document.getElementById("checkout-email") as HTMLInputElement | null;
     const email = emailField?.value.trim() ?? "";
-    if (!email || !email.includes("@")) {
-      setEmailError("Enter a valid email address");
-      return;
-    }
-    setEmailError(undefined);
+    const badEmail = !/^\S+@\S+\.\S+$/.test(email);
+    const problems = checkAddress(address);
+    setEmailError(badEmail ? "Enter an email address, like name@example.com" : undefined);
+    setAddressErrors(problems);
+    if (badEmail) emailField?.focus();
+    if (badEmail || Object.keys(problems).length > 0) return;
     setCheckout({ email, address });
     setStep("shipping");
   };
@@ -117,10 +149,17 @@ export default function CheckoutRoute() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-10">
+      <h1 className="mb-6 text-2xl font-semibold tracking-tight">Checkout</h1>
       <CheckoutSteps steps={STEPS} currentStepId={step} onNavigate={goTo} className="mb-10" />
 
       <div className="grid gap-10 lg:grid-cols-[1fr_22rem]">
-        <div className="min-w-0">
+        <div
+          ref={stepRef}
+          tabIndex={-1}
+          role="group"
+          aria-label={`Step ${currentIndex + 1} of ${STEPS.length}: ${STEPS[currentIndex]!.label}`}
+          className="min-w-0 outline-none"
+        >
           {step === "information" ? (
             <div className="space-y-6">
               <ExpressCheckoutButtons
@@ -144,7 +183,7 @@ export default function CheckoutRoute() {
                   className="h-9 w-full max-w-md rounded-md border border-input bg-background px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 />
                 {emailError ? (
-                  <p id="checkout-email-error" className="text-sm text-destructive">
+                  <p id="checkout-email-error" role="alert" className="text-sm text-destructive">
                     {emailError}
                   </p>
                 ) : null}
@@ -155,6 +194,7 @@ export default function CheckoutRoute() {
                   countries={COUNTRIES}
                   autocompleteSection="shipping"
                   defaultValue={checkout.address ?? undefined}
+                  errors={addressErrors}
                   onSubmit={submitInformation}
                   labels={{ submit: "Continue to shipping" }}
                 />

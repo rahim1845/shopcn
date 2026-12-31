@@ -13,6 +13,7 @@ import { OrderSummary } from "@/registry/order-summary/order-summary";
 
 const DEFAULT_LABELS = {
   heading: (count: number) => `Your cart (${count} ${count === 1 ? "item" : "items"})`,
+  headingLoading: "Your cart",
   empty: "Your cart is empty.",
   continueShopping: "Continue shopping",
   checkout: "Checkout",
@@ -33,6 +34,8 @@ export interface CartPageProps {
   promoSlot?: React.ReactNode;
   updatingLineIds?: string[];
   loading?: boolean;
+  /** Use "h2" when the cart sits inside a page that already has a title. */
+  headingAs?: "h1" | "h2";
   locale?: string;
   labels?: Partial<typeof DEFAULT_LABELS>;
   className?: string;
@@ -48,6 +51,7 @@ export function CartPage({
   promoSlot,
   updatingLineIds = [],
   loading = false,
+  headingAs: Heading = "h1",
   locale,
   labels: labelOverrides,
   className,
@@ -62,7 +66,7 @@ export function CartPage({
   if (empty) {
     return (
       <section className={cn("flex flex-col items-start gap-4", className)}>
-        <h1 className="text-2xl font-semibold tracking-tight">{labels.heading(0)}</h1>
+        <Heading className="text-2xl font-semibold tracking-tight">{labels.heading(0)}</Heading>
         <p className="text-sm text-muted-foreground">{labels.empty}</p>
         <a
           href={continueHref}
@@ -76,9 +80,9 @@ export function CartPage({
 
   return (
     <section className={cn("flex flex-col gap-6", className)}>
-      <h1 className="text-2xl font-semibold tracking-tight">
-        {loading ? labels.heading(0) : labels.heading(cart.totalQuantity)}
-      </h1>
+      <Heading className="text-2xl font-semibold tracking-tight">
+        {loading ? labels.headingLoading : labels.heading(cart.totalQuantity)}
+      </Heading>
 
       <div className="grid gap-8 md:grid-cols-[1fr_20rem]">
         <ul aria-label={labels.items} className="list-none divide-y divide-border p-0">

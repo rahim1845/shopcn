@@ -38,6 +38,7 @@ export interface OrderHistoryItemProps extends React.ComponentPropsWithoutRef<"l
   order: Order;
   href: string;
   loading?: boolean;
+  /** BCP-47 locale. Defaults to en-US so server and browser render the same text. */
   locale?: string;
   labels?: Partial<typeof DEFAULT_LABELS>;
 }
@@ -46,7 +47,7 @@ export function OrderHistoryItem({
   order,
   href,
   loading = false,
-  locale,
+  locale = "en-US",
   labels: labelOverrides,
   className,
   ...rest
@@ -66,7 +67,7 @@ export function OrderHistoryItem({
   }
 
   const itemCount = order.lines.reduce((sum, line) => sum + line.quantity, 0);
-  const dateFormat = new Intl.DateTimeFormat(locale, { dateStyle: "medium" });
+  const dateFormat = new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeZone: "UTC" });
 
   return (
     <li className={cn("relative", className)} {...rest}>

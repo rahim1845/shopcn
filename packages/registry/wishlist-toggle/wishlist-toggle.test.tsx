@@ -51,7 +51,7 @@ describe("behavior contract", () => {
     expect(screen.getByRole("status")).toHaveTextContent("Saved");
   });
 
-  it("optional visible label flips while the name stays stable", () => {
+  it("with a visible label, the name follows the words and replaces aria-pressed", () => {
     const { rerender } = render(
       <WishlistToggle productTitle="Tee" saved={false} showLabel />
     );
@@ -59,8 +59,8 @@ describe("behavior contract", () => {
     expect(button).toHaveTextContent("Save");
     rerender(<WishlistToggle productTitle="Tee" saved showLabel />);
     expect(button).toHaveTextContent("Saved");
-    // name stays stable even though the visible label flipped
-    expect(screen.getByRole("button", { name: "Save Tee" })).toBeInTheDocument();
+    expect(button).toHaveAccessibleName("Saved Tee");
+    expect(button).not.toHaveAttribute("aria-pressed");
   });
 });
 

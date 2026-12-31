@@ -15,7 +15,8 @@ otherwise. Tick an item only at its Definition of Done (brief §8).
 - [ ] **9. Record 90-sec re-theme video**
 - [ ] **10. Phase 3 launch** _(founder action — escalate, never publish alone)_
 - [x] **11. remaining 33 components** — cart → product display → buying → checkout → discovery → post-purchase → trust _(2026-07-13; founder override of the launch gate — ALL 38 COMPONENTS DONE)_
-- [ ] **12. Theme playground + full docs site**
+- [ ] **12. Theme playground + full docs site** _(built locally 2026-12-31: playground, 50 component pages, home, index; tick when founder approves and it is live)_
+- [x] **13. Interactive set (12 components)** _(2026-12-31; founder asked for "more components"; names are defaults to review)_
 
 ## Open items (brief §10 — founder)
 - [ ] Name "shopcn" collision check before launch

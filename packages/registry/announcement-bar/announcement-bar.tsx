@@ -48,8 +48,8 @@ export function AnnouncementBar({
     <aside
       aria-label={labels.region}
       className={cn(
-        "flex items-center justify-center gap-3 px-4 py-2 text-center text-sm",
-        intent === "sale" ? "bg-price-sale text-primary-foreground" : "bg-foreground text-background",
+        "flex items-center justify-center gap-3 px-4 py-1.5 text-center text-sm",
+        intent === "sale" ? "bg-price-sale text-destructive-foreground" : "bg-foreground text-background",
         className
       )}
       {...rest}
@@ -73,7 +73,7 @@ export function AnnouncementBar({
           type="button"
           aria-label={labels.dismiss}
           onClick={onDismiss}
-          className="shrink-0 rounded p-0.5 opacity-80 hover:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="grid size-7 shrink-0 place-items-center rounded-md opacity-80 hover:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           <span aria-hidden="true">✕</span>
         </button>

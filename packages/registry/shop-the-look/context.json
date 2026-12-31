@@ -1,0 +1,92 @@
+{
+  "specVersion": "0.1",
+  "name": "shop-the-look",
+  "purpose": "Turns one styled photo into a way to shop: a marker on each product opens a small card in place, and the same products are listed below.",
+  "whenToUse": [
+    "Editorial or lookbook pages",
+    "A home page feature built around one outfit or room",
+    "Product pages: \"worn with\""
+  ],
+  "whenNotToUse": [
+    {
+      "situation": "A row of related products with no shared photo",
+      "useInstead": "product-carousel"
+    },
+    {
+      "situation": "Selling the items together at one price",
+      "useInstead": "bundle-builder"
+    },
+    {
+      "situation": "Photos of a single product",
+      "useInstead": "product-gallery"
+    }
+  ],
+  "anatomy": [
+    {
+      "part": "photo",
+      "role": "The styled scene; markers are placed in percentages of it"
+    },
+    {
+      "part": "marker",
+      "role": "A dot with a larger invisible press area"
+    },
+    {
+      "part": "card",
+      "role": "Name, price and link for the open marker, shown inside the photo"
+    },
+    {
+      "part": "product list",
+      "role": "Every product in the photo as ordinary links"
+    }
+  ],
+  "states": {
+    "default": "Photo with markers, list below, no card open",
+    "open": "One card open in the half of the photo away from its marker",
+    "loading": "Skeleton photo and two list rows"
+  },
+  "behavior": [
+    "Only one card is open at a time; pressing the marker again, Escape or a press elsewhere closes it",
+    "Hovering or focusing a list row enlarges its marker in the photo",
+    "Sold-out products stay in the list and say so",
+    "Markers are not mirrored on right-to-left pages, because they belong to the photo"
+  ],
+  "dataContract": {
+    "consumes": [
+      "Image",
+      "Product"
+    ],
+    "emits": []
+  },
+  "patterns": [
+    {
+      "pattern": "Shoppable photo guidance",
+      "source": "https://www.publitas.com/interactive-media-shoppable-images-and-videos/"
+    },
+    {
+      "pattern": "Disclosure buttons",
+      "source": "https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/"
+    },
+    {
+      "pattern": "Target size",
+      "source": "https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html"
+    }
+  ],
+  "antiPatterns": [
+    "More than about six markers, until the photo disappears behind them",
+    "Cards that only open on hover, which phones do not have",
+    "Sending people away from the photo on the first press",
+    "Markers as the only way to reach the products"
+  ],
+  "a11y": [
+    "Markers are buttons with product names, aria-expanded and a 44px press area",
+    "The list gives the same links without needing the photo",
+    "Escape closes the card and returns focus to its marker",
+    "The photo needs alt text describing the scene"
+  ],
+  "pairsWith": [
+    "product-carousel",
+    "product-card",
+    "bundle-builder",
+    "price"
+  ]
+}

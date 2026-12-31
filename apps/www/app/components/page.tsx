@@ -1,40 +1,22 @@
-import Link from "next/link";
-import { listItemNames, loadItem } from "@/lib/registry-data";
+import { galleryItems } from "@/lib/gallery";
+import { ComponentsIndex } from "./components-index";
 
-export const metadata = { title: "Components — shopcn" };
+export const metadata = {
+  title: "Components",
+  description: "Every shopcn commerce component, live. Try one, restyle it, then copy its prompt or code.",
+};
 
-export default function ComponentsIndex() {
-  const components = listItemNames()
-    .map((name) => loadItem(name))
-    .filter((item) => item?.meta?.shopcn?.context);
-
+export default function ComponentsIndexPage() {
+  const items = galleryItems();
   return (
-    <main className="max-w-3xl space-y-8 py-8 md:py-10">
-      <header className="space-y-2">
-        <h1 className="text-3xl font-semibold tracking-tight">Components</h1>
-        <p className="text-muted-foreground">
-          {components.length} of 38 planned commerce components. Every one ships
-          with a context.json — the same file that generates this page teaches
-          AI agents to use the component correctly.
+    <main className="mx-auto max-w-[88rem] px-4 pb-6 pt-10 sm:px-6 md:pt-16">
+      <header className="mb-8 max-w-2xl">
+        <h1 className="text-4xl font-semibold tracking-[-0.035em] md:text-5xl">Components</h1>
+        <p className="mt-3 text-pretty text-lg text-muted-foreground">
+          All {items.length}, live. Try one, restyle it, then copy its prompt or code.
         </p>
       </header>
-      <ul className="divide-y divide-border">
-        {components.map((item) => (
-          <li key={item!.name}>
-            <Link
-              href={`/components/${item!.name}`}
-              className="group flex flex-col gap-1 py-4"
-            >
-              <span className="font-medium underline-offset-4 group-hover:underline">
-                {item!.title}
-              </span>
-              <span className="line-clamp-2 text-sm text-muted-foreground">
-                {item!.description}
-              </span>
-            </Link>
-          </li>
-        ))}
-      </ul>
+      <ComponentsIndex items={items} />
     </main>
   );
 }

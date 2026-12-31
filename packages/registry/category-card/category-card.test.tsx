@@ -9,7 +9,7 @@ describe("states + behavior (context.json)", () => {
       <CategoryCard
         label="Apparel"
         href="/c/apparel"
-        image={{ src: "/img/tee.svg", alt: "" }}
+        image={{ src: "/img/tee.webp", alt: "" }}
         productCount={24}
       />
     );
@@ -22,7 +22,7 @@ describe("states + behavior (context.json)", () => {
   });
 
   it("decorative image keeps empty alt without breaking the link name", () => {
-    render(<CategoryCard label="Mugs" href="/c/mugs" image={{ src: "/img/mug.svg", alt: "" }} />);
+    render(<CategoryCard label="Mugs" href="/c/mugs" image={{ src: "/img/mug.webp", alt: "" }} />);
     expect(screen.getByRole("link")).toHaveAccessibleName("Mugs");
     expect(screen.queryByRole("img")).not.toBeInTheDocument(); // empty alt = presentation
   });
@@ -47,7 +47,7 @@ describe("a11y", () => {
   it("zero axe violations", async () => {
     const { container } = render(
       <ul className="grid list-none grid-cols-2 gap-4">
-        <li><CategoryCard label="Apparel" href="#" image={{ src: "/img/tee.svg", alt: "" }} productCount={24} /></li>
+        <li><CategoryCard label="Apparel" href="#" image={{ src: "/img/tee.webp", alt: "" }} productCount={24} /></li>
         <li><CategoryCard label="Gift cards" href="#" /></li>
         <li><CategoryCard label="Loading" href="#" loading /></li>
       </ul>

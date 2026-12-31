@@ -1,0 +1,92 @@
+{
+  "specVersion": "0.1",
+  "name": "size-guide",
+  "purpose": "Opens the measurements right where the size is chosen, in the shopper's own unit, so picking a size does not mean leaving the page or guessing.",
+  "whenToUse": [
+    "Clothing, shoes, rings, furniture: anything returned because it did not fit",
+    "Next to the size options on a product page",
+    "Quick-shop overlays with a size choice"
+  ],
+  "whenNotToUse": [
+    {
+      "situation": "Picking the size itself",
+      "useInstead": "variant-selector"
+    },
+    {
+      "situation": "Materials, care and other product details",
+      "useInstead": "product-description-tabs"
+    }
+  ],
+  "anatomy": [
+    {
+      "part": "trigger",
+      "role": "Text link with a tape-measure icon, placed beside the size options"
+    },
+    {
+      "part": "dialog",
+      "role": "Sheet from the bottom on phones, centered box on larger screens"
+    },
+    {
+      "part": "unit switch",
+      "role": "Centimeters or inches; converts the whole table"
+    },
+    {
+      "part": "table",
+      "role": "One row per size; the chosen size is marked in words and tint"
+    },
+    {
+      "part": "measuring tips",
+      "role": "Short lines on where to measure"
+    }
+  ],
+  "states": {
+    "default": "Closed: only the trigger shows",
+    "open": "Table with the chosen size marked",
+    "loading": "Skeleton rows inside the open dialog",
+    "empty": "A plain sentence when there are no measurements"
+  },
+  "behavior": [
+    "Opens over the page, so the selected color and size are kept",
+    "Data is stored once in centimeters; inches are rounded to the nearest half",
+    "With onSelectSize, sizes become buttons that choose the size and close the dialog",
+    "Focus moves into the dialog, stays there, and returns to the trigger"
+  ],
+  "dataContract": {
+    "consumes": [],
+    "emits": [
+      "onSelectSize(size)",
+      "onOpenChange(open)"
+    ]
+  },
+  "patterns": [
+    {
+      "pattern": "Size information on apparel pages",
+      "source": "https://baymard.com/blog/apparel-size-information"
+    },
+    {
+      "pattern": "Dialog pattern",
+      "source": "https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/"
+    },
+    {
+      "pattern": "Table headers",
+      "source": "https://www.w3.org/WAI/tutorials/tables/two-headers/"
+    }
+  ],
+  "antiPatterns": [
+    "A size chart as an image, which cannot be read aloud, zoomed or converted",
+    "A link that opens another page and loses the selection",
+    "One generic chart for every product and brand",
+    "Inches only, or centimeters only"
+  ],
+  "a11y": [
+    "Modal dialog with a title, focus trap, Escape and focus return",
+    "Real table with column and row headers",
+    "The chosen size is written out as \"Selected\", not only tinted",
+    "The table area can be focused and scrolled with arrow keys"
+  ],
+  "pairsWith": [
+    "variant-selector",
+    "add-to-cart-button",
+    "reviews-section"
+  ]
+}

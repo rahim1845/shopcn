@@ -27,6 +27,7 @@ export interface StockIndicatorProps extends React.ComponentPropsWithoutRef<"p">
   /** ISO date for backorder/preorder expectations. */
   expectedDate?: string;
   loading?: boolean;
+  /** BCP-47 locale. Defaults to en-US so server and browser render the same text. */
   locale?: string;
   labels?: Partial<typeof DEFAULT_LABELS>;
 }
@@ -45,7 +46,7 @@ export function StockIndicator({
   quantity,
   expectedDate,
   loading = false,
-  locale,
+  locale = "en-US",
   labels: labelOverrides,
   className,
   ...rest
@@ -100,7 +101,7 @@ export function StockIndicator({
       {showDate ? (
         <time dateTime={expectedDate} className="text-xs text-muted-foreground">
           {labels.expected(
-            new Intl.DateTimeFormat(locale, { dateStyle: "medium" }).format(new Date(expectedDate))
+            new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeZone: "UTC" }).format(new Date(expectedDate))
           )}
         </time>
       ) : null}

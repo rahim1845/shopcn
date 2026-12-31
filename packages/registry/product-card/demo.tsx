@@ -3,6 +3,7 @@
 import * as React from "react";
 import type { Product } from "@/lib/commerce-types";
 import { mug, tee } from "@/lib/fixtures";
+import { stateLabel } from "@/lib/state-label";
 import { cn } from "@/lib/utils";
 import { ProductCard } from "./product-card";
 
@@ -37,7 +38,7 @@ export default function ProductCardDemo() {
                 : "bg-muted text-muted-foreground hover:text-foreground"
             )}
           >
-            {s}
+            {stateLabel(s)}
           </button>
         ))}
       </div>

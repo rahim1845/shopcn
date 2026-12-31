@@ -1,0 +1,185 @@
+"use client";
+
+/**
+ * slide-to-confirm — a deliberate gesture for a step that is hard to undo.
+ * Contract in ./context.json. Dragging is never the only way: pressing the
+ * handle twice (tap, click, Enter or Space) confirms too.
+ */
+
+import * as React from "react";
+import { cn } from "@/lib/utils";
+
+const DEFAULT_LABELS = {
+  idle: "Slide to confirm",
+  handle: (idle: string) => `${idle}, or press twice`,
+  armed: "Press again to confirm",
+  busy: "Confirming…",
+  success: "Confirmed",
+  error: "That didn't go through. Please try again.",
+};
+
+/** Handle size plus the track's padding on both sides, in px. */
+const HANDLE = 44;
+const PAD = 4;
+/** Share of the track that counts as all the way. */
+const DONE_AT = 0.92;
+
+type Phase = "idle" | "busy" | "success" | "error";
+
+export interface SlideToConfirmProps extends Omit<React.ComponentPropsWithoutRef<"div">, "children"> {
+  /** Runs once per confirmation; a rejected promise shows the error state. */
+  onConfirm?: () => Promise<void> | void;
+  disabled?: boolean;
+  loading?: boolean;
+  /** Put the consequence in `idle`: "Slide to pay $35.00". */
+  labels?: Partial<typeof DEFAULT_LABELS>;
+}
+
+export function SlideToConfirm({
+  onConfirm,
+  disabled = false,
+  loading = false,
+  labels: labelOverrides,
+  className,
+  ...rest
+}: SlideToConfirmProps) {
+  const labels = { ...DEFAULT_LABELS, ...labelOverrides };
+  const track = React.useRef<HTMLDivElement>(null);
+  const drag = React.useRef<{ startX: number; room: number; sign: 1 | -1; moved: boolean } | null>(null);
+  const [offset, setOffset] = React.useState<number | null>(null);
+  const [armed, setArmed] = React.useState(false);
+  const [phase, setPhase] = React.useState<Phase>("idle");
+
+  if (loading) {
+    return <div aria-hidden="true" className={cn("h-[52px] w-full animate-pulse rounded-full bg-muted", className)} />;
+  }
+
+  const locked = disabled || phase === "busy" || phase === "success";
+
+  const confirm = async () => {
+    setArmed(false);
+    setOffset(null);
+    setPhase("busy");
+    try {
+      await onConfirm?.();
+      setPhase("success");
+    } catch {
+      setPhase("error");
+    }
+  };
+
+  const onPointerDown = (event: React.PointerEvent<HTMLButtonElement>) => {
+    if (locked || event.button !== 0 || !track.current) return;
+    event.currentTarget.setPointerCapture?.(event.pointerId);
+    drag.current = {
+      startX: event.clientX,
+      room: track.current.clientWidth - HANDLE - PAD * 2,
+      sign: getComputedStyle(track.current).direction === "rtl" ? -1 : 1,
+      moved: false,
+    };
+  };
+  const onPointerMove = (event: React.PointerEvent<HTMLButtonElement>) => {
+    const current = drag.current;
+    if (!current) return;
+    const travelled = (event.clientX - current.startX) * current.sign;
+    if (!current.moved && Math.abs(travelled) < 4) return;
+    current.moved = true;
+    setArmed(false);
+    setOffset(Math.min(Math.max(travelled, 0), current.room));
+  };
+  const onPointerUp = () => {
+    const current = drag.current;
+    if (!current?.moved) return;
+    if (offset !== null && offset >= current.room * DONE_AT) void confirm();
+    else setOffset(null);
+  };
+  const onClick = () => {
+    // A drag ends with a click too; only a press in place counts here.
+    const dragged = drag.current?.moved ?? false;
+    drag.current = null;
+    if (locked || dragged) return;
+    if (armed) void confirm();
+    else setArmed(true);
+  };
+
+  const atEnd = phase === "busy" || phase === "success";
+  const start = atEnd ? `calc(100% - ${HANDLE + PAD}px)` : `${PAD + (offset ?? 0)}px`;
+  const text =
+    phase === "busy" ? labels.busy : phase === "success" ? labels.success : armed ? labels.armed : labels.idle;
+  const glide = offset === null && "transition-all duration-300 ease-out motion-reduce:transition-none";
+
+  return (
+    <div className={cn("w-full space-y-2", className)} {...rest}>
+      <div
+        ref={track}
+        className={cn(
+          "relative h-[52px] select-none overflow-hidden rounded-full border border-input bg-muted",
+          disabled && "opacity-70"
+        )}
+      >
+        <span
+          aria-hidden="true"
+          className={cn("absolute inset-y-0 start-0 rounded-full bg-primary", glide)}
+          style={{ width: atEnd ? "100%" : offset ? `${offset + HANDLE + PAD * 2}px` : "0px" }}
+        />
+        <span
+          aria-hidden="true"
+          className={cn(
+            "absolute inset-0 grid place-items-center px-14 text-center text-sm font-medium",
+            atEnd ? "text-primary-foreground" : "text-foreground"
+          )}
+          style={{ opacity: offset === null ? 1 : Math.max(0, 1 - offset / 90) }}
+        >
+          {text}
+        </span>
+        <button
+          type="button"
+          aria-label={armed ? labels.armed : atEnd ? text : labels.handle(labels.idle)}
+          disabled={disabled}
+          aria-disabled={(!disabled && locked) || undefined}
+          onPointerDown={onPointerDown}
+          onPointerMove={onPointerMove}
+          onPointerUp={onPointerUp}
+          onPointerCancel={() => {
+            drag.current = null;
+            setOffset(null);
+          }}
+          onClick={onClick}
+          onBlur={() => setArmed(false)}
+          onKeyDown={(event) => {
+            if (event.key === "Escape") setArmed(false);
+          }}
+          className={cn(
+            "absolute top-[3px] grid size-11 touch-none place-items-center rounded-full bg-background text-foreground shadow-sm ring-1 ring-foreground/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+            !locked && "cursor-grab active:cursor-grabbing",
+            armed && "bg-primary text-primary-foreground",
+            glide
+          )}
+          style={{ insetInlineStart: start }}
+        >
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 20 20"
+            className={cn("size-5", phase === "busy" ? "animate-spin" : phase !== "success" && "rtl:-scale-x-100")}
+            fill="none"
+            stroke="currentColor"
+            strokeWidth={2}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            {phase === "busy" ? (
+              <path d="M10 3a7 7 0 1 1-7 7" />
+            ) : phase === "success" ? (
+              <path d="m4.500 10.500 3.500 3.500 7.500-8" />
+            ) : (
+              <path d="M4 10h12M11 5l5 5-5 5" />
+            )}
+          </svg>
+        </button>
+      </div>
+      <p role="status" className={phase === "error" ? "text-sm text-destructive" : "sr-only"}>
+        {phase === "error" ? labels.error : armed || atEnd ? text : ""}
+      </p>
+    </div>
+  );
+}

@@ -1,0 +1,9 @@
+import type { MetadataRoute } from "next";
+import { REGISTRY_URL } from "@/lib/site";
+
+export default function robots(): MetadataRoute.Robots {
+  return {
+    rules: { userAgent: "*", allow: "/", disallow: "/frame/" },
+    sitemap: `${REGISTRY_URL}/sitemap.xml`,
+  };
+}

@@ -1,6 +1,6 @@
-# Component inventory (38 core)
+# Component inventory (50: 38 core + 12 interactive)
 
-From brief §5. Adding/cutting components requires founder sign-off.
+The core set is from brief §5. Adding/cutting components requires founder sign-off.
 States: skeletons (card/grid/cart/page) + empty states (cart/search/orders)
 ship as variants of these, not separate components.
 
@@ -58,6 +58,22 @@ variant-selector → product-card → price → add-to-cart-button → cart-draw
 - [x] trust-badges
 - [x] announcement-bar
 - [x] shipping-progress-bar
+
+## Interactive set (12), added 2026-12-31
+Founder asked for "more components" without naming them. The choice and the
+names below are defaults, open to change.
+- [x] image-compare
+- [x] shop-the-look
+- [x] review-form
+- [x] product-carousel
+- [x] size-guide
+- [x] delivery-estimate
+- [x] bundle-builder
+- [x] sticky-buy-bar
+- [x] cart-toast
+- [x] slide-to-confirm
+- [x] price-range-slider
+- [x] sale-countdown
 
 A component gets its checkbox ONLY at full Definition of Done (brief §8):
 research file + schema-valid context.json + all states + green tests

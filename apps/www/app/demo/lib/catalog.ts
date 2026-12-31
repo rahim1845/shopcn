@@ -9,7 +9,7 @@
 import type { Money, Product } from "@shopcn/types";
 
 const usd = (amount: number): Money => ({ amount, currencyCode: "USD" });
-const img = (name: string, alt: string) => ({ src: `/img/demo/${name}.svg`, alt });
+const img = (name: string, alt: string) => ({ src: `/img/demo/${name}.webp`, alt });
 
 export interface Category {
   id: string;
@@ -40,10 +40,10 @@ export interface DemoProduct extends Product {
 }
 
 export const categories: Category[] = [
-  { id: "apparel", label: "Apparel", handle: "apparel", image: img("cat-apparel", "Apparel"), blurb: "Garment-dyed basics built to outlast the season." },
-  { id: "drinkware", label: "Drinkware", handle: "drinkware", image: img("cat-drinkware", "Drinkware"), blurb: "Stoneware, steel, and enamel for camp and desk." },
-  { id: "bags", label: "Bags", handle: "bags", image: img("cat-bags", "Bags"), blurb: "Waxed canvas carry, made to be repaired not replaced." },
-  { id: "accessories", label: "Accessories", handle: "accessories", image: img("cat-accessories", "Accessories"), blurb: "The small stuff, considered." },
+  { id: "apparel", label: "Apparel", handle: "apparel", image: img("cat-apparel", ""), blurb: "Garment-dyed basics built to outlast the season." },
+  { id: "drinkware", label: "Drinkware", handle: "drinkware", image: img("cat-drinkware", ""), blurb: "Stoneware, steel, and enamel for camp and desk." },
+  { id: "bags", label: "Bags", handle: "bags", image: img("cat-bags", ""), blurb: "Waxed canvas carry, made to be repaired not replaced." },
+  { id: "accessories", label: "Accessories", handle: "accessories", image: img("cat-accessories", ""), blurb: "The small stuff, considered." },
 ];
 
 const shipDetail = {
@@ -57,7 +57,6 @@ function apparel(
   title: string,
   handle: string,
   imgName: string,
-  altImg: string,
   cents: number,
   opts: {
     colors: [string, string][]; // [name, swatch]
@@ -68,11 +67,15 @@ function apparel(
     oosColors?: string[]; // whole color OOS
     rating?: { average: number; count: number };
     material: string;
+    /** Shown after the colour photos: [file, alt]. */
+    morePhotos?: [string, string][];
     reviews?: Review[];
     distribution?: DemoProduct["distribution"];
     badge?: DemoProduct["badge"];
   }
 ): DemoProduct {
+  const colorImage = (color: string) =>
+    img(`${imgName}-${color.toLowerCase().replace(/\s+/g, "-")}`, `${title} in ${color}`);
   const variants = [];
   for (const [color] of opts.colors) {
     for (const size of opts.sizes) {
@@ -96,7 +99,7 @@ function apparel(
         availableForSale: available,
         stockStatus: available ? (low ? ("low_stock" as const) : ("in_stock" as const)) : ("out_of_stock" as const),
         quantityAvailable: low ? 3 : available ? 40 : 0,
-        image: img(imgName, `${title} in ${color}`),
+        image: colorImage(color),
       });
     }
   }
@@ -106,9 +109,10 @@ function apparel(
     handle,
     categoryId: "apparel",
     description: `${title}. ${opts.material}`,
-    images: [img(imgName, altImg), img(`${imgName}-alt`, `${altImg}, alternate view`)].filter(
-      (i, idx) => idx === 0 || imgName === "tee"
-    ),
+    images: [
+      ...opts.colors.map(([color]) => colorImage(color)),
+      ...(opts.morePhotos ?? []).map(([name, alt]) => img(name, alt)),
+    ],
     options: [
       { name: "Color", values: opts.colors.map((c) => c[0]) },
       { name: "Size", values: opts.sizes },
@@ -138,6 +142,8 @@ function simple(
   cents: number,
   opts: {
     material: string;
+    /** Shown after the main photo: [file, alt]. */
+    morePhotos?: [string, string][];
     sizes?: [string, number][]; // [label, cents]
     rating?: { average: number; count: number };
     oos?: boolean;
@@ -180,7 +186,7 @@ function simple(
     handle,
     categoryId,
     description: `${title}. ${opts.material}`,
-    images: [img(imgName, title)],
+    images: [img(imgName, title), ...(opts.morePhotos ?? []).map(([name, alt]) => img(name, alt))],
     options: hasSizes ? [{ name: "Size", values: opts.sizes!.map((s) => s[0]) }] : [],
     variants,
     priceRange: { min: usd(Math.min(...prices)), max: usd(Math.max(...prices)) },
@@ -205,8 +211,8 @@ const teeReviews: Review[] = [
 ];
 
 export const products: DemoProduct[] = [
-  apparel("prod_tee", "Heavyweight Organic Tee", "heavyweight-organic-tee", "tee", "Heavyweight organic tee", 3500, {
-    colors: [["Moss", "#3f5a43"], ["Sand", "#d6c7a1"], ["Clay", "#b66a50"]],
+  apparel("prod_tee", "Heavyweight Organic Tee", "heavyweight-organic-tee", "tee", 3500, {
+    colors: [["Moss", "#3f5a43"], ["Sand", "#cdbd95"], ["Clay", "#b66a50"]],
     sizes: ["S", "M", "L"],
     compareAt: 4500,
     lowStock: "Moss / M",
@@ -214,11 +220,12 @@ export const products: DemoProduct[] = [
     oosColors: ["Clay"],
     rating: { average: 4.6, count: 128 },
     material: "240gsm organic cotton, boxy fit.",
+    morePhotos: [["tee-alt", "Heavyweight Organic Tee in Moss, from the back"]],
     reviews: teeReviews,
     distribution: { 5: 82, 4: 30, 3: 10, 2: 4, 1: 2 },
     badge: { intent: "sale", text: "Sale" },
   }),
-  apparel("prod_baselayer", "Merino Base Layer", "merino-base-layer", "baselayer", "Merino base layer", 6800, {
+  apparel("prod_baselayer", "Merino Base Layer", "merino-base-layer", "baselayer", 6800, {
     colors: [["Slate", "#41525c"], ["Charcoal", "#33393d"]],
     sizes: ["S", "M", "L", "XL"],
     rating: { average: 4.9, count: 64 },
@@ -227,16 +234,17 @@ export const products: DemoProduct[] = [
     distribution: { 5: 58, 4: 5, 3: 1 },
     badge: { intent: "success", text: "Bestseller" },
   }),
-  apparel("prod_jacket", "Waxed Trucker Jacket", "waxed-trucker-jacket", "jacket", "Waxed trucker jacket", 14800, {
-    colors: [["Field Tan", "#5a4632"], ["Olive", "#4a5335"]],
+  apparel("prod_jacket", "Waxed Trucker Jacket", "waxed-trucker-jacket", "jacket", 14800, {
+    colors: [["Field Tan", "#7d6243"], ["Olive", "#4a5335"]],
     sizes: ["S", "M", "L", "XL"],
     rating: { average: 4.7, count: 39 },
     material: "10oz waxed canvas, blanket-lined, ages beautifully.",
+    morePhotos: [["jacket-detail", "Close-up of the chest pocket, buttons and striped blanket lining"]],
     reviews: [{ id: "j1", rating: 5, body: "Breaks in like an old friend. Re-waxed mine after a year and it's better than new.", author: "Dev A.", date: "2026-05-22T10:00:00Z", verified: true }],
     badge: { intent: "neutral", text: "New" },
   }),
-  apparel("prod_flannel", "Camp Flannel", "camp-flannel", "flannel", "Camp flannel", 7200, {
-    colors: [["Rust", "#7d4a3a"], ["Pine", "#33463a"]],
+  apparel("prod_flannel", "Camp Flannel", "camp-flannel", "flannel", 7200, {
+    colors: [["Rust", "#8d4b38"], ["Pine", "#33463a"]],
     sizes: ["S", "M", "L"],
     compareAt: 9000,
     rating: { average: 4.4, count: 51 },
@@ -247,6 +255,7 @@ export const products: DemoProduct[] = [
 
   simple("prod_mug", "Stoneware Mug", "stoneware-mug", "drinkware", "mug", 1800, {
     material: "Reactive-glazed stoneware, dishwasher safe.",
+    morePhotos: [["mug-use", "Stoneware Mug full of coffee on a desk by a window"]],
     sizes: [["250ml", 1800], ["350ml", 2200]],
     rating: { average: 4.8, count: 42 },
     reviews: [{ id: "m1", rating: 5, body: "The glaze pools differently on every mug. Mine's a keeper.", author: "Tom B.", date: "2026-05-30T10:00:00Z", verified: true }],
@@ -254,6 +263,7 @@ export const products: DemoProduct[] = [
   }),
   simple("prod_bottle", "Trail Bottle", "trail-bottle", "drinkware", "bottle", 2800, {
     material: "Insulated 18/8 steel, keeps cold 24h.",
+    morePhotos: [["bottle-use", "Trail Bottle on a wet rock beside a stream"]],
     rating: { average: 4.2, count: 17 },
     reviews: [{ id: "tb1", rating: 4, body: "Keeps ice all day. The cap could seal tighter.", author: "Kai M.", date: "2026-04-18T10:00:00Z" }],
   }),
@@ -265,6 +275,7 @@ export const products: DemoProduct[] = [
 
   simple("prod_tote", "Utility Tote", "utility-tote", "bags", "tote", 4200, {
     material: "18oz waxed canvas, leather-reinforced base.",
+    morePhotos: [["tote-use", "Utility Tote on a bench, packed with bread, greens and a blanket"]],
     rating: { average: 4.9, count: 203 },
     reviews: [
       { id: "ut1", rating: 5, title: "Buy it for life", body: "Hauls groceries, laptop, gym kit. Two years in, zero wear.", author: "Nadia S.", date: "2026-06-15T10:00:00Z", verified: true },
@@ -275,6 +286,7 @@ export const products: DemoProduct[] = [
   }),
   simple("prod_rucksack", "Rucksack 22L", "rucksack-22l", "bags", "rucksack", 9800, {
     material: "22L waxed canvas daypack, padded laptop sleeve.",
+    morePhotos: [["rucksack-use", "Rucksack 22L leaning on a mossy rock beside a forest trail"]],
     rating: { average: 4.6, count: 74 },
     compareAt: 12000,
     reviews: [{ id: "rk1", rating: 5, body: "Perfect one-bag carry for overnights.", author: "Lena F.", date: "2026-06-08T10:00:00Z", verified: true }],
@@ -287,6 +299,7 @@ export const products: DemoProduct[] = [
 
   simple("prod_cap", "Canvas Cap", "canvas-cap", "accessories", "cap", 2400, {
     material: "6-panel washed canvas, brass buckle.",
+    morePhotos: [["cap-back", "Back of the Canvas Cap, with its strap and brass buckle"]],
     rating: { average: 4.4, count: 61 },
     reviews: [{ id: "c1", rating: 4, body: "Good structure, breaks in nicely.", author: "Iris W.", date: "2026-05-20T10:00:00Z" }],
   }),
@@ -319,3 +332,39 @@ export function categoryById(id: string): Category | undefined {
 export const featured = products.filter((p) =>
   ["prod_tee", "prod_tote", "prod_baselayer", "prod_rucksack", "prod_mug", "prod_jacket", "prod_cap", "prod_bottle"].includes(p.id)
 );
+
+/** What to show beside a product: same category first, then the rest, in stock only. */
+export function relatedProducts(product: DemoProduct, count = 6): DemoProduct[] {
+  const others = products.filter((p) => p.id !== product.id && p.variants.some((v) => v.availableForSale));
+  return [
+    ...others.filter((p) => p.categoryId === product.categoryId),
+    ...others.filter((p) => p.categoryId !== product.categoryId),
+  ].slice(0, count);
+}
+
+const BOUGHT_TOGETHER: Record<string, string[]> = {
+  prod_tee: ["prod_cap", "prod_tote"],
+  prod_mug: ["prod_tumbler", "prod_bottle"],
+  prod_rucksack: ["prod_bottle", "prod_dopp"],
+  prod_tote: ["prod_cap", "prod_dopp"],
+};
+
+/** The products in the home page photo, with where each one sits in it (percent). */
+export const look = {
+  image: img("look", "Tan waxed jacket and rust cap on a peg rail, above a bench with a green bottle and an olive rucksack"),
+  items: (
+    [
+      ["prod_jacket", 31, 36],
+      ["prod_cap", 75, 17],
+      ["prod_bottle", 54, 78],
+      ["prod_rucksack", 75, 70],
+    ] as const
+  ).flatMap(([id, x, y]) => {
+    const product = products.find((p) => p.id === id);
+    return product ? [{ product, x, y }] : [];
+  }),
+};
+
+export function boughtTogether(product: DemoProduct): DemoProduct[] {
+  return (BOUGHT_TOGETHER[product.id] ?? []).flatMap((id) => products.find((p) => p.id === id) ?? []);
+}

@@ -24,6 +24,7 @@ export interface RatingStarsProps extends React.ComponentPropsWithoutRef<"p"> {
   /** What to render at 0 reviews: nothing (default) or explanatory text. */
   zeroState?: "hidden" | "text";
   loading?: boolean;
+  /** BCP-47 locale. Defaults to en-US so server and browser render the same text. */
   locale?: string;
   labels?: Partial<typeof DEFAULT_LABELS>;
 }
@@ -35,7 +36,7 @@ export function RatingStars({
   showCount = true,
   zeroState = "hidden",
   loading = false,
-  locale,
+  locale = "en-US",
   labels: labelOverrides,
   className,
   ...rest

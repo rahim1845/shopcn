@@ -1,9 +1,10 @@
+"use client";
+
 /**
  * order-tracking-timeline — fulfillment progress. Contract in ./context.json.
- * Static; server-component friendly.
  */
 
-import type * as React from "react";
+import * as React from "react";
 import type { FulfillmentEvent } from "@/lib/commerce-types";
 import { cn } from "@/lib/utils";
 
@@ -20,9 +21,14 @@ export interface OrderTrackingTimelineProps extends React.ComponentPropsWithoutR
   trackingNumber?: string;
   trackingUrl?: string;
   loading?: boolean;
+  /** BCP-47 locale. Defaults to en-US so server and browser render the same text. */
   locale?: string;
+  /** IANA zone, e.g. "Asia/Dubai". Defaults to the shopper's own. */
+  timeZone?: string;
   labels?: Partial<typeof DEFAULT_LABELS>;
 }
+
+const noSubscribe = () => () => {};
 
 export function OrderTrackingTimeline({
   events,
@@ -30,13 +36,21 @@ export function OrderTrackingTimeline({
   trackingNumber,
   trackingUrl,
   loading = false,
-  locale,
+  locale = "en-US",
+  timeZone,
   labels: labelOverrides,
   className,
   ...rest
 }: OrderTrackingTimelineProps) {
   const labels = { ...DEFAULT_LABELS, ...labelOverrides };
-  const dateFormat = new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeStyle: "short" });
+  // The server can't know the shopper's time zone, so it renders UTC and the
+  // browser switches to local time right after hydration.
+  const hydrated = React.useSyncExternalStore(noSubscribe, () => true, () => false);
+  const dateFormat = new Intl.DateTimeFormat(locale, {
+    dateStyle: "medium",
+    timeStyle: "short",
+    timeZone: timeZone ?? (hydrated ? undefined : "UTC"),
+  });
 
   if (loading) {
     return (

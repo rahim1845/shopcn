@@ -13,7 +13,7 @@ const badge = cva(
     variants: {
       intent: {
         neutral: "bg-muted text-foreground",
-        sale: "bg-price-sale text-primary-foreground",
+        sale: "bg-price-sale text-destructive-foreground",
         success: "bg-success text-success-foreground",
         warning: "bg-warning text-warning-foreground",
       },

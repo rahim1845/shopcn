@@ -138,7 +138,7 @@ export function FilterPanel({
                     key={option.value}
                     className={cn(
                       "flex cursor-pointer items-center gap-2 text-sm",
-                      zero && "text-muted-foreground opacity-70"
+                      zero && "text-muted-foreground"
                     )}
                   >
                     <input

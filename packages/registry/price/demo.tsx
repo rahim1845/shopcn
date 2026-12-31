@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { usd } from "@/lib/fixtures";
+import { stateLabel } from "@/lib/state-label";
 import { cn } from "@/lib/utils";
 import { Price } from "./price";
 
@@ -27,7 +28,7 @@ export default function PriceDemo() {
                 : "bg-muted text-muted-foreground hover:text-foreground"
             )}
           >
-            {s}
+            {stateLabel(s)}
           </button>
         ))}
       </div>

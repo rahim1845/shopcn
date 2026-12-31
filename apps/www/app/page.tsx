@@ -1,84 +1,66 @@
 import Link from "next/link";
-import { listItemNames } from "@/lib/registry-data";
+import { FEATURED } from "@/lib/component-groups";
+import { galleryItems } from "@/lib/gallery";
+import { installCommand, REGISTRY_URL } from "@/lib/site";
+import { TileGrid } from "./components/component-tile";
+import { CopyButton } from "./copy-button";
+import { HomeSections } from "./home-sections";
+import { ThemeDock } from "./site-theme";
 
-const REGISTRY_URL = process.env.REGISTRY_URL ?? "http://localhost:3000";
+const SETUP_PROMPT = [
+  "Use shopcn for the store UI in this project. It is a shadcn-compatible registry of commerce components.",
+  `1. Add the MCP server ${REGISTRY_URL}/api/mcp, or read ${REGISTRY_URL}/registry.json if you can't use MCP.`,
+  `2. Before building any store UI, look for a matching component and install it, e.g. ${installCommand("product-card")}`,
+  "3. Read meta.shopcn.context in the component's JSON and follow its states, behavior, a11y and antiPatterns.",
+].join("\n");
 
-/**
- * Hero. Layout is deliberately minimal-typographic — visual design direction
- * is the founder's call (§7); this is structure, not final art direction.
- */
 export default function Home() {
-  const itemCount = listItemNames().length;
+  const items = galleryItems();
+  const featured = FEATURED.flatMap((name) => items.find((i) => i.name === name) ?? []);
 
   return (
-    <main className="mx-auto flex min-h-screen max-w-3xl flex-col justify-center gap-10 px-6 py-20">
-      <div className="space-y-5">
-        <p className="font-mono text-xs text-muted-foreground">
-          open source · MIT · built on shadcn/ui
-        </p>
-        <h1 className="text-balance text-4xl font-semibold tracking-tight sm:text-5xl">
-          The shadcn registry for stores.
-        </h1>
-        <p className="max-w-xl text-pretty text-lg text-muted-foreground">
-          AI agents build with it correctly. Owners re-theme it without code.
-          Commerce components that encode a decade of documented checkout-UX
-          fixes — so nobody re-guesses them.
-        </p>
-      </div>
-
-      <pre className="overflow-x-auto rounded-lg border border-border bg-muted p-4 text-sm">
-        {`npx shadcn@latest add ${REGISTRY_URL}/r/variant-selector.json`}
-      </pre>
-
-      <div className="grid gap-6 sm:grid-cols-3">
-        <div className="space-y-1.5">
-          <h2 className="text-sm font-semibold">Components</h2>
-          <p className="text-sm text-muted-foreground">
-            Typed, tested, WCAG 2.1 AA, RTL-safe. Every state designed, from
-            out-of-stock to skeleton.
+    <main>
+        <section className="relative isolate px-4 pb-20 pt-20 text-center sm:px-6 md:pb-28 md:pt-32">
+          <div aria-hidden="true" className="site-dots absolute inset-0 -z-10" />
+          <h1 className="mx-auto max-w-3xl text-balance text-[2.75rem] font-semibold leading-[1.04] tracking-[-0.045em] sm:text-6xl md:text-7xl">
+            The shadcn registry for stores
+          </h1>
+          <p className="mx-auto mt-6 max-w-xl text-pretty text-lg leading-relaxed text-muted-foreground">
+            {items.length} commerce components your <span className="text-foreground">AI agent builds with correctly</span>{" "}
+            and you can <span className="text-foreground">restyle without code</span>.
           </p>
-        </div>
-        <div className="space-y-1.5">
-          <h2 className="text-sm font-semibold">Theming</h2>
-          <p className="text-sm text-muted-foreground">
-            One brand.json → contrast-checked OKLCH ramps → the whole system
-            restyles. AA enforced by the generator.
-          </p>
-        </div>
-        <div className="space-y-1.5">
-          <h2 className="text-sm font-semibold">Context for AI</h2>
-          <p className="text-sm text-muted-foreground">
-            Every component ships context.json: purpose, states, behavior,
-            anti-patterns. Served via registry + MCP.
-          </p>
-        </div>
-      </div>
+          <div className="mt-9 flex flex-wrap items-center justify-center gap-2.5">
+            <Link
+              href="/components"
+              className="rounded-full bg-foreground px-6 py-3 font-medium text-background transition-opacity hover:opacity-85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+            >
+              Browse components
+            </Link>
+            <CopyButton
+              text={SETUP_PROMPT}
+              label="Copy agent prompt"
+              className="inline-flex items-center gap-2 rounded-full bg-[var(--tile)] px-6 py-3 font-medium transition-colors hover:bg-[var(--tile-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            />
+          </div>
+        </section>
 
-      <nav className="flex flex-wrap gap-4 text-sm">
-        <Link href="/components" className="underline underline-offset-4">
-          Browse components
-        </Link>
-        <Link href="/demo" className="underline underline-offset-4">
-          Demo store
-        </Link>
-        <a href={`${REGISTRY_URL}/registry.json`} className="underline underline-offset-4">
-          registry.json
-        </a>
-        <span className="text-muted-foreground">
-          MCP: <code className="font-mono text-xs">{REGISTRY_URL}/api/mcp</code>
-        </span>
-      </nav>
+        <section aria-labelledby="gallery" className="mx-auto max-w-[88rem] px-4 sm:px-6">
+          <h2 id="gallery" className="sr-only">
+            Live components
+          </h2>
+          <TileGrid items={featured} swipe />
+          <div className="mt-10 flex justify-center">
+            <Link
+              href="/components"
+              className="rounded-full bg-[var(--tile)] px-6 py-3 font-medium transition-colors hover:bg-[var(--tile-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              See all {items.length} components
+            </Link>
+          </div>
+          <ThemeDock />
+        </section>
 
-      <p className="text-xs text-muted-foreground">
-        {itemCount} registry items live · full inventory: 38 components ·{" "}
-        <a
-          href="https://github.com/shadcn-ui/ui"
-          rel="noopener noreferrer"
-          className="underline underline-offset-4"
-        >
-          built on shadcn/ui
-        </a>
-      </p>
-    </main>
+        <HomeSections />
+      </main>
   );
 }

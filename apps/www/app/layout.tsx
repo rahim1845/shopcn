@@ -1,52 +1,39 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { Inter } from "next/font/google";
 import "./theme.css";
+import "./site.css";
+import { SiteFooter } from "./site-footer";
+import { SiteHeader } from "./site-header";
+import { REGISTRY_URL } from "@/lib/site";
+import { DEFAULT_THEME, THEME_SCRIPT, ThemeSync } from "./site-theme";
+
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
+
+const DESCRIPTION =
+  "Open-source commerce components built on shadcn/ui. AI agents build with them correctly, and store owners restyle them without code.";
 
 export const metadata: Metadata = {
-  title: "shopcn — the shadcn registry for stores",
-  description:
-    "Open-source, AI-native e-commerce design system built on shadcn/ui. AI agents build with it correctly; owners re-theme it without code.",
+  metadataBase: new URL(REGISTRY_URL),
+  title: { default: "shopcn: the shadcn registry for stores", template: "%s | shopcn" },
+  description: DESCRIPTION,
+  openGraph: { siteName: "shopcn", type: "website", description: DESCRIPTION },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className={inter.variable} data-accent={DEFAULT_THEME.accent} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
       {/* Browser extensions inject attributes onto <body> (cz-shortcut-listen,
           data-*, etc.). Scope the suppression to <body> so those don't trip a
           dev hydration error, while real mismatches deeper in the tree still surface. */}
-      <body
-        suppressHydrationWarning
-        className="min-h-screen bg-background font-sans text-foreground antialiased"
-      >
-        <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur">
-          <nav className="mx-auto flex h-14 max-w-5xl items-center gap-6 px-4 text-sm">
-            <Link href="/" className="font-semibold tracking-tight">
-              shopcn
-            </Link>
-            <Link
-              href="/components"
-              className="text-muted-foreground transition-colors hover:text-foreground"
-            >
-              Components
-            </Link>
-            <Link
-              href="/demo"
-              className="text-muted-foreground transition-colors hover:text-foreground"
-            >
-              Demo store
-            </Link>
-            <a
-              href="/registry.json"
-              className="ms-auto font-mono text-xs text-muted-foreground transition-colors hover:text-foreground"
-            >
-              registry.json
-            </a>
-            <span className="hidden font-mono text-xs text-muted-foreground sm:inline">
-              /api/mcp
-            </span>
-          </nav>
-        </header>
+      <body suppressHydrationWarning className="min-h-screen bg-[var(--page)] font-sans text-foreground antialiased">
+        <ThemeSync />
+        <SiteHeader />
         {children}
+        <SiteFooter />
       </body>
     </html>
   );

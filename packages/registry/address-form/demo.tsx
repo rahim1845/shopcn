@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import type { Address } from "@/lib/commerce-types";
+import { stateLabel } from "@/lib/state-label";
 import { cn } from "@/lib/utils";
 import { AddressForm } from "./address-form";
 
@@ -34,7 +35,7 @@ export default function AddressFormDemo() {
               state === s ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground hover:text-foreground"
             )}
           >
-            {s}
+            {stateLabel(s)}
           </button>
         ))}
       </div>

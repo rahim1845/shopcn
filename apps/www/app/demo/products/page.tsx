@@ -1,5 +1,8 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import { ProductsClient } from "./products-client";
+
+export const metadata: Metadata = { title: "Shop all" };
 
 export default function ProductsPage() {
   return (

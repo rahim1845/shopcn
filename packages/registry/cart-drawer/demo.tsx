@@ -3,6 +3,7 @@
 import * as React from "react";
 import type { Cart } from "@/lib/commerce-types";
 import { usd } from "@/lib/fixtures";
+import { stateLabel } from "@/lib/state-label";
 import { cn } from "@/lib/utils";
 import { CartDrawer } from "./cart-drawer";
 
@@ -13,8 +14,8 @@ const filled: Cart = {
   id: "cart_demo",
   totalQuantity: 3,
   lines: [
-    { id: "l1", productId: "p1", variantId: "v1", title: "Heavyweight Organic Tee", variantTitle: "Black / M", quantity: 2, unitPrice: usd(3500), compareAtUnitPrice: usd(4500), lineTotal: usd(7000) },
-    { id: "l2", productId: "p2", variantId: "v2", title: "Stoneware Mug", variantTitle: "350ml", quantity: 1, unitPrice: usd(2200), lineTotal: usd(2200) },
+    { id: "l1", productId: "p1", variantId: "v1", title: "Heavyweight Organic Tee", variantTitle: "Black / M", image: { src: "/img/tee.webp", alt: "" }, quantity: 2, unitPrice: usd(3500), compareAtUnitPrice: usd(4500), lineTotal: usd(7000) },
+    { id: "l2", productId: "p2", variantId: "v2", title: "Stoneware Mug", variantTitle: "350ml", image: { src: "/img/mug.webp", alt: "" }, quantity: 1, unitPrice: usd(2200), lineTotal: usd(2200) },
   ],
   cost: { subtotal: usd(9200), total: usd(9200) },
 };
@@ -39,7 +40,7 @@ export default function CartDrawerDemo() {
               state === s ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground hover:text-foreground"
             )}
           >
-            {s}
+            {stateLabel(s)}
           </button>
         ))}
       </div>

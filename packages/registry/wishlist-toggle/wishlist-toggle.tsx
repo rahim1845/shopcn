@@ -10,6 +10,8 @@ import { cn } from "@/lib/utils";
 
 const DEFAULT_LABELS = {
   name: (title: string) => `Save ${title}`,
+  /** Only used with showLabel; must start with the `saved` text. */
+  nameSaved: (title: string) => `Saved ${title}`,
   save: "Save",
   saved: "Saved",
   announceSaved: "Saved",
@@ -56,9 +58,11 @@ export function WishlistToggle({
     <span className="inline-flex flex-col gap-1">
       <button
         type="button"
-        // Name stays stable; aria-pressed carries the state (APG toggle).
-        aria-label={labels.name(productTitle)}
-        aria-pressed={saved}
+        // Icon only: the name stays put and aria-pressed carries the state.
+        // With visible text the words change instead, so the name follows them
+        // (voice control: "click Saved") and the state isn't said twice.
+        aria-label={showLabel && saved ? labels.nameSaved(productTitle) : labels.name(productTitle)}
+        aria-pressed={showLabel ? undefined : saved}
         disabled={disabled}
         onClick={() => onToggle?.(!saved)}
         className={cn(

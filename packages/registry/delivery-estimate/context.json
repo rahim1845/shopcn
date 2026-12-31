@@ -1,0 +1,97 @@
+{
+  "specVersion": "0.1",
+  "name": "delivery-estimate",
+  "purpose": "Tells a shopper which day the order arrives at their address, and until when that date holds, before they add anything to the cart.",
+  "whenToUse": [
+    "Product pages, close to add to cart",
+    "Cart and checkout, repeating the same date",
+    "Gifts and events, where the day matters more than the price"
+  ],
+  "whenNotToUse": [
+    {
+      "situation": "Choosing between delivery options",
+      "useInstead": "shipping-method-selector"
+    },
+    {
+      "situation": "Progress toward free delivery",
+      "useInstead": "shipping-progress-bar"
+    },
+    {
+      "situation": "Where an order is after buying",
+      "useInstead": "order-tracking-timeline"
+    }
+  ],
+  "anatomy": [
+    {
+      "part": "date",
+      "role": "Arrival day or range in bold, with the cost"
+    },
+    {
+      "part": "cutoff",
+      "role": "Time left to order for that date"
+    },
+    {
+      "part": "destination",
+      "role": "Which address the date is for"
+    },
+    {
+      "part": "change",
+      "role": "Opens a small form in place for another postal code"
+    }
+  ],
+  "states": {
+    "default": "Date range, cost, destination and change link",
+    "cutoff": "Adds how long the date still holds",
+    "editing": "Postal code form in place of the destination line",
+    "error": "The code could not be checked; what was typed stays",
+    "unavailable": "Says that delivery is not possible there",
+    "loading": "Skeleton of two lines"
+  },
+  "behavior": [
+    "Shows a calendar day, never \"2 to 3 business days\" to work out",
+    "Dates arrive from the store as plain days, so time zones cannot shift them",
+    "When the cutoff passes the date is withdrawn and onCutoffPassed fires once, instead of leaving an outdated promise",
+    "Focus goes into the form when it opens and back to the link when it closes"
+  ],
+  "dataContract": {
+    "consumes": [
+      "Money"
+    ],
+    "emits": [
+      "onDestinationChange(postalCode)",
+      "onCutoffPassed()"
+    ]
+  },
+  "patterns": [
+    {
+      "pattern": "Arrival date instead of shipping speed",
+      "source": "https://baymard.com/blog/shipping-speed-vs-delivery-date"
+    },
+    {
+      "pattern": "Status messages",
+      "source": "https://www.w3.org/WAI/WCAG21/Understanding/status-messages.html"
+    },
+    {
+      "pattern": "Autofill for postal codes",
+      "source": "https://www.w3.org/WAI/WCAG21/Understanding/identify-input-purpose.html"
+    }
+  ],
+  "antiPatterns": [
+    "\"Ships in 24 hours\", which says nothing about arrival",
+    "A date on the product page that changes at checkout",
+    "A cutoff clock that never runs out",
+    "Asking for a full address just to see a date"
+  ],
+  "a11y": [
+    "The date is in a polite status region, so a new one is announced",
+    "Dates use <time> with a machine-readable day",
+    "The form has a visible label, autofill and linked errors",
+    "The van icon is decoration and hidden"
+  ],
+  "pairsWith": [
+    "shipping-method-selector",
+    "add-to-cart-button",
+    "stock-indicator",
+    "shipping-progress-bar"
+  ]
+}

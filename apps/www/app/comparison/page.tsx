@@ -33,7 +33,12 @@ function Panel({
         <h2 className="text-lg font-semibold tracking-tight">{title}</h2>
         <p className="text-sm text-muted-foreground">{subtitle}</p>
       </div>
-      <div className="flex-1 rounded-lg border border-border p-5">
+      {/* The two builds are shown as written, and each has its own <h1>. Tell
+          assistive tech where they really sit in this page. */}
+      <div
+        ref={(el) => el?.querySelectorAll("h1").forEach((h) => h.setAttribute("aria-level", "3"))}
+        className="flex-1 rounded-[1.75rem] bg-card p-6 ring-1 ring-foreground/10"
+      >
         {React.Children.map(children, (child) =>
           React.isValidElement(child)
             ? React.cloneElement(child as React.ReactElement<{ onAdd?: typeof onAdd }>, { onAdd })
@@ -47,10 +52,10 @@ function Panel({
 
 export default function ComparisonPage() {
   return (
-    <main className="mx-auto max-w-6xl space-y-10 px-4 py-10">
+    <main className="mx-auto max-w-6xl space-y-14 px-4 pb-6 pt-10 sm:px-6 md:pt-16">
       <header className="max-w-3xl space-y-3">
-        <h1 className="text-3xl font-semibold tracking-tight">
-          Same task, same data — with and without the context layer
+        <h1 className="text-balance text-4xl font-semibold tracking-[-0.035em] md:text-5xl">
+          Same task, with and without shopcn
         </h1>
         <p className="text-muted-foreground">
           Two isolated coding agents received the identical brief: build a
@@ -76,40 +81,45 @@ export default function ComparisonPage() {
         <h2 className="text-lg font-semibold tracking-tight">
           Observed differences (probed live in the browser, 2026-07-13)
         </h2>
-        <div className="overflow-x-auto">
+        <div
+          role="region"
+          aria-label="Observed differences"
+          tabIndex={0}
+          className="overflow-x-auto rounded-[1.75rem] bg-[var(--tile)] px-6 py-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        >
           <table className="w-full min-w-[640px] text-sm">
             <thead>
               <tr className="border-b border-border text-start">
-                <th className="py-2 pe-4 text-start font-medium">Documented failure point</th>
-                <th className="py-2 pe-4 text-start font-medium">A — plain shadcn</th>
-                <th className="py-2 text-start font-medium">B — with context</th>
+                <th scope="col" className="py-3 pe-4 text-start font-medium">Documented failure point</th>
+                <th scope="col" className="py-3 pe-4 text-start font-medium">A — plain shadcn</th>
+                <th scope="col" className="py-3 text-start font-medium">B — with context</th>
               </tr>
             </thead>
             <tbody className="text-muted-foreground">
-              <tr className="border-b border-border align-top">
-                <td className="py-2 pe-4">Fully out-of-stock color (Clay)</td>
-                <td className="py-2 pe-4">Plain clickable button — no disabled state, no reason given</td>
-                <td className="py-2">aria-disabled + focusable + &quot;Out of stock&quot; via aria-describedby</td>
+              <tr className="border-b border-border align-top last:border-0">
+                <th scope="row" className="py-3 pe-4 text-start font-medium text-foreground">Fully out-of-stock color (Clay)</th>
+                <td className="py-3 pe-4">Plain clickable button — no disabled state, no reason given</td>
+                <td className="py-3">aria-disabled + focusable + &quot;Out of stock&quot; via aria-describedby</td>
               </tr>
-              <tr className="border-b border-border align-top">
-                <td className="py-2 pe-4">Out-of-stock combination (Sand + L)</td>
-                <td className="py-2 pe-4">Lets you select the impossible state, warns afterwards</td>
-                <td className="py-2">Pre-disabled with reason; selection can never land on it</td>
+              <tr className="border-b border-border align-top last:border-0">
+                <th scope="row" className="py-3 pe-4 text-start font-medium text-foreground">Out-of-stock combination (Sand + L)</th>
+                <td className="py-3 pe-4">Lets you select the impossible state, warns afterwards</td>
+                <td className="py-3">Pre-disabled with reason; selection can never land on it</td>
               </tr>
-              <tr className="border-b border-border align-top">
-                <td className="py-2 pe-4">Sale price semantics (Moss / M)</td>
-                <td className="py-2 pe-4">line-through CSS only — screen readers hear two bare numbers</td>
-                <td className="py-2">Real &lt;s&gt; element (announced), per the price contract</td>
+              <tr className="border-b border-border align-top last:border-0">
+                <th scope="row" className="py-3 pe-4 text-start font-medium text-foreground">Sale price semantics (Moss / M)</th>
+                <td className="py-3 pe-4">line-through CSS only — screen readers hear two bare numbers</td>
+                <td className="py-3">Real &lt;s&gt; element (announced), per the price contract</td>
               </tr>
-              <tr className="border-b border-border align-top">
-                <td className="py-2 pe-4">Add-to-cart while request is in flight</td>
-                <td className="py-2 pe-4">Natively disabled — screen-reader focus dumped to body</td>
-                <td className="py-2">aria-disabled + click guard — focus and announcement preserved</td>
+              <tr className="border-b border-border align-top last:border-0">
+                <th scope="row" className="py-3 pe-4 text-start font-medium text-foreground">Add-to-cart while request is in flight</th>
+                <td className="py-3 pe-4">Natively disabled — screen-reader focus dumped to body</td>
+                <td className="py-3">aria-disabled + click guard — focus and announcement preserved</td>
               </tr>
-              <tr className="border-b border-border align-top">
-                <td className="py-2 pe-4">Initial state</td>
-                <td className="py-2 pe-4">Silently preselects a full variant (Moss / L) the shopper never chose</td>
-                <td className="py-2">No silent size selection; add stays disabled until the shopper completes a choice</td>
+              <tr className="border-b border-border align-top last:border-0">
+                <th scope="row" className="py-3 pe-4 text-start font-medium text-foreground">Initial state</th>
+                <td className="py-3 pe-4">Silently preselects a full variant (Moss / L) the shopper never chose</td>
+                <td className="py-3">No silent size selection; add stays disabled until the shopper completes a choice</td>
               </tr>
             </tbody>
           </table>

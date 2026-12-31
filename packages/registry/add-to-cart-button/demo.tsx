@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { tee } from "@/lib/fixtures";
+import { stateLabel } from "@/lib/state-label";
 import { cn } from "@/lib/utils";
 import { AddToCartButton } from "./add-to-cart-button";
 
@@ -35,7 +36,7 @@ export default function AddToCartButtonDemo() {
                 : "bg-muted text-muted-foreground hover:text-foreground"
             )}
           >
-            {s}
+            {stateLabel(s)}
           </button>
         ))}
       </div>

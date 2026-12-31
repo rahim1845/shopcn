@@ -3,6 +3,7 @@
 import * as React from "react";
 import type { CostBreakdown } from "@/lib/commerce-types";
 import { usd } from "@/lib/fixtures";
+import { stateLabel } from "@/lib/state-label";
 import { cn } from "@/lib/utils";
 import { OrderSummary } from "./order-summary";
 
@@ -39,7 +40,7 @@ export default function OrderSummaryDemo() {
               state === s ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground hover:text-foreground"
             )}
           >
-            {s}
+            {stateLabel(s)}
           </button>
         ))}
       </div>

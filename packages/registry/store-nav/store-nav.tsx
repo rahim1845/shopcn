@@ -10,6 +10,7 @@ import { cn } from "@/lib/utils";
 const DEFAULT_LABELS = {
   nav: "Store",
   menu: "Menu",
+  cartShort: "Cart",
   cart: (count: number) => `Cart, ${count} item${count === 1 ? "" : "s"}`,
   cartUpdated: (count: number) => `Cart updated: ${count} item${count === 1 ? "" : "s"}`,
 };
@@ -72,7 +73,7 @@ export function StoreNav({
   if (loading) {
     return (
       <header className={cn("border-b border-border", className)}>
-        <div aria-hidden="true" className="mx-auto flex h-14 max-w-5xl items-center justify-between px-4">
+        <div aria-hidden="true" className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4">
           <div className="h-4 w-24 animate-pulse rounded bg-muted" />
           <div className="h-4 w-48 animate-pulse rounded bg-muted" />
           <div className="h-8 w-16 animate-pulse rounded-md bg-muted" />
@@ -83,7 +84,7 @@ export function StoreNav({
 
   return (
     <header className={cn("border-b border-border bg-background", className)}>
-      <nav aria-label={labels.nav} className="mx-auto max-w-5xl px-4">
+      <nav aria-label={labels.nav} className="mx-auto max-w-6xl px-4">
         <div className="flex h-14 items-center gap-4">
           {links.length > 0 ? (
             <button
@@ -91,7 +92,7 @@ export function StoreNav({
               aria-expanded={menuOpen}
               aria-controls={menuId}
               onClick={() => setMenuOpen((open) => !open)}
-              className="rounded-md p-2 text-sm md:hidden hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="grid size-9 place-items-center rounded-md text-sm md:hidden hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <span aria-hidden="true">☰</span>
               <span className="sr-only">{labels.menu}</span>
@@ -113,7 +114,7 @@ export function StoreNav({
                     href={link.href}
                     aria-current={activeHref === link.href ? "page" : undefined}
                     className={cn(
-                      "text-sm transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm",
+                      "whitespace-nowrap text-sm transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm",
                       activeHref === link.href
                         ? "font-medium text-foreground"
                         : "text-muted-foreground"
@@ -137,7 +138,7 @@ export function StoreNav({
                   onClick={onCartClick}
                   className="relative rounded-md border border-input px-3 py-1.5 text-sm font-medium hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
-                  <span aria-hidden="true">Cart</span>
+                  <span aria-hidden="true">{labels.cartShort}</span>{" "}
                   {cartCount > 0 ? (
                     <span
                       aria-hidden="true"
@@ -159,7 +160,7 @@ export function StoreNav({
                   href={link.href}
                   aria-current={activeHref === link.href ? "page" : undefined}
                   className={cn(
-                    "block rounded-md px-2 py-1.5 text-sm hover:bg-muted",
+                    "block rounded-md px-2 py-2 text-sm hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                     activeHref === link.href ? "font-medium" : "text-muted-foreground"
                   )}
                 >

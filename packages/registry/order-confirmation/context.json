@@ -52,7 +52,7 @@
     "'Check your email' without naming the email"
   ],
   "a11y": [
-    "Single h1 carrying the success message",
+    "Single h1 carrying the success message; pass headingAs=\"h2\" inside a page that already has a title",
     "Composed sub-components keep their own semantics (dl rows, list items, summary group)",
     "Order number as emphasized text, not color alone",
     "Real link for continue-shopping"

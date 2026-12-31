@@ -6,7 +6,7 @@ Condensed from the brief (§1, §8) — the brief wins on any conflict.
 
 shopcn: an open-source, AI-native e-commerce design system on top of shadcn/ui.
 
-1. **Components** — 38 core commerce components (docs/COMPONENTS.md).
+1. **Components** — 38 core commerce components plus 12 interactive ones (docs/COMPONENTS.md).
 2. **Theming** — brand.json → contrast-safe OKLCH ramps → CSS variables.
 3. **Context layer (differentiator)** — context.json per component drives both
    human docs and AI-readable context (registry + MCP).

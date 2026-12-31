@@ -15,8 +15,8 @@ export const tee: Product = {
   handle: "heavyweight-organic-tee",
   description: "Boxy fit, 240gsm organic cotton.",
   images: [
-    { src: "/img/tee-black.jpg", alt: "Black heavyweight tee, front view" },
-    { src: "/img/tee-sand.jpg", alt: "Sand heavyweight tee, front view" },
+    { src: "/img/tee.webp", alt: "Black heavyweight tee, front view" },
+    { src: "/img/tee-sand.webp", alt: "Sand heavyweight tee, front view" },
   ],
   options: [
     { name: "Color", values: ["Black", "Sand", "Clay"] },
@@ -50,7 +50,7 @@ export const mug: Product = {
   id: "prod_mug",
   title: "Stoneware Mug with an Unreasonably Long Product Name for Testing Wrap Behavior",
   handle: "stoneware-mug",
-  images: [{ src: "/img/mug.jpg", alt: "Stoneware mug" }],
+  images: [{ src: "/img/mug.webp", alt: "Stoneware mug" }],
   options: [{ name: "Size", values: ["250ml", "350ml"] }],
   variants: [
     { id: "v_mug_250", title: "250ml", price: { current: usd(1800) }, selectedOptions: [{ name: "Size", value: "250ml" }], availableForSale: true },
@@ -65,10 +65,30 @@ export const giftCard: Product = {
   id: "prod_gift",
   title: "Gift Card",
   handle: "gift-card",
-  images: [{ src: "/img/gift.jpg", alt: "Gift card" }],
+  images: [{ src: "/img/gift.webp", alt: "Gift card" }],
   options: [],
   variants: [
     { id: "v_gift", title: "Default", price: { current: usd(5000) }, selectedOptions: [], availableForSale: true },
   ],
   priceRange: { min: usd(5000), max: usd(5000) },
 };
+
+function simple(id: string, title: string, handle: string, amount: number, alt: string, extra: Partial<Product> = {}): Product {
+  return {
+    id: `prod_${id}`,
+    title,
+    handle,
+    images: [{ src: `/img/${id}.webp`, alt }],
+    options: [],
+    variants: [
+      { id: `v_${id}`, title: "Default", price: { current: usd(amount) }, selectedOptions: [], availableForSale: true },
+    ],
+    priceRange: { min: usd(amount), max: usd(amount) },
+    ...extra,
+  };
+}
+
+export const tote = simple("tote", "Waxed Canvas Tote", "waxed-canvas-tote", 7800, "Waxed canvas tote bag", { rating: { average: 4.8, count: 61 } });
+export const cap = simple("cap", "Six-Panel Cap", "six-panel-cap", 2800, "Six-panel cotton cap");
+export const bottle = simple("bottle", "Steel Bottle", "steel-bottle", 3200, "Insulated steel bottle", { rating: { average: 4.4, count: 209 } });
+export const socks = simple("socks", "Merino Socks", "merino-socks", 1600, "Pair of merino socks");

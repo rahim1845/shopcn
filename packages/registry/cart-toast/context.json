@@ -1,0 +1,104 @@
+{
+  "specVersion": "0.1",
+  "name": "cart-toast",
+  "purpose": "Confirms what was just added to the cart, with a way to undo it or go to the cart, without interrupting the shopper.",
+  "whenToUse": [
+    "After adding from a product card, a carousel or quick shop, where the cart is not visible",
+    "Stores that prefer not to open the whole cart after every add"
+  ],
+  "whenNotToUse": [
+    {
+      "situation": "Showing and editing the cart itself",
+      "useInstead": "cart-drawer"
+    },
+    {
+      "situation": "Errors, which must stay until they are dealt with",
+      "useInstead": "add-to-cart-button"
+    },
+    {
+      "situation": "Store-wide news",
+      "useInstead": "announcement-bar"
+    }
+  ],
+  "anatomy": [
+    {
+      "part": "announcement",
+      "role": "Hidden status region that is always in the page"
+    },
+    {
+      "part": "card",
+      "role": "Photo, title, variant and price of the added item"
+    },
+    {
+      "part": "close",
+      "role": "Dismisses now"
+    },
+    {
+      "part": "view cart",
+      "role": "Main action"
+    },
+    {
+      "part": "undo",
+      "role": "Takes the item out again"
+    }
+  ],
+  "states": {
+    "default": "Item, view cart, undo and close",
+    "noUndo": "Without onUndo the undo button is left out",
+    "loading": "Says it is adding; no actions yet",
+    "hidden": "Nothing visible, status region empty"
+  },
+  "behavior": [
+    "Leaves after 8 seconds; hovering, focusing it or switching tabs pauses the clock",
+    "After a pause at least two seconds remain",
+    "Focus stays where it was; the toast never grabs it",
+    "A new item id restarts the clock and replaces the card, so toasts do not pile up",
+    "Escape closes it when focus is inside"
+  ],
+  "dataContract": {
+    "consumes": [
+      "Image",
+      "Money"
+    ],
+    "emits": [
+      "onDismiss()",
+      "onUndo()"
+    ]
+  },
+  "patterns": [
+    {
+      "pattern": "Accessible toasts",
+      "source": "https://www.scottohara.me/blog/2019/07/08/a-toast-to-a11y-toasts.html"
+    },
+    {
+      "pattern": "What a toast is for",
+      "source": "https://adrianroselli.com/2020/01/defining-toast-messages.html"
+    },
+    {
+      "pattern": "Toast concerns",
+      "source": "https://primer.style/accessibility/toasts"
+    },
+    {
+      "pattern": "Time limits",
+      "source": "https://www.w3.org/WAI/WCAG22/Understanding/timing-adjustable"
+    }
+  ],
+  "antiPatterns": [
+    "Two seconds on screen with an undo nobody can reach",
+    "Moving focus into the toast on every add",
+    "Stacks of toasts covering the page on a phone",
+    "Using it for errors, which then vanish"
+  ],
+  "a11y": [
+    "role=status, polite, present before it has content",
+    "The timer pauses on hover, focus and hidden tabs (WCAG 2.2.1)",
+    "Everything in it is also possible in the cart, so missing it costs nothing",
+    "The slide-in is off when reduced motion is on"
+  ],
+  "pairsWith": [
+    "add-to-cart-button",
+    "cart-drawer",
+    "product-card",
+    "product-carousel"
+  ]
+}

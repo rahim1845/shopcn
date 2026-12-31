@@ -1,0 +1,104 @@
+{
+  "specVersion": "0.1",
+  "name": "bundle-builder",
+  "purpose": "Lets a shopper add several products that go together in one press, seeing exactly what is included and what it will cost.",
+  "whenToUse": [
+    "\"Bought together\" on a product page",
+    "Starter kits and gift sets where each part is optional",
+    "Offers such as 10% off when three items are bought"
+  ],
+  "whenNotToUse": [
+    {
+      "situation": "Showing related products without a joint price",
+      "useInstead": "product-carousel"
+    },
+    {
+      "situation": "Editing what is already in the cart",
+      "useInstead": "cart-page"
+    },
+    {
+      "situation": "Buying one product",
+      "useInstead": "add-to-cart-button"
+    }
+  ],
+  "anatomy": [
+    {
+      "part": "title",
+      "role": "What the set is"
+    },
+    {
+      "part": "product row",
+      "role": "Checkbox, photo, name, variant and price, all one press area"
+    },
+    {
+      "part": "total",
+      "role": "Item count and the live sum"
+    },
+    {
+      "part": "saving",
+      "role": "The set discount, or what is missing to get it"
+    },
+    {
+      "part": "add button",
+      "role": "Adds every ticked item and says how many"
+    }
+  ],
+  "states": {
+    "default": "All available items ticked, total and saving shown",
+    "partial": "Some items unticked: the total drops and the row says what unlocks the saving",
+    "soldOut": "A sold-out item cannot be ticked and is left out of the total",
+    "busy": "Button shows progress and ignores more presses",
+    "success": "Button confirms, then returns after a moment",
+    "error": "Says that nothing was added",
+    "loading": "Skeleton rows"
+  },
+  "behavior": [
+    "The main product is marked \"This item\" and cannot be unticked",
+    "The total is worked out in integer minor units; the discount is rounded once, on the sum",
+    "Sold-out items never count toward the discount",
+    "onAdd gets all ticked variants in one call, so the store can add them together or not at all",
+    "The shown total is an estimate; the store confirms it in the cart"
+  ],
+  "dataContract": {
+    "consumes": [
+      "Product",
+      "Variant",
+      "Money"
+    ],
+    "emits": [
+      "onAdd(variants)"
+    ]
+  },
+  "patterns": [
+    {
+      "pattern": "Product bundles in practice",
+      "source": "https://www.shopify.com/retail/bundling-for-retail"
+    },
+    {
+      "pattern": "Checkbox groups",
+      "source": "https://www.w3.org/WAI/ARIA/apg/patterns/checkbox/"
+    },
+    {
+      "pattern": "Status messages",
+      "source": "https://www.w3.org/WAI/WCAG21/Understanding/status-messages.html"
+    }
+  ],
+  "antiPatterns": [
+    "Adding extras the shopper never ticked",
+    "A \"bundle price\" with no list of what each item costs alone",
+    "Hiding which size or color will be added",
+    "Adding only half the set without saying so"
+  ],
+  "a11y": [
+    "Native checkboxes; the whole row is the label",
+    "The total and saving sit in a polite status region",
+    "The saving is written in words, not only colored",
+    "Busy uses aria-disabled, so keyboard focus stays on the button"
+  ],
+  "pairsWith": [
+    "product-card",
+    "cart-drawer",
+    "product-carousel",
+    "price"
+  ]
+}

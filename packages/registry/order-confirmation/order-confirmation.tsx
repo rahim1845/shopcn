@@ -28,6 +28,8 @@ export interface OrderConfirmationProps extends React.ComponentPropsWithoutRef<"
   confirmationEmail?: string;
   continueHref?: string;
   loading?: boolean;
+  /** Use "h2" when this sits inside a page that already has a title. */
+  headingAs?: "h1" | "h2";
   locale?: string;
   labels?: Partial<typeof DEFAULT_LABELS>;
   /** Extra content (tracking timeline, support links). */
@@ -39,6 +41,7 @@ export function OrderConfirmation({
   confirmationEmail,
   continueHref = "/",
   loading = false,
+  headingAs: Heading = "h1",
   locale,
   labels: labelOverrides,
   className,
@@ -76,7 +79,7 @@ export function OrderConfirmation({
   return (
     <section className={cn("space-y-8", className)} {...rest}>
       <header className="space-y-2">
-        <h1 className="text-2xl font-semibold tracking-tight">{labels.heading}</h1>
+        <Heading className="text-2xl font-semibold tracking-tight">{labels.heading}</Heading>
         <p className="text-sm">
           <strong>{labels.orderNumber(order.orderNumber)}</strong>
         </p>

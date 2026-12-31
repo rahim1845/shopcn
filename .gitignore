@@ -13,3 +13,4 @@ apps/www/app/theme.css
 .env.*.local
 .DS_Store
 Thumbs.db
+.vercel

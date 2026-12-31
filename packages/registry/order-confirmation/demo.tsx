@@ -3,6 +3,7 @@
 import * as React from "react";
 import type { Order } from "@/lib/commerce-types";
 import { usd } from "@/lib/fixtures";
+import { stateLabel } from "@/lib/state-label";
 import { cn } from "@/lib/utils";
 import { OrderConfirmation } from "./order-confirmation";
 
@@ -40,12 +41,13 @@ export default function OrderConfirmationDemo() {
               state === s ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground hover:text-foreground"
             )}
           >
-            {s}
+            {stateLabel(s)}
           </button>
         ))}
       </div>
 
       <OrderConfirmation
+        headingAs="h2"
         order={state === "minimal" ? { ...order, shippingAddress: undefined, shippingMethod: undefined } : order}
         confirmationEmail={state === "minimal" ? undefined : "rahim@example.com"}
         continueHref="#catalog"

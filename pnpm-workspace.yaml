@@ -7,7 +7,14 @@ allowBuilds:
   esbuild: true
   sharp: true
 
-# Security overrides — remove when the parent dependencies catch up.
+# Security overrides for transitive packages. Remove a line once its parent
+# asks for a fixed version by itself (check with `pnpm audit`).
 overrides:
-  # GHSA-qx2v-qp2m-jg93: postcss <8.5.10 (transitive via next)
-  postcss: ">=8.5.10"
+  # via next and vite: path traversal in source maps
+  postcss: ">=8.5.23"
+  # via postcss: endless loop in custom generators
+  nanoid@3: "^3.3.18"
+  # via postcss: event-loop denial of service
+  source-map-js: "^1.2.2"
+  # via vitest: exposed dev server could run code
+  vite: "^8.1.7"

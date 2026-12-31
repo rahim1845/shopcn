@@ -8,6 +8,7 @@
 import * as React from "react";
 import type { Variant } from "@/lib/commerce-types";
 import { tee, teeSwatches } from "@/lib/fixtures";
+import { stateLabel } from "@/lib/state-label";
 import { cn } from "@/lib/utils";
 import { VariantSelector } from "./variant-selector";
 
@@ -43,7 +44,7 @@ export default function VariantSelectorDemo() {
                 : "bg-muted text-muted-foreground hover:text-foreground"
             )}
           >
-            {s}
+            {stateLabel(s)}
           </button>
         ))}
       </div>

@@ -49,6 +49,7 @@ export interface ReviewsSectionProps extends React.ComponentPropsWithoutRef<"sec
   /** Rendered in the header and in the empty state (write-review CTA). */
   writeReviewSlot?: React.ReactNode;
   loading?: boolean;
+  /** BCP-47 locale. Defaults to en-US so server and browser render the same text. */
   locale?: string;
   labels?: Partial<typeof DEFAULT_LABELS>;
 }
@@ -63,13 +64,13 @@ export function ReviewsSection({
   hasMore = false,
   writeReviewSlot,
   loading = false,
-  locale,
+  locale = "en-US",
   labels: labelOverrides,
   className,
   ...rest
 }: ReviewsSectionProps) {
   const labels = { ...DEFAULT_LABELS, ...labelOverrides };
-  const dateFormat = new Intl.DateTimeFormat(locale, { dateStyle: "medium" });
+  const dateFormat = new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeZone: "UTC" });
 
   if (loading) {
     return (

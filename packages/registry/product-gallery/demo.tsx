@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import type { Image } from "@/lib/commerce-types";
+import { stateLabel } from "@/lib/state-label";
 import { cn } from "@/lib/utils";
 import { ProductGallery } from "./product-gallery";
 
@@ -9,9 +10,9 @@ const STATES = ["default", "variantDriven", "single", "loading"] as const;
 type DemoState = (typeof STATES)[number];
 
 const images: Image[] = [
-  { src: "/img/tee.svg", alt: "Heavyweight tee, front" },
-  { src: "/img/mug.svg", alt: "Stoneware mug pairing" },
-  { src: "/img/tote.svg", alt: "Utility tote pairing" },
+  { src: "/img/tee.webp", alt: "Heavyweight tee, front" },
+  { src: "/img/mug.webp", alt: "Stoneware mug pairing" },
+  { src: "/img/tote.webp", alt: "Utility tote pairing" },
 ];
 
 export default function ProductGalleryDemo() {
@@ -32,7 +33,7 @@ export default function ProductGalleryDemo() {
               state === s ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground hover:text-foreground"
             )}
           >
-            {s}
+            {stateLabel(s)}
           </button>
         ))}
       </div>
@@ -40,7 +41,7 @@ export default function ProductGalleryDemo() {
       <ProductGallery
         key={state}
         images={state === "single" ? [images[0]!] : images}
-        activeImageSrc={state === "variantDriven" ? "/img/tote.svg" : undefined}
+        activeImageSrc={state === "variantDriven" ? "/img/tote.webp" : undefined}
         loading={state === "loading"}
         onImageChange={(index) => setLastEvent(`onImageChange(${index})`)}
       />

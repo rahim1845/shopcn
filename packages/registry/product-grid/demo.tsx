@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { giftCard, mug, tee } from "@/lib/fixtures";
+import { stateLabel } from "@/lib/state-label";
 import { cn } from "@/lib/utils";
 import { ProductGrid } from "./product-grid";
 
@@ -25,7 +26,7 @@ export default function ProductGridDemo() {
               state === s ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground hover:text-foreground"
             )}
           >
-            {s}
+            {stateLabel(s)}
           </button>
         ))}
       </div>

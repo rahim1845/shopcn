@@ -1,5 +1,293 @@
 # BUILDLOG
 
+## 2026-12-31 (h) — Real-looking photos and a new demo store home (Claude Code)
+
+**Founder request:** update the demo store, and replace the drawings with images made in Figma with
+Nano Banana. **Local only: not committed, pushed or deployed.**
+
+- 36 images generated in Figma with `gemini-3.1-flash-image` (Nano Banana 2); 35 used, one hero was
+  redone. Originals are in the Figma file
+  [Field Supply product photos](https://www.figma.com/design/2WbTnWUeWN6x17Guv0sLBI). They cost
+  Figma AI credits.
+- One photo per product and colour, plus a second photo for the tee, jacket, mug, bottle, tote,
+  rucksack and cap (`morePhotos` in `app/demo/lib/catalog.ts`). Saved as WebP in `public/img`.
+  All SVG drawings are gone. Supersedes "drawn product pictures" in entry (g).
+- Edits after generation: a brand name was cropped out of the workshop photo; the black tee was
+  resized to line up with the sand one for image-compare.
+- Demo store home: photo hero, square category photos, a shop-the-look section with four products
+  the store sells, and a repairs section. The small capitals line above the title is gone.
+- Component previews and the docs home use the same photos.
+
+**Before a real launch:** these are AI pictures of made-up products. That is fine for a demo; a real
+shop must show its own goods.
+
+## 2026-12-31 (g) — Audit fixes, 12 new components, look and feel (Claude Code)
+
+**Founder request:** fix everything from the audit, find and fix more bugs, improve the whole
+site's look and UX, add more components. **Local only: not committed, pushed or deployed.**
+
+**System**
+- Dependencies updated (Next.js 16.5.3 and others); `pnpm audit` finds nothing. MCP route moved to
+  `app/api/mcp/route.ts` for mcp-handler 2, tested live.
+- Registry URLs come from the Vercel environment (`lib/registry-url.ts`, ported from PR 1).
+- Components now install with the commerce colours they use (`cssVars` per item). Verified by
+  installing all 50 into an empty project: every file arrives and it type checks.
+- Security headers, 404 and error pages, sitemap, robots, icon, sharing image, page titles.
+- MCP and site search rank by how many of the search words match.
+
+**12 components** (list in COMPONENTS.md), each with research, context.json, states, tests, demo and
+docs page. Research was gathered first, but the notes for each were written up right after its code.
+
+**Components fixed:** dates and prices render the same on server and browser; contrast in
+filter-panel, product-badge, announcement-bar, slide-to-confirm; store-nav's "Cart" text can be
+translated; cart-page no longer says "0 items" while loading; `headingAs` on cart-page and
+order-confirmation; wishlist-toggle's spoken name matches its visible text.
+
+**Site:** home page gained three sections (why, same task with two agents, demo store) and a footer
+on every page; Components is grouped, with a sticky filter bar and sideways rows on phones; demos
+load as they come near the screen; comparison page restyled.
+
+**Demo store:** drawn product pictures, one per colour, replace the circles; product page uses
+size-guide, delivery-estimate, bundle-builder, review-form, product-carousel, sticky-buy-bar and
+cart-toast; price filter; filters collapse on phones; checkout checks the address and moves focus;
+the order survives a reload. Bugs fixed: Buy now opened the cart over checkout; repeated adds could
+exceed stock; the sale price was hidden until a size was picked.
+
+**Checked:** all tests, lint, types, production build; axe on 268 page views (light, dark, phone,
+desktop) and 402 component states; scripted purchase, undo, bundle, filter and reload flows in Edge.
+**Not checked:** screen readers, real phones, Safari, Firefox.
+
+**Defaults for the founder to review**
+- Which 12 components, and their names (`sale-countdown` rather than countdown-timer).
+- Home page wording, especially "The details stores get wrong, already right".
+- The drawn product pictures; real photos could replace them.
+
+**Next:** founder OK to commit, push and redeploy, then close PR 1 (its fix is included here).
+GitHub settings (branch protection, Dependabot, description) are founder actions.
+
+## 2026-12-31 (f) — UI/UX and system audit (Claude Code)
+
+Read-only audit requested by the founder; no product code changed. Full report:
+[docs/audits/2026-12-31-audit.md](./audits/2026-12-31-audit.md).
+
+**Top findings:** live install commands point to localhost (PR 1 has the fix, overlaps the
+uncommitted redesign); Next.js 16.2.10 has critical advisories, which also fails CI's audit step;
+commerce colour tokens are not installed with components; demo checkout accepts a blank address.
+
+**Next:** founder to approve the fixes, then commit, push and redeploy (needs explicit go-ahead).
+
+## 2026-12-31 (e) — Playground surface follows the site theme (Claude Code)
+
+**Founder decision:** the always-dark stage looked wrong in light mode. It is now light on a
+light site and dark on a dark one. Supersedes the "full-width dark playground" in entry (b).
+The card on the stage still has its own Light/Dark. Local only.
+
+## 2026-12-31 (d) — Playground controls no longer restyle the site (Claude Code)
+
+**Founder feedback:** clicking Light/Dark inside the card panel changed the whole website.
+
+**Did**
+- Playground appearance, accent and radius now apply to the card on the stage only
+  (`useScopedTheme` in `app/site-theme.tsx`) and are not saved. The card follows the site theme
+  until changed; Reset returns it to following the site. Supersedes the "applies to the whole
+  docs site" note in entry (b) for the playground.
+- The header toggle changes the website. The dock on the home and Components pages still
+  restyles the whole site, by design.
+- Dialogs opened from the card (cart-drawer) get the card's theme although they render in <body>.
+- `build-registry.ts` adds a docs-only `.light` scope to the generated theme.css so a card can be
+  light on a dark site. The theme consumers install is unchanged.
+- Header background is solid; the blur smeared the dark stage into a grey band.
+
+**Local only** — not committed, pushed or deployed.
+
+## 2026-12-31 (c) — Anatomy and States became pictures (Claude Code)
+
+**Founder feedback:** the Anatomy section "needs to be with infographics"; a table of words did
+not show the anatomy.
+
+**Did**
+- **Anatomy** (`app/components/anatomy-diagram.tsx`): the live component in the middle, each part
+  labelled with a line to the real element. Positions are measured in the browser, so the diagram
+  follows theme, accent and radius. Hovering a label outlines its part. Phones and very wide
+  components get numbered pins with the list underneath.
+- Parts that can't be seen say why: "Show" switches the diagram to the state that has them,
+  "Screen reader" marks hidden text, "Optional" marks slots the demo leaves empty.
+- **States** (`state-gallery.tsx`): a picture of every state instead of a table.
+- **When to use / not to use**: two side-by-side panels with check and cross marks.
+- `specimen.tsx` poses a demo by driving its own switches, so nothing is a mock-up.
+  `/frame/[name]` (noindex) hosts cart-drawer and store-nav, which need a window of their own.
+- `lib/component-visuals.ts` maps anatomy parts to selectors. Words still come only from
+  context.json. **When adding a component or changing its anatomy, update this file**;
+  `component-visuals.test.ts` fails if they drift apart. It checks counts and state names, not
+  that a selector still hits the right element.
+- breadcrumbs demo gained the `single` state its context.json already listed.
+
+**Local only** — not committed, pushed or deployed.
+
+## 2026-12-31 (b) — Whole docs site rebuilt around live components (Claude Code)
+
+**Founder feedback:** home page still looked bad; the entry below only touched the component page.
+Supersedes its layout (light side panel, docs sidebar, max-w-7xl shell).
+
+**Did**
+- **Home** (`app/page.tsx`): centered hero, two actions (browse / copy agent prompt), then a wall
+  of 12 live components, each with Copy prompt. Footer holds registry.json and the MCP endpoint.
+- **Components index**: all 38 as live tiles with group chips (brief §5 groups, in
+  `lib/component-groups.ts`; unlisted items fall into "More") and search. Docs sidebar removed.
+- **Component page**: full-width dark playground; the demo's own state switcher is docked to the
+  stage by CSS. Still generated from context.json + registry JSON, nothing dropped except the
+  meta chips. "Pairs with" is now live tiles.
+- **Site theme** (`app/site-theme.tsx`, `app/site.css`): dark, accent and radius apply to the
+  whole docs site and persist in localStorage. Demo store keeps its own brand.
+- Inter now loads (next/font); it was named in tokens but never loaded.
+- **Demo framing** (`app/components/demo-frame.tsx`): per-demo width/zoom; demos render in the
+  browser only, because server vs visitor date formats broke hydration.
+
+**Bugs fixed:** fixture images 404'd (`/img/*.jpg` never existed) → new original SVG product art;
+line-item quantity buttons collapsed and the remove text wrapped in narrow rows (CSS only, names
+and behavior unchanged); demo links (`/products/...`) led to 404s, now inert in the docs.
+
+**Defaults for founder review:** default preview accent is near-black "Ink", not the registry's
+mid-gray `--primary` (it read as disabled); generated theme.css unchanged. Product art is
+placeholder illustration. Default site theme is light, per the earlier choice.
+
+**Known, not fixed**
+- order-tracking-timeline, order-history-item, reviews-section and stock-indicator format dates in
+  the runtime locale, so consumers who server-render them without `locale` can hit hydration
+  mismatches.
+- cart-page and product-grid use window breakpoints, not container queries.
+
+**Local only** — not committed, pushed or deployed.
+
+## 2026-12-31 — Component playground visual overhaul → bencho-style immersive stage (Claude Code)
+
+**Founder feedback:** the preview-first rebuild (2026-11-29) was functionally right but looked
+"like shit" — flat, cramped, docs-like. Re-studied bencho.dev's detail page; its quality comes
+from a large **dark immersive stage** that frames the component like a product shot, beside a
+**dedicated controls panel**, with generous padding + large radii + high-contrast CTA. Mine was a
+thin control strip over a small dotted box in a narrow column. Founder picked **Full immersive
+playground** (via AskUserQuestion: stage goes dark even though the rest of the site stays light).
+
+**Did** — rebuilt the playground; still 100% generated from context.json + registry JSON:
+- `app/components/[name]/preview-stage.tsx` — **rewritten** into a two-panel playground. LEFT: a
+  fixed dark canvas (radial dot grid + vignette, brand-neutral oklch so it stays dark in light
+  site mode), `min-h-[460px]`, with a centered **Preview / Code / Prompt** pill and a contextual
+  copy button; the demo floats in a `bg-card` card with shadow. Code view gets a dark code surface
+  + file switcher; Prompt view shows the agent brief. RIGHT: controls panel (`bg-card`, on-brand
+  light) — Appearance (Light/Dark), Accent (6 swatches), Corner radius slider, Viewport
+  (Full/Tablet/Phone), Reset, and a high-contrast **Copy install command** CTA with the npx line
+  beneath. Theming logic unchanged (inline `--primary`/`--ring`/`--radius`, scoped `.dark`).
+- `app/components/[name]/code-panel.tsx` — **deleted**; its Install/Code/Prompt function folded
+  into the playground (Code/Prompt = stage toggle; Install = panel CTA).
+- `app/components/[name]/page.tsx` — header polished (pill meta chips, 4xl title), passes
+  install/files/prompt to PreviewStage, drops the separate CodePanel. Reference section unchanged.
+- `app/components/layout.tsx` — docs shell widened `max-w-6xl → max-w-7xl` so the two-panel stage
+  has room (index page keeps its own max-w-4xl, unaffected).
+
+**Verify:** `pnpm --filter www typecheck` clean · `pnpm lint` clean · rendered on localhost —
+immersive dark stage with floating card, centered toggle, controls panel + install CTA all render.
+**Still local only** — not pushed/redeployed (standing decision with founder).
+
+## 2026-11-29 — Component docs redesigned preview-first (bencho.dev-inspired) (Claude Code)
+
+**Founder ask:** make the component docs UI simpler/preview-first like bencho.dev — keep our
+style, change the layout, let users copy prompt/code, change theme & style live in the preview,
+and "add similar components." Founder picked scope **component pages only** and preview controls
+**theme + accent + radius + width** (via AskUserQuestion).
+
+**Analysis first (as asked).** bencho.dev = "Interactive UI Library for AI Agents": a spare flat
+index tagged by interaction, detail pages that are preview-first (live canvas → one-liner → props
+→ more-like-this), MCP/agent-oriented. Our docs were the opposite — the component page was a
+single long column of ~11 text sections from context.json, non-copyable install, no theme switch,
+no copy buttons, no preview controls.
+
+**Did** — redesigned the `/components` experience, still **100% generated from context.json +
+the registry JSON** (brief §7 step 5 preserved — template changed, not per-component edits):
+- `app/components/[name]/preview-stage.tsx` (new, client) — **live re-themeable preview**: Light/
+  Dark (scopes the `.dark` token block to the stage), 6 accent swatches (override `--primary`/
+  `--ring`/`--primary-foreground` inline), radius slider (override `--radius`), width presets
+  (Full/Tablet 768/Phone 375). Nothing global; demonstrates the "one brand.json re-themes
+  everything" story. Wraps the existing `DemoLoader` (demos keep their own state switcher).
+- `app/components/[name]/code-panel.tsx` (new, client) — copy-first **Install / Code / AI-prompt**
+  tabs, each with a one-click Copy (graceful no-op if clipboard blocked). Code reads
+  `files[].content`; the **AI prompt** is synthesised from our own context.json (original, public).
+- `app/components/[name]/page.tsx` — reordered preview-first: breadcrumb → header+meta chips →
+  PreviewStage → CodePanel → tightened full reference (When to use / not, Anatomy, States,
+  Behavior, a11y, Data contract, Anti-patterns, Sources, Pairs with — now 2-col where natural,
+  nothing dropped).
+- `app/components/components-index.tsx` (new, client) + `page.tsx` — index gains instant
+  client-side **filter** over a scannable card grid (no fabricated categories — schema has none).
+- Verified: `pnpm --filter www typecheck` + `pnpm lint` clean; browser — controls provably drive
+  the stage (`--radius:1.5rem`, accent `--primary` emerald, `.dark` scoped, width 375px),
+  Install/Code/AI-prompt populate, index filter 38→9 on "cart". Screenshots captured.
+
+**Default flagged:** accent swatch palette (emerald/blue/violet/amber/rose + brand) is my pick,
+not from brand tokens — easy to swap. No new tests added for the three app-level client UI files
+(brief's test gate targets registry components, not docs-app presentation).
+
+**PROPOSAL — not built (escalation: "adding components").** Founder also said "add similar
+[bencho-style] components." Adding interaction/micro-animation components (sliders, toggles,
+loaders, dynamic-island, etc.) is out of the commerce brief AND each needs the full protocol
+(research §6 → context.json → states → tests → demo switcher → docs). Logged here for a separate
+decision: (a) are these in scope for shopcn at all (it's a *commerce* registry), and (b) if yes,
+which handful first. Not started.
+
+**Not pushed/deployed** — all local; awaiting founder go-ahead to commit + push + Vercel redeploy
+(same pending call as the 2026-08-28 work).
+
+## 2026-08-28 — Tree test (IA findability) of the /demo storefront (Claude Code)
+
+**Founder ask:** "Do Tree Testing." (Also this session: pushed the repo public to
+`github.com/rahim1845/shopcn` and deployed the `www` app to Vercel production —
+`www-vert-alpha.vercel.app`. Added `apps/www/vercel.json` pinning pnpm; project Root
+Directory set to `apps/www`, deploys run from repo root so the workspace lockfile ships.)
+
+**Did** — Ran a tree test on the Field Supply storefront IA. Extracted the real nav tree
+from code (`demo/chrome.tsx`, `lib/catalog.ts`, listing/detail pages), defined 8 shopper
+tasks with correct-node answers, and produced an **expert heuristic simulation** of the
+results (not participant data — labelled as such throughout). Deliverable is an Artifact:
+`https://claude.ai/code/artifact/7549fbc4-b38e-4bcb-80e9-4fce2e7f9479` (source in scratchpad
+`tree-test.html`).
+
+**Finding — bimodal findability.** Predicted success ~50% (4/8), under the ≥70% practitioner
+bar. The buying path passes 4/4 (T1 jacket→Apparel, T5 cheapest→Drinkware+sort, T6 in-stock
+filter, T7 tote reviews). Everything post-purchase/support fails 0/4:
+- **T2 Track order** — page exists (`/demo/order`) but only reachable after checkout; no
+  nav/footer entry.
+- **T3 Wishlist** — `wishlist-toggle` saves + persists `savedIds`, but **no page renders
+  saved items** anywhere.
+- **T4 Returns policy** — copy exists as inert footer text + product "Shipping & Returns"
+  tab; no linked policy/Help destination.
+- **T8 Contact/Help** — no support surface of any kind.
+Root cause: the IA ends at "Order confirmation" — no Account/Help region. Two already-built
+registry components (`order-tracking-timeline`, `wishlist-toggle`) are stranded with no doorway.
+
+**Fixes — BUILT (founder approved "fix everything from Tree Testing" this session).** All
+composed in the demo layer (`app/demo/*`); **no registry component changed** — StoreNav already
+exposed an `accountSlot`, so the Saved affordance needed no component edit. Buying path untouched.
+- **Header** (`chrome.tsx`): added a **Saved** link via `accountSlot`, with a live count badge
+  off `savedIds`. → fixes T3 entry point.
+- **Footer** (`chrome.tsx`): replaced the decorative brand-only footer with a real link nav —
+  **Shop** column (Shop all + 4 categories) and **Help** column (Track order, Shipping & returns,
+  Contact us, Help center). Trust badges kept as reassurance. → fixes T2/T4/T8 discoverability.
+- **New pages**: `/demo/saved` (wishlist view over `savedIds` → product-grid, empty state),
+  `/demo/help` (hub), `/demo/help/shipping-returns` (policy: shipping / 30-day returns / repairs),
+  `/demo/help/contact` (email + order-tracking pointer; honest "fictional store" note).
+- **`/demo/order`**: empty state reworked from a dead "No recent order" into a real **Track your
+  order** destination (now linked from footer Help). → fixes T2.
+- Verified: `pnpm --filter www typecheck` + `pnpm lint` clean; browser — Saved count 0→2 live,
+  footer links wired, `/demo/saved` renders saved items, all Help routes + order = 200. (Preview
+  screenshots hit an environment `UnknownVizError`; verified functionally via DOM + fetch.)
+
+**Deferred (minor, noted not fixed):** T6 "in-stock filter" — node choice already passes; the
+availability filter exists but is visually low-emphasis. That's a CRO/visual-emphasis tweak, not
+an IA gap, so left for a separate pass rather than touching the filter-panel contract.
+
+**Honest next step** (in the deliverable §6): this simulation reliably finds *structural*
+gaps but not real rates on ambiguous tasks (T4, T6). To get defensible numbers — pilot
+moderated w/ 5 users, then run the same 8 tasks unmoderated on Treejack/Maze with ~50
+participants; ship IA at ≥70% success / ≥60% directness; card-sort the Help/Support labels.
+
 ## 2026-07-15 — Demo rebuilt as a full multi-page storefront (Claude Code)
 
 **Founder ask:** the single `/demo` page wasn't good enough — make it a real

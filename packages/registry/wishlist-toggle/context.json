@@ -18,9 +18,9 @@
     }
   ],
   "anatomy": [
-    { "part": "button", "role": "Native toggle button with aria-pressed; accessible name stays 'Save {product}' in BOTH states" },
+    { "part": "button", "role": "Native toggle button with aria-pressed; icon-only keeps the name 'Save {product}' in BOTH states" },
     { "part": "heart icon", "role": "Inline SVG, outline vs filled by pressed state; aria-hidden" },
-    { "part": "label", "role": "Optional visible 'Save'/'Saved' text (showLabel); icon-only keeps the aria-label" },
+    { "part": "label", "role": "Optional visible 'Save'/'Saved' text (showLabel); the accessible name then follows the text and aria-pressed is dropped" },
     { "part": "status region", "role": "Polite announcements: 'Saved' / 'Removed from saved' / failure message" }
   ],
   "states": {
@@ -53,7 +53,7 @@
     "Fill-color-only state with no pressed semantics"
   ],
   "a11y": [
-    "button with aria-pressed; stable name 'Save {product title}'",
+    "Icon only: aria-pressed with a stable name 'Save {product title}'; with showLabel the name follows the visible text instead, never both",
     "SVG aria-hidden; visible label optional",
     "role=status announces saved/removed/failure politely",
     "Focus-visible ring; disabled only when truly never-actionable"

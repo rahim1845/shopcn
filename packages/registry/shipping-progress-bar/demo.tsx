@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { usd } from "@/lib/fixtures";
+import { stateLabel } from "@/lib/state-label";
 import { cn } from "@/lib/utils";
 import { ShippingProgressBar } from "./shipping-progress-bar";
 
@@ -28,7 +29,7 @@ export default function ShippingProgressBarDemo() {
               state === s ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground hover:text-foreground"
             )}
           >
-            {s}
+            {stateLabel(s)}
           </button>
         ))}
       </div>

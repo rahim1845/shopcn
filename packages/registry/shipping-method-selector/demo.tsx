@@ -3,6 +3,7 @@
 import * as React from "react";
 import type { ShippingMethod } from "@/lib/commerce-types";
 import { usd } from "@/lib/fixtures";
+import { stateLabel } from "@/lib/state-label";
 import { cn } from "@/lib/utils";
 import { ShippingMethodSelector } from "./shipping-method-selector";
 
@@ -33,7 +34,7 @@ export default function ShippingMethodSelectorDemo() {
               state === s ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground hover:text-foreground"
             )}
           >
-            {s}
+            {stateLabel(s)}
           </button>
         ))}
       </div>

@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { tee } from "@/lib/fixtures";
+import { stateLabel } from "@/lib/state-label";
 import { cn } from "@/lib/utils";
 import { AddToCartButton } from "@/registry/add-to-cart-button/add-to-cart-button";
 import { BuyNowButton } from "./buy-now-button";
@@ -31,7 +32,7 @@ export default function BuyNowButtonDemo() {
               state === s ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground hover:text-foreground"
             )}
           >
-            {s}
+            {stateLabel(s)}
           </button>
         ))}
       </div>

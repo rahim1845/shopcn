@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { stateLabel } from "@/lib/state-label";
 import { cn } from "@/lib/utils";
 import { CategoryCard } from "./category-card";
 
@@ -24,7 +25,7 @@ export default function CategoryCardDemo() {
               state === s ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground hover:text-foreground"
             )}
           >
-            {s}
+            {stateLabel(s)}
           </button>
         ))}
       </div>
@@ -33,7 +34,7 @@ export default function CategoryCardDemo() {
         <CategoryCard
           label="Apparel"
           href="#apparel"
-          image={state === "noImage" ? undefined : { src: "/img/tee.svg", alt: "" }}
+          image={state === "noImage" ? undefined : { src: "/img/tee.webp", alt: "" }}
           productCount={24}
           loading={state === "loading"}
         />

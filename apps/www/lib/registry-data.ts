@@ -90,11 +90,16 @@ export function searchItems(query: string, limit = 10): SearchHit[] {
       [(context?.pairsWith ?? []).join(" "), 1],
     ];
     let score = 0;
+    let found = 0;
     for (const term of terms) {
+      const before = score;
       for (const [text, weight] of haystacks) {
         if (text.toLowerCase().includes(term)) score += weight;
       }
+      if (score > before) found++;
     }
+    // Covering the whole question beats repeating one of its words.
+    score *= found / terms.length;
     if (score > 0) {
       hits.push({ name: item.name, type: item.type, title: item.title, description: item.description, score });
     }

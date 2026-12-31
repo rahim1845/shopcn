@@ -8,7 +8,7 @@ export const comparisonProduct = {
   id: "prod_tee",
   title: "Heavyweight Organic Tee",
   description: "Boxy fit, 240gsm organic cotton. Garment-dyed in small batches.",
-  images: [{ src: "/img/tee.svg", alt: "Heavyweight organic tee" }],
+  images: [{ src: "/img/tee.webp", alt: "Heavyweight organic tee" }],
   options: [
     { name: "Color", values: ["Moss", "Sand", "Clay"] },
     { name: "Size", values: ["S", "M", "L"] },

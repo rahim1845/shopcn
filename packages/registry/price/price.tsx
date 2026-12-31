@@ -19,7 +19,7 @@ const DEFAULT_LABELS = {
  * the currency itself (JPY → 0, USD → 2). Invalid currency codes fall back
  * to "CODE amount" instead of throwing mid-render.
  */
-export function formatMoney(money: Money, locale?: string): string {
+export function formatMoney(money: Money, locale = "en-US"): string {
   try {
     const formatter = new Intl.NumberFormat(locale, {
       style: "currency",
@@ -35,7 +35,7 @@ export function formatMoney(money: Money, locale?: string): string {
 export interface PriceProps extends React.ComponentPropsWithoutRef<"span"> {
   /** A bare amount, a Price (sale-aware), or a PriceRange. */
   value: Money | PriceValue | PriceRange;
-  /** BCP-47 locale; defaults to the runtime locale. */
+  /** BCP-47 locale. Defaults to en-US so server and browser render the same text. */
   locale?: string;
   /** Ranges: "full" = "X – Y", "short" = "From X". */
   rangeStyle?: "full" | "short";
@@ -52,7 +52,7 @@ const isRange = (v: PriceProps["value"]): v is PriceRange =>
 
 export function Price({
   value,
-  locale,
+  locale = "en-US",
   rangeStyle = "full",
   loading = false,
   labels: labelOverrides,

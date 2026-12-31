@@ -1,0 +1,95 @@
+{
+  "specVersion": "0.1",
+  "name": "sticky-buy-bar",
+  "purpose": "Keeps the price and add to cart within reach on long product pages, but only while the page's own button is off screen.",
+  "whenToUse": [
+    "Long product pages on phones",
+    "Pages where reviews and details push the buy button far away"
+  ],
+  "whenNotToUse": [
+    {
+      "situation": "The main buy button of the page",
+      "useInstead": "add-to-cart-button"
+    },
+    {
+      "situation": "Going straight to payment",
+      "useInstead": "buy-now-button"
+    },
+    {
+      "situation": "Cart contents",
+      "useInstead": "cart-drawer"
+    }
+  ],
+  "anatomy": [
+    {
+      "part": "bar",
+      "role": "Fixed to the bottom edge, above the phone's own controls"
+    },
+    {
+      "part": "product",
+      "role": "Small photo and name, as a reminder"
+    },
+    {
+      "part": "price and variant",
+      "role": "What the button will add, and for how much"
+    },
+    {
+      "part": "button",
+      "role": "Adds to cart, or leads back to the options when none are chosen"
+    }
+  ],
+  "states": {
+    "default": "Shown, variant chosen: add to cart",
+    "hidden": "The page's own button is visible, so the bar is out of sight and out of the tab order",
+    "needsOptions": "No complete choice yet: the button says \"Choose options\" and scrolls there",
+    "outOfStock": "Button is disabled and says so",
+    "loading": "Nothing is shown until the product is known"
+  },
+  "behavior": [
+    "Watches the page's own buy area and shows only while it is off screen, so there are never two buy buttons",
+    "Shares the selected variant with the page instead of keeping its own",
+    "Reserves scroll room equal to its height, so focused content never ends up underneath",
+    "Slides in and out; appears instantly when reduced motion is on"
+  ],
+  "dataContract": {
+    "consumes": [
+      "Product",
+      "Variant"
+    ],
+    "emits": [
+      "onAdd(variant)"
+    ]
+  },
+  "patterns": [
+    {
+      "pattern": "Focus not obscured",
+      "source": "https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum"
+    },
+    {
+      "pattern": "Sticky elements",
+      "source": "https://www.nngroup.com/articles/sticky-headers/"
+    },
+    {
+      "pattern": "Product page usability",
+      "source": "https://baymard.com/blog/current-state-ecommerce-product-page-ux"
+    }
+  ],
+  "antiPatterns": [
+    "Showing the bar and the normal button together",
+    "Adding a default size nobody picked",
+    "Covering cookie notices, chat buttons or the end of the page",
+    "A bar so tall that a phone shows half a page"
+  ],
+  "a11y": [
+    "A named region that comes last in the page",
+    "inert while hidden, so it cannot be reached by keyboard",
+    "scroll-padding keeps focused elements visible (WCAG 2.4.11)",
+    "Respects the safe area on phones with a home indicator"
+  ],
+  "pairsWith": [
+    "add-to-cart-button",
+    "variant-selector",
+    "price",
+    "cart-toast"
+  ]
+}

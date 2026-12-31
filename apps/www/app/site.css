@@ -1,0 +1,111 @@
+/*
+ * Site chrome for shopcn.dev-style docs. Component tokens stay in the
+ * GENERATED theme.css; this file only adds page surfaces, the live accent
+ * presets, and how demos are framed inside tiles and the playground.
+ */
+
+:root:root {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --page: oklch(0.995 0.001 285.89);
+  --tile: oklch(0.962 0.003 285.89);
+  --tile-hover: oklch(0.945 0.004 285.89);
+  --note: oklch(0.55 0.21 262);
+  /* State pills sit inside the card's own theme but belong to the site's. */
+  --pill: oklch(0.9 0.004 285.89);
+  --pill-text: oklch(0.4 0.008 285.89);
+  --pill-on: oklch(0.2 0.008 285.89);
+  --pill-on-text: oklch(0.985 0 0);
+}
+
+:root.dark {
+  --page: oklch(0.145 0.003 285.89);
+  --tile: oklch(0.205 0.004 285.89);
+  --tile-hover: oklch(0.235 0.005 285.89);
+  --note: oklch(0.7 0.16 258);
+  --pill: oklch(0.3 0.005 285.89);
+  --pill-text: oklch(0.85 0.005 285.89);
+  --pill-on: oklch(0.985 0 0);
+  --pill-on-text: oklch(0.2 0.005 285.89);
+  color-scheme: dark;
+}
+
+.dark { color-scheme: dark; }
+.light { color-scheme: light; }
+
+/* Live accents, on <html> for the site and on the playground card for itself.
+   Each pair is AA (>= 4.5:1) for button text. The attribute is doubled so an
+   accent outranks the .light/.dark scope on the same element. */
+[data-accent][data-accent="ink"] { --primary: oklch(0.22 0.008 285.89); --primary-foreground: oklch(0.985 0 0); --ring: oklch(0.55 0.008 285.89); }
+.dark[data-accent][data-accent="ink"] { --primary: oklch(0.96 0.003 285.89); --primary-foreground: oklch(0.2 0.008 285.89); --ring: oklch(0.7 0.008 285.89); }
+[data-accent][data-accent="blue"] { --primary: oklch(0.52 0.21 262); --primary-foreground: oklch(0.985 0 0); --ring: oklch(0.6 0.19 262); }
+[data-accent][data-accent="emerald"] { --primary: oklch(0.5 0.12 157); --primary-foreground: oklch(0.985 0 0); --ring: oklch(0.6 0.13 157); }
+[data-accent][data-accent="violet"] { --primary: oklch(0.51 0.23 292); --primary-foreground: oklch(0.985 0 0); --ring: oklch(0.6 0.2 292); }
+[data-accent][data-accent="rose"] { --primary: oklch(0.54 0.21 15); --primary-foreground: oklch(0.985 0 0); --ring: oklch(0.62 0.2 15); }
+[data-accent][data-accent="amber"] { --primary: oklch(0.8 0.155 78); --primary-foreground: oklch(0.22 0.03 78); --ring: oklch(0.7 0.15 78); }
+
+.site-dots {
+  background-image: radial-gradient(color-mix(in oklch, var(--foreground) 22%, transparent) 1px, transparent 1px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(60% 70% at 50% 45%, transparent 35%, #000 100%), linear-gradient(#000 55%, transparent);
+  mask-composite: intersect;
+}
+
+/* ---- Tiles: show the component alone, without its demo tooling. -------- */
+.showcase [role="tablist"][aria-label="Component state"],
+.showcase p.font-mono.text-xs,
+.showcase .demo-frame > div > p.text-xs.text-muted-foreground {
+  display: none;
+}
+
+.stage,
+.stage * {
+  scrollbar-color: color-mix(in oklch, var(--pill-text) 45%, transparent) transparent;
+}
+
+/* ---- Playground: lift the demo's own state switcher out of the card and
+        dock it to the bottom of the stage. ------------------------------- */
+.stage [role="tablist"][aria-label="Component state"] {
+  position: absolute;
+  inset-inline: 1rem;
+  bottom: 1.125rem;
+  z-index: 1;
+  justify-content: center;
+  gap: 0.375rem;
+}
+.stage [role="tablist"][aria-label="Component state"] > button {
+  border-radius: 999px;
+  padding: 0.375rem 0.75rem;
+  background: var(--pill);
+  color: var(--pill-text);
+  transition: background-color 150ms, color 150ms;
+}
+.stage [role="tablist"][aria-label="Component state"] > button:hover {
+  color: var(--pill-on);
+}
+.stage [role="tablist"][aria-label="Component state"] > button[aria-selected="true"] {
+  background: var(--pill-on);
+  color: var(--pill-on-text);
+}
+.stage [role="tablist"][aria-label="Component state"] > button:focus-visible {
+  outline: 2px solid var(--pill-on);
+  outline-offset: 2px;
+}
+
+/* Demos cap their own width; keep them centered when the frame is wider. */
+.demo-frame > div,
+.demo-frame > div > .max-w-56 {
+  width: 100%;
+  margin-inline: auto;
+}
+
+/* A frame is narrower than the window, so window breakpoints pick the wrong
+   layout inside it. Stack the cart page until its own frame has room. */
+@container (max-width: 40rem) {
+  .demo-frame .md\:grid-cols-\[1fr_20rem\] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-motion { transition: none !important; }
+}

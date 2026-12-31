@@ -66,6 +66,14 @@ function accessiblePair(bg: OklchColor, minRatio = 4.5): Pair {
 }
 
 /**
+ * Some commerce tokens are fills AND text: "-$5.00" in success, a sale price in
+ * price-sale. Moves the color until it reads on `surface`, then pairs it.
+ */
+function textAndFill(color: OklchColor, surface: OklchColor): Pair {
+  return accessiblePair(ensureContrast(color, surface, 4.6));
+}
+
+/**
  * Generates the resolved theme from an (untrusted) brand config.
  * Validation runs first — this is the single entry point the playground,
  * registry build, and demo store all call.
@@ -90,8 +98,9 @@ export function generateTheme(input: unknown): ResolvedTheme {
   // --- light mode ------------------------------------------------------
   const lightPrimary = accessiblePair(primary[600]);
   const lightAccent = accessiblePair(accent ? accent[600] : primary[100], 4.5);
-  const lightDestructive = accessiblePair(destructive);
-  const lightSuccess = accessiblePair(success);
+  // neutral[100] (muted) is the least forgiving light surface.
+  const lightDestructive = textAndFill(destructive, neutral[100]);
+  const lightSuccess = textAndFill(success, neutral[100]);
   const lightWarning = accessiblePair(warning);
 
   const light: Record<string, string> = {
@@ -127,8 +136,8 @@ export function generateTheme(input: unknown): ResolvedTheme {
   // brand stays vivid on dark surfaces (mirrors shadcn's default approach).
   const darkPrimary = accessiblePair(primary[400]);
   const darkAccent = accessiblePair(accent ? accent[400] : neutral[800], 4.5);
-  const darkDestructive = accessiblePair({ ...destructive, l: Math.min(destructive.l + 0.1, 0.75) });
-  const darkSuccess = accessiblePair({ ...success, l: Math.min(success.l + 0.12, 0.75) });
+  const darkDestructive = textAndFill({ ...destructive, l: Math.min(destructive.l + 0.1, 0.75) }, neutral[900]);
+  const darkSuccess = textAndFill({ ...success, l: Math.min(success.l + 0.12, 0.75) }, neutral[900]);
   const darkWarning = accessiblePair({ ...warning, l: Math.min(warning.l + 0.06, 0.78) });
 
   const dark: Record<string, string> = {
@@ -189,6 +198,14 @@ export const CONTRACT_PAIRS: ReadonlyArray<[fg: string, bg: string]> = [
   ["destructive-foreground", "destructive"],
   ["success-foreground", "success"],
   ["warning-foreground", "warning"],
+  // Tokens that are also used as text.
+  ["success", "background"],
+  ["success", "card"],
+  ["price-sale", "background"],
+  ["price-sale", "card"],
+  ["destructive", "background"],
+  ["destructive", "card"],
+  ["destructive-foreground", "price-sale"],
 ];
 
 /** Verifies every contract pair in a mode; returns failures (empty = pass). */

@@ -1,0 +1,98 @@
+{
+  "specVersion": "0.1",
+  "name": "review-form",
+  "purpose": "Collects a star rating and a written review with as little effort as possible, and never loses what the shopper typed.",
+  "whenToUse": [
+    "Behind a \"Write a review\" button on the product page",
+    "The page an after-delivery email links to",
+    "Order history, next to a delivered item"
+  ],
+  "whenNotToUse": [
+    {
+      "situation": "Showing reviews other people wrote",
+      "useInstead": "reviews-section"
+    },
+    {
+      "situation": "Showing an average score",
+      "useInstead": "rating-stars"
+    }
+  ],
+  "anatomy": [
+    {
+      "part": "star rating",
+      "role": "Five native radio buttons drawn as stars, with the meaning in words"
+    },
+    {
+      "part": "headline",
+      "role": "Optional one-line summary"
+    },
+    {
+      "part": "review text",
+      "role": "Main field, with a prompt on what to write"
+    },
+    {
+      "part": "name",
+      "role": "The name that will be public, and says so"
+    },
+    {
+      "part": "post button",
+      "role": "Sends once; shows progress"
+    },
+    {
+      "part": "error message",
+      "role": "Names the missing thing beside its field"
+    }
+  ],
+  "states": {
+    "default": "Empty form, no star chosen",
+    "invalid": "Messages beside each missing field, focus on the first one",
+    "busy": "Button shows progress and ignores more presses",
+    "success": "Form replaced by a thank-you that mentions checking",
+    "error": "Posting failed: everything typed is still there",
+    "loading": "Skeleton fields"
+  },
+  "behavior": [
+    "No star is chosen in advance, so ratings are not nudged upward",
+    "defaultRating supports links from emails where the star was already pressed",
+    "Problems are checked on submit and cleared as soon as the field changes",
+    "The number of characters left appears only near the limit",
+    "Text is trimmed before it is sent"
+  ],
+  "dataContract": {
+    "consumes": [],
+    "emits": [
+      "onSubmit(review)"
+    ]
+  },
+  "patterns": [
+    {
+      "pattern": "Star rating as a radio group",
+      "source": "https://www.w3.org/WAI/ARIA/apg/patterns/radio/examples/radio-rating/"
+    },
+    {
+      "pattern": "Error messages in forms",
+      "source": "https://www.nngroup.com/articles/errors-forms-design-guidelines/"
+    },
+    {
+      "pattern": "Error identification",
+      "source": "https://www.w3.org/WAI/WCAG21/Understanding/error-identification.html"
+    }
+  ],
+  "antiPatterns": [
+    "Five stars chosen by default",
+    "Stars that only work with a mouse",
+    "Clearing the form when posting fails",
+    "Asking for age, size and location before a single word can be written"
+  ],
+  "a11y": [
+    "Native radios: one Tab stop, arrow keys to change, \"4 stars, Good\" spoken",
+    "Errors are linked to fields with aria-describedby and aria-invalid",
+    "Focus goes to the first problem, and to the thank-you after posting",
+    "Chosen stars differ by fill, not only by color"
+  ],
+  "pairsWith": [
+    "reviews-section",
+    "rating-stars",
+    "order-history-item"
+  ]
+}

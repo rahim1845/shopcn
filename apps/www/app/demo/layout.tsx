@@ -4,7 +4,7 @@ import { Chrome } from "./chrome";
 import { StoreProvider } from "./lib/store";
 
 export const metadata: Metadata = {
-  title: "Field Supply — shopcn demo store",
+  title: { absolute: "Field Supply, a shopcn demo store", template: "%s | Field Supply" },
   description:
     "A full multi-page storefront assembled entirely from shopcn registry components, restyled by one brand.json.",
 };

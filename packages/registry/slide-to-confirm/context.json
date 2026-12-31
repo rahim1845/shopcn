@@ -1,0 +1,95 @@
+{
+  "specVersion": "0.1",
+  "name": "slide-to-confirm",
+  "purpose": "Asks for one deliberate gesture before something that is hard to undo, such as placing an order, while still working with a simple press or the keyboard.",
+  "whenToUse": [
+    "Final \"place order\" step on phones, where a stray tap costs money",
+    "Canceling an order or subscription",
+    "Confirming a pickup or handover in a courier or store app"
+  ],
+  "whenNotToUse": [
+    {
+      "situation": "Adding something to the cart, which is easy to undo",
+      "useInstead": "add-to-cart-button"
+    },
+    {
+      "situation": "Paying with a wallet that already asks for confirmation",
+      "useInstead": "express-checkout-buttons"
+    }
+  ],
+  "anatomy": [
+    {
+      "part": "track",
+      "role": "Rounded rail that shows how far there is to go"
+    },
+    {
+      "part": "fill",
+      "role": "Brand color that follows the handle"
+    },
+    {
+      "part": "label",
+      "role": "Says exactly what will happen, amount included"
+    },
+    {
+      "part": "handle",
+      "role": "The one real button: drag it, or press it twice"
+    },
+    {
+      "part": "status line",
+      "role": "Announces armed, busy and done; becomes the visible error text"
+    }
+  ],
+  "states": {
+    "default": "Handle at the start, label in the middle of the track",
+    "armed": "Pressed once in place: the label asks for a second press",
+    "busy": "Handle at the end, spinner, no second submission possible",
+    "success": "Filled track with a check",
+    "error": "Handle returns to the start and the reason shows below",
+    "disabled": "Dimmed and not focusable",
+    "loading": "Skeleton with the final height"
+  },
+  "behavior": [
+    "Dragging past 92% of the track confirms; letting go earlier slides the handle back",
+    "Pressing the handle once arms it, pressing again confirms; Escape or leaving the handle disarms",
+    "Runs onConfirm once per gesture and ignores input while busy or done",
+    "A rejected promise puts everything back and says it failed",
+    "Drags toward the end of the line, so it runs right to left on RTL pages"
+  ],
+  "dataContract": {
+    "consumes": [],
+    "emits": [
+      "onConfirm()"
+    ]
+  },
+  "patterns": [
+    {
+      "pattern": "Every drag needs a single-pointer alternative",
+      "source": "https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements"
+    },
+    {
+      "pattern": "Preventing errors on orders and payments",
+      "source": "https://www.w3.org/WAI/WCAG22/Understanding/error-prevention-legal-financial-data.html"
+    },
+    {
+      "pattern": "Confirming consequential actions",
+      "source": "https://www.nngroup.com/articles/confirmation-dialog/"
+    }
+  ],
+  "antiPatterns": [
+    "Sliding as the only way to confirm, which locks out many people",
+    "A label that just says \"Slide\" without the amount or consequence",
+    "Using it for harmless actions until people slide without reading",
+    "Confirming on first touch, which defeats the point"
+  ],
+  "a11y": [
+    "The handle is a native button with a name that explains both ways to confirm",
+    "Meets WCAG 2.5.7: two presses do the same as the drag",
+    "Armed, busy and success are announced through role=status",
+    "Uses aria-disabled while busy so keyboard focus is not lost"
+  ],
+  "pairsWith": [
+    "order-review-block",
+    "order-summary",
+    "payment-method-selector"
+  ]
+}

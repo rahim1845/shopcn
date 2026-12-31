@@ -1,0 +1,88 @@
+{
+  "specVersion": "0.1",
+  "name": "sale-countdown",
+  "purpose": "Shows how long a real offer has left and exactly when it ends, then says plainly that it is over; it cannot loop or restart.",
+  "whenToUse": [
+    "A sale price with a fixed end time that the store really enforces",
+    "A launch or preorder window that closes",
+    "Same-day dispatch cutoffs shown on their own"
+  ],
+  "whenNotToUse": [
+    {
+      "situation": "Telling people how few items are left",
+      "useInstead": "stock-indicator"
+    },
+    {
+      "situation": "A store-wide message with no deadline",
+      "useInstead": "announcement-bar"
+    },
+    {
+      "situation": "Working out the arrival date",
+      "useInstead": "delivery-estimate"
+    }
+  ],
+  "anatomy": [
+    {
+      "part": "title",
+      "role": "What is ending; changes tone in the last hour"
+    },
+    {
+      "part": "clock",
+      "role": "Days, hours, minutes and seconds in fixed-width boxes"
+    },
+    {
+      "part": "end time",
+      "role": "The deadline written out in a <time> element"
+    }
+  ],
+  "states": {
+    "default": "Time left plus the written end time",
+    "lastHour": "Title switches to \"Last hour\" in the sale color",
+    "ended": "The clock is replaced by \"This sale has ended\"",
+    "loading": "Skeleton until the end time is known"
+  },
+  "behavior": [
+    "Counts to one absolute moment, so reloading or a second tab shows the same time left",
+    "Calls onEnd once when zero is reached on screen; the store must change the price then",
+    "Hides the days box in the last 24 hours",
+    "Renders a placeholder on the server and fills in on the client, so there is no hydration mismatch"
+  ],
+  "dataContract": {
+    "consumes": [],
+    "emits": [
+      "onEnd()"
+    ]
+  },
+  "patterns": [
+    {
+      "pattern": "UK regulator on misleading countdowns and pressure selling",
+      "source": "https://www.gov.uk/government/collections/online-choice-architecture-work"
+    },
+    {
+      "pattern": "Timer role",
+      "source": "https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/timer_role"
+    },
+    {
+      "pattern": "Scarcity in interfaces",
+      "source": "https://www.nngroup.com/articles/scarcity-principle-ux/"
+    }
+  ],
+  "antiPatterns": [
+    "A timer that starts over for each visitor or when it hits zero",
+    "Keeping the sale price after the clock runs out",
+    "Announcing every second to screen readers",
+    "Counting down with no written end time"
+  ],
+  "a11y": [
+    "role=timer with live updates off; its name is the end time, not a ticking number",
+    "The deadline is also plain text, so nobody has to do the math",
+    "The digit animation is off when reduced motion is on",
+    "Urgent styling changes the words too, not only the color"
+  ],
+  "pairsWith": [
+    "price",
+    "announcement-bar",
+    "product-badge",
+    "add-to-cart-button"
+  ]
+}

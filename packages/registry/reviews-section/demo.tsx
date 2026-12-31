@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { stateLabel } from "@/lib/state-label";
 import { cn } from "@/lib/utils";
 import { ReviewsSection } from "./reviews-section";
 import type { Review } from "./reviews-section";
@@ -34,7 +35,7 @@ export default function ReviewsSectionDemo() {
               state === s ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground hover:text-foreground"
             )}
           >
-            {s}
+            {stateLabel(s)}
           </button>
         ))}
       </div>

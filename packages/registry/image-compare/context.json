@@ -1,0 +1,92 @@
+{
+  "specVersion": "0.1",
+  "name": "image-compare",
+  "purpose": "Lets a shopper drag between two photos of the same thing, so a difference in color, finish or condition can be judged in place instead of from memory.",
+  "whenToUse": [
+    "Before and after photos: cleaning, repair, skincare, restoration",
+    "Two finishes or colorways shot from the same angle",
+    "Raw versus treated material close-ups"
+  ],
+  "whenNotToUse": [
+    {
+      "situation": "Browsing several photos of one product",
+      "useInstead": "product-gallery"
+    },
+    {
+      "situation": "Choosing the color that goes in the cart",
+      "useInstead": "variant-selector"
+    }
+  ],
+  "anatomy": [
+    {
+      "part": "before photo",
+      "role": "Top image, revealed from the left edge up to the divider"
+    },
+    {
+      "part": "after photo",
+      "role": "Bottom image, always fully drawn"
+    },
+    {
+      "part": "divider",
+      "role": "Line and round grip that mark the split; follows the pointer"
+    },
+    {
+      "part": "labels",
+      "role": "Short chips naming each side"
+    },
+    {
+      "part": "range input",
+      "role": "Invisible native slider over the whole picture; it does all the input handling"
+    }
+  ],
+  "states": {
+    "default": "Split in the middle, both labels showing",
+    "edge": "Near either end, the label of the photo that is almost covered fades out",
+    "loading": "Skeleton with the final aspect ratio, so nothing shifts"
+  },
+  "behavior": [
+    "Pressing anywhere on the picture moves the divider there; no need to grab the grip",
+    "Vertical swipes still scroll the page on touch screens",
+    "Both photos are cropped to the same box, so they stay aligned",
+    "The picture is not mirrored on right-to-left pages, because left and right are places in the photo"
+  ],
+  "dataContract": {
+    "consumes": [
+      "Image"
+    ],
+    "emits": [
+      "onPositionChange(position)"
+    ]
+  },
+  "patterns": [
+    {
+      "pattern": "Accessible comparison with a native range input",
+      "source": "https://cloudfour.com/thinks/building-an-accessible-image-comparison-web-component/"
+    },
+    {
+      "pattern": "Slider semantics",
+      "source": "https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/slider_role"
+    },
+    {
+      "pattern": "Dragging needs a simple-press alternative",
+      "source": "https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements"
+    }
+  ],
+  "antiPatterns": [
+    "Photos taken from different angles or at different zoom, so nothing lines up",
+    "A divider that only moves when the small grip is dragged",
+    "Divider that follows the mouse on hover and cannot be parked",
+    "Editing the \"after\" photo to promise more than the product does"
+  ],
+  "a11y": [
+    "A real range input: arrow keys, Home and End work without extra code",
+    "aria-valuetext speaks the share shown, such as \"40% before\"",
+    "Both photos need their own alt text describing what is different",
+    "Focus ring is drawn on the visible grip"
+  ],
+  "pairsWith": [
+    "product-gallery",
+    "product-description-tabs",
+    "reviews-section"
+  ]
+}

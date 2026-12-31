@@ -9,6 +9,8 @@
 
 import * as React from "react";
 import type { Address, Cart, LineItem, Money, Order, Variant } from "@shopcn/types";
+import type { CartToastItem } from "@/registry/cart-toast/cart-toast";
+import { products } from "./catalog";
 import type { DemoProduct } from "./catalog";
 
 const CURRENCY = "USD";
@@ -48,7 +50,18 @@ interface StoreState {
 interface StoreContextValue extends StoreState {
   cart: Cart;
   freeShippingThreshold: Money;
-  addVariant: (product: DemoProduct, variant: Variant, quantity?: number) => void;
+  /** False until the saved cart is read back, so pages don't flash "empty". */
+  ready: boolean;
+  /** `confirm` says how the shopper hears about it: the cart drawer, a small toast, or nothing. */
+  addVariant: (
+    product: DemoProduct,
+    variant: Variant,
+    quantity?: number,
+    confirm?: "drawer" | "toast" | "none"
+  ) => void;
+  toast: CartToastItem | null;
+  dismissToast: () => void;
+  undoAdd: () => void;
   setQuantity: (lineId: string, quantity: number) => void;
   removeLine: (lineId: string) => void;
   setCartOpen: (open: boolean) => void;
@@ -79,12 +92,33 @@ function lineFromVariant(product: DemoProduct, variant: Variant, quantity: numbe
 }
 
 const STORAGE_KEY = "fieldsupply-cart";
+/** Kept per tab: an order holds a name and address. */
+const ORDER_KEY = "fieldsupply-order";
+
+function stockOf(variantId: string): number {
+  for (const product of products) {
+    const variant = product.variants.find((v) => v.id === variantId);
+    if (variant) return variant.quantityAvailable ?? Infinity;
+  }
+  return Infinity;
+}
+
+/** Same line with another quantity, never more than there is in stock. */
+function withQuantity(line: LineItem, wanted: number): LineItem {
+  const quantity = Math.max(1, Math.min(wanted, stockOf(line.variantId)));
+  return { ...line, quantity, lineTotal: usd(line.unitPrice.amount * quantity) };
+}
 
 export function StoreProvider({ children }: { children: React.ReactNode }) {
   const [lines, setLines] = React.useState<LineItem[]>([]);
   const [cartOpen, setCartOpen] = React.useState(false);
   const [promo, setPromo] = React.useState<AppliedPromo | null>(null);
   const [savedIds, setSavedIds] = React.useState<string[]>([]);
+  const [lastOrder, setLastOrder] = React.useState<Order | null>(null);
+  const [lastOrderEmail, setLastOrderEmail] = React.useState<string | null>(null);
+  const [ready, setReady] = React.useState(false);
+  const [toast, setToast] = React.useState<CartToastItem | null>(null);
+  const beforeAdd = React.useRef<LineItem[] | null>(null);
 
   // Persist cart + wishlist so they survive reloads, like a real store.
   // Hydrate once on mount (empty initial state matches the server render).
@@ -104,10 +138,17 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         if (saved.promo) setPromo(saved.promo);
         if (saved.savedIds?.length) setSavedIds(saved.savedIds);
       }
+      const rawOrder = window.sessionStorage.getItem(ORDER_KEY);
+      if (rawOrder) {
+        const saved = JSON.parse(rawOrder) as { order: Order; email: string };
+        setLastOrder(saved.order);
+        setLastOrderEmail(saved.email);
+      }
     } catch {
       /* ignore corrupt storage */
     }
     hydrated.current = true;
+    setReady(true);
   }, []);
   React.useEffect(() => {
     if (!hydrated.current) return;
@@ -124,27 +165,33 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     shippingMethodId: null,
     paymentMethodId: null,
   });
-  const [lastOrder, setLastOrder] = React.useState<Order | null>(null);
-  const [lastOrderEmail, setLastOrderEmail] = React.useState<string | null>(null);
 
-  const addVariant = React.useCallback((product: DemoProduct, variant: Variant, quantity = 1) => {
-    setLines((prev) => {
-      const existing = prev.find((l) => l.variantId === variant.id);
-      if (existing) {
-        return prev.map((l) =>
-          l.variantId === variant.id
-            ? { ...l, quantity: l.quantity + quantity, lineTotal: usd(l.unitPrice.amount * (l.quantity + quantity)) }
-            : l
-        );
-      }
-      return [...prev, lineFromVariant(product, variant, quantity)];
-    });
-    setCartOpen(true);
+  const addVariant: StoreContextValue["addVariant"] = (product, variant, quantity = 1, confirm = "drawer") => {
+    beforeAdd.current = lines;
+    setLines((prev) =>
+      prev.some((l) => l.variantId === variant.id)
+        ? prev.map((l) => (l.variantId === variant.id ? withQuantity(l, l.quantity + quantity) : l))
+        : [...prev, withQuantity(lineFromVariant(product, variant, quantity), quantity)]
+    );
+    if (confirm === "drawer") setCartOpen(true);
+    if (confirm === "toast") {
+      setToast({
+        id: `${variant.id}-${Date.now()}`,
+        title: product.title,
+        detail: product.options.length > 0 ? variant.title : undefined,
+        image: variant.image,
+        price: variant.price.current,
+      });
+    }
+  };
+  const dismissToast = React.useCallback(() => setToast(null), []);
+  const undoAdd = React.useCallback(() => {
+    if (beforeAdd.current) setLines(beforeAdd.current);
   }, []);
 
   const setQuantity = React.useCallback((lineId: string, quantity: number) => {
     setLines((prev) =>
-      prev.map((l) => (l.id === lineId ? { ...l, quantity, lineTotal: usd(l.unitPrice.amount * quantity) } : l))
+      prev.map((l) => (l.id === lineId ? withQuantity(l, quantity) : l))
     );
   }, []);
 
@@ -180,6 +227,11 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   const completeOrder = React.useCallback((order: Order, email: string) => {
     setLastOrder(order);
     setLastOrderEmail(email);
+    try {
+      window.sessionStorage.setItem(ORDER_KEY, JSON.stringify({ order, email }));
+    } catch {
+      /* ignore quota errors */
+    }
     reset();
   }, [reset]);
 
@@ -208,6 +260,10 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     checkout,
     lastOrder,
     lastOrderEmail,
+    ready,
+    toast,
+    dismissToast,
+    undoAdd,
     cart,
     freeShippingThreshold: usd(FREE_SHIPPING_THRESHOLD),
     addVariant,

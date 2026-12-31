@@ -1,0 +1,98 @@
+{
+  "specVersion": "0.1",
+  "name": "price-range-slider",
+  "purpose": "Narrows a product list to a price range with two handles, a small chart of where the products are, and boxes for typing exact amounts.",
+  "whenToUse": [
+    "Category and search pages with prices spread over a wide range",
+    "Inside a filter panel or a mobile filter sheet",
+    "Gift finders where budget is the first question"
+  ],
+  "whenNotToUse": [
+    {
+      "situation": "Filtering by brand, size or color",
+      "useInstead": "filter-panel"
+    },
+    {
+      "situation": "Ordering the list by price",
+      "useInstead": "sort-dropdown"
+    }
+  ],
+  "anatomy": [
+    {
+      "part": "chart",
+      "role": "Bars showing how many products sit in each price slice"
+    },
+    {
+      "part": "track",
+      "role": "Rail with the chosen range filled in"
+    },
+    {
+      "part": "handles",
+      "role": "Two native range inputs, one per end"
+    },
+    {
+      "part": "price boxes",
+      "role": "From and To fields for typing exact amounts"
+    },
+    {
+      "part": "result count",
+      "role": "How many products match, announced politely"
+    },
+    {
+      "part": "reset",
+      "role": "Back to any price; only shown when narrowed"
+    }
+  ],
+  "states": {
+    "default": "Full range selected, no reset link",
+    "narrowed": "Part of the range selected; bars outside it fade and reset appears",
+    "noHistogram": "Without product counts the chart is left out",
+    "loading": "Skeleton for chart and boxes"
+  },
+  "behavior": [
+    "The list updates when a handle is released or a box is committed, not on every pixel",
+    "Handles stop at each other and never swap",
+    "Typed amounts are clamped to the available range; Enter commits, Escape reverts",
+    "Amounts are integer minor units and are formatted and parsed with the locale"
+  ],
+  "dataContract": {
+    "consumes": [
+      "CurrencyCode"
+    ],
+    "emits": [
+      "onChange([low, high])"
+    ]
+  },
+  "patterns": [
+    {
+      "pattern": "Sliders for numeric ranges need text inputs too",
+      "source": "https://baymard.com/blog/slider-interfaces"
+    },
+    {
+      "pattern": "Two-thumb slider pattern",
+      "source": "https://www.w3.org/WAI/ARIA/apg/patterns/slider-multithumb/"
+    },
+    {
+      "pattern": "Filter design",
+      "source": "https://www.smashingmagazine.com/2021/07/frustrating-design-patterns-broken-frozen-filters/"
+    }
+  ],
+  "antiPatterns": [
+    "Handles only, with no way to type an exact amount",
+    "Reloading the list while the handle is still moving",
+    "A range of 0 to 10,000 when nothing costs more than 200",
+    "Handles under 24px that cannot be hit on a phone"
+  ],
+  "a11y": [
+    "Each handle is a native range input with its own name and a spoken price",
+    "Handles are 24px and the boxes 40px tall",
+    "The chart is decoration and hidden from screen readers; the result count carries the outcome",
+    "Result count is a polite status region"
+  ],
+  "pairsWith": [
+    "filter-panel",
+    "sort-dropdown",
+    "product-grid",
+    "price"
+  ]
+}

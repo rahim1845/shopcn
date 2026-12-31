@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { stateLabel } from "@/lib/state-label";
 import { cn } from "@/lib/utils";
 import { ExpressCheckoutButtons } from "./express-checkout-buttons";
 
@@ -35,7 +36,7 @@ export default function ExpressCheckoutButtonsDemo() {
               state === s ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground hover:text-foreground"
             )}
           >
-            {s}
+            {stateLabel(s)}
           </button>
         ))}
       </div>

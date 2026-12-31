@@ -1,0 +1,100 @@
+{
+  "specVersion": "0.1",
+  "name": "product-carousel",
+  "purpose": "One swipeable row of related products with a title that says why they are there. The browser scrolls it; it never moves on its own.",
+  "whenToUse": [
+    "Related items on a product page",
+    "Recently viewed or \"goes well with\" rows",
+    "A short, hand-picked set on the home page"
+  ],
+  "whenNotToUse": [
+    {
+      "situation": "The main product listing, where people compare many items",
+      "useInstead": "product-grid"
+    },
+    {
+      "situation": "Several photos of one product",
+      "useInstead": "product-gallery"
+    },
+    {
+      "situation": "Selling a set at one total price",
+      "useInstead": "bundle-builder"
+    }
+  ],
+  "anatomy": [
+    {
+      "part": "title",
+      "role": "Why these products are here"
+    },
+    {
+      "part": "view all",
+      "role": "Link to the complete list, for people who want everything"
+    },
+    {
+      "part": "arrows",
+      "role": "Previous and next, shown only when there is more to see"
+    },
+    {
+      "part": "row",
+      "role": "Native horizontal scroller that snaps to cards"
+    },
+    {
+      "part": "card",
+      "role": "A normal product card; the last one is cut off as a hint"
+    }
+  ],
+  "states": {
+    "default": "More cards than fit: arrows show and the last card is cut off",
+    "fits": "Everything fits: no arrows",
+    "loading": "Skeleton cards of the same width"
+  },
+  "behavior": [
+    "Swipe, trackpad, Shift+wheel, Tab and arrows all work, because it is a real scroll area",
+    "Arrows move by most of a screen, so one card stays visible for orientation",
+    "Arrows dim at the ends and stay focusable",
+    "Renders nothing at all when there are no products",
+    "Scrolls instantly when reduced motion is on"
+  ],
+  "dataContract": {
+    "consumes": [
+      "Product"
+    ],
+    "emits": []
+  },
+  "patterns": [
+    {
+      "pattern": "Carousels on mobile",
+      "source": "https://www.nngroup.com/articles/mobile-carousels/"
+    },
+    {
+      "pattern": "Horizontal scrolling",
+      "source": "https://www.nngroup.com/articles/horizontal-scrolling/"
+    },
+    {
+      "pattern": "Carousel pattern",
+      "source": "https://www.w3.org/WAI/ARIA/apg/patterns/carousel/"
+    },
+    {
+      "pattern": "Carousel usability",
+      "source": "https://www.smashingmagazine.com/2022/04/designing-better-carousel-ux/"
+    }
+  ],
+  "antiPatterns": [
+    "Moving on its own while someone is reading",
+    "Hiding products that can be found nowhere else",
+    "Dots for 20 products, which are too small to press and say nothing",
+    "Cards sized to fit exactly, so nobody notices there is more"
+  ],
+  "a11y": [
+    "A named section holding a plain list, so screen readers announce how many products there are",
+    "Every card is reachable with Tab and scrolls itself into view",
+    "Arrows are extra help, have names, and use aria-disabled at the ends",
+    "No autoplay, so nothing needs a pause button"
+  ],
+  "pairsWith": [
+    "product-card",
+    "product-grid",
+    "reviews-section",
+    "cart-page"
+  ]
+}

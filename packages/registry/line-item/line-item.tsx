@@ -34,7 +34,7 @@ export interface LineItemProps extends React.ComponentPropsWithoutRef<"li"> {
 }
 
 const controlCls =
-  "inline-flex size-7 items-center justify-center rounded-md border border-input text-sm hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring aria-disabled:pointer-events-none aria-disabled:opacity-50";
+  "inline-flex size-7 shrink-0 items-center justify-center rounded-md border border-input text-sm hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring aria-disabled:pointer-events-none aria-disabled:opacity-50";
 
 export function LineItem({
   line,
@@ -98,7 +98,7 @@ export function LineItem({
               >
                 −
               </button>
-              <span className="min-w-6 text-center text-sm tabular-nums">
+              <span className="min-w-6 shrink-0 text-center text-sm tabular-nums">
                 <span className="sr-only">{labels.quantity(line.quantity)}</span>
                 <span aria-hidden="true">{line.quantity}</span>
               </span>
@@ -114,7 +114,7 @@ export function LineItem({
               {onRemove ? (
                 <button
                   type="button"
-                  className="ms-2 text-xs text-muted-foreground underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring aria-disabled:pointer-events-none aria-disabled:opacity-50"
+                  className="ms-2 min-w-0 truncate text-xs text-muted-foreground underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring aria-disabled:pointer-events-none aria-disabled:opacity-50"
                   aria-disabled={updating || undefined}
                   onClick={guard(() => onRemove(line.id))}
                 >

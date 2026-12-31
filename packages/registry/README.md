@@ -1,6 +1,6 @@
 # @shopcn/registry (components)
 
-One folder per component (38 total — see docs/COMPONENTS.md):
+One folder per component (50 total — see docs/COMPONENTS.md):
 
 ```
 packages/registry/<name>/

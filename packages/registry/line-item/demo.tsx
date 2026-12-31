@@ -3,6 +3,7 @@
 import * as React from "react";
 import type { LineItem as LineItemValue } from "@/lib/commerce-types";
 import { usd } from "@/lib/fixtures";
+import { stateLabel } from "@/lib/state-label";
 import { cn } from "@/lib/utils";
 import { LineItem } from "./line-item";
 
@@ -14,6 +15,7 @@ const line: LineItemValue = {
   productId: "p1",
   variantId: "v1",
   title: "Heavyweight Organic Tee",
+  image: { src: "/img/tee.webp", alt: "" },
   variantTitle: "Black / M",
   quantity: 2,
   unitPrice: usd(3500),
@@ -39,7 +41,7 @@ export default function LineItemDemo() {
               state === s ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground hover:text-foreground"
             )}
           >
-            {s}
+            {stateLabel(s)}
           </button>
         ))}
       </div>

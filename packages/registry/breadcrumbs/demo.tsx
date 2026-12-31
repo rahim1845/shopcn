@@ -1,10 +1,11 @@
 "use client";
 
 import * as React from "react";
+import { stateLabel } from "@/lib/state-label";
 import { cn } from "@/lib/utils";
 import { Breadcrumbs } from "./breadcrumbs";
 
-const STATES = ["default", "deep", "loading"] as const;
+const STATES = ["default", "deep", "single", "loading"] as const;
 type DemoState = (typeof STATES)[number];
 
 export default function BreadcrumbsDemo() {
@@ -19,11 +20,13 @@ export default function BreadcrumbsDemo() {
           { label: "Tees", href: "#" },
           { label: "Heavyweight Organic Tee" },
         ]
-      : [
-          { label: "Home", href: "#" },
-          { label: "Apparel", href: "#" },
-          { label: "Heavyweight Organic Tee" },
-        ];
+      : state === "single"
+        ? [{ label: "Home" }]
+        : [
+            { label: "Home", href: "#" },
+            { label: "Apparel", href: "#" },
+            { label: "Heavyweight Organic Tee" },
+          ];
 
   return (
     <div className="flex flex-col gap-6">
@@ -39,7 +42,7 @@ export default function BreadcrumbsDemo() {
               state === s ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground hover:text-foreground"
             )}
           >
-            {s}
+            {stateLabel(s)}
           </button>
         ))}
       </div>
