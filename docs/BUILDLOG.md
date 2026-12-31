@@ -1,5 +1,19 @@
 # BUILDLOG
 
+## 2026-12-31 (i) — Pushed and live (Claude Code)
+
+**Founder said:** push to git and make it live. Entries (b) to (h) are now on `main` and at
+https://www-vert-alpha.vercel.app. PR 1 is closed; its fix is included.
+
+- First deploy failed: pnpm 11.12.0 was withdrawn as a broken release. Moved to 11.29.1.
+- GitHub CI passes for the first time.
+- Checked on the live site: the scripted shopping flows, installing four components into an empty
+  project, the MCP endpoint, security headers, sitemap.
+- Vercel is **not** connected to GitHub, so a push does not update the site. Deploy with
+  `vercel deploy --prod` from the repo root.
+
+**Open, founder:** branch protection, Dependabot, repo description and link (GitHub settings).
+
 ## 2026-12-31 (h) — Real-looking photos and a new demo store home (Claude Code)
 
 **Founder request:** update the demo store, and replace the drawings with images made in Figma with
