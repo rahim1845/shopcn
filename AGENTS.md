@@ -54,7 +54,7 @@ pnpm --filter www dev          # docs site on :3000
 
 ## Monorepo structure
 
-pnpm workspace (`pnpm-workspace.yaml`). Node ≥ 20, pnpm 11.12.0.
+pnpm workspace (`pnpm-workspace.yaml`). Node ≥ 20, pnpm 11.29.1.
 
 | Package | Path | Purpose |
 |---|---|---|
