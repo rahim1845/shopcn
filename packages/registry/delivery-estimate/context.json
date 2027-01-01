@@ -48,6 +48,7 @@
     "loading": "Skeleton of two lines"
   },
   "behavior": [
+    "Dates that can't be read are left out; without a readable first day it says no estimate is available",
     "Shows a calendar day, never \"2 to 3 business days\" to work out",
     "Dates arrive from the store as plain days, so time zones cannot shift them",
     "When the cutoff passes the date is withdrawn and onCutoffPassed fires once, instead of leaving an outdated promise",

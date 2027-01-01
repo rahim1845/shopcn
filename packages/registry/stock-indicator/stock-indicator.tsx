@@ -84,7 +84,8 @@ export function StockIndicator({
             : labels.preorder;
 
   const showDate =
-    (resolved === "backorder" || resolved === "preorder") && expectedDate !== undefined;
+    (resolved === "backorder" || resolved === "preorder") && expectedDate !== undefined &&
+    !Number.isNaN(Date.parse(expectedDate));
 
   return (
     <p

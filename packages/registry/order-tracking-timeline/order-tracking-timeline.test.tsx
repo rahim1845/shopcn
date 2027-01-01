@@ -66,3 +66,19 @@ describe("a11y", () => {
     expect(await axe(container)).toHaveNoViolations();
   });
 });
+
+describe("bad data", () => {
+  it.each(["javascript:alert(1)", " JavaScript:alert(1)", "data:text/html,x", "http://"])(
+    "%s is never turned into a link",
+    (url) => {
+      render(<OrderTrackingTimeline events={events} trackingNumber="1Z" trackingUrl={url} />);
+      expect(screen.queryByRole("link")).not.toBeInTheDocument();
+    }
+  );
+
+  it("an event without a readable time keeps its label", () => {
+    const { container } = render(<OrderTrackingTimeline events={[{ ...events[0]!, timestamp: "" }]} />);
+    expect(screen.getByText(events[0]!.label)).toBeInTheDocument();
+    expect(container.querySelector("time")).toBeNull();
+  });
+});

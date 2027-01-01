@@ -110,3 +110,19 @@ describe("a11y", () => {
     expect(await axe(container)).toHaveNoViolations();
   });
 });
+
+describe("bad data", () => {
+  it("an unknown currency code does not crash the panel", () => {
+    render(<Harness currencyCode="" />);
+    expect(low()).toBeInTheDocument();
+  });
+
+  it("reads grouped yen as thousands, not as a fraction", async () => {
+    const onChange = vi.fn();
+    render(<Harness onChange={onChange} currencyCode="JPY" locale="de-DE" />);
+    const to = screen.getAllByRole("textbox")[1]!;
+    await userEvent.clear(to);
+    await userEvent.type(to, "2.500{Enter}");
+    expect(onChange).toHaveBeenLastCalledWith([1000, 2500]);
+  });
+});

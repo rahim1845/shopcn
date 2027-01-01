@@ -46,6 +46,7 @@ describe("security: hostile name inputs", () => {
     "variant-selector/../../secrets",
     "/etc/passwd",
     "CON",
+    "registry",
     "a".repeat(65),
     "name with spaces",
     "<script>",

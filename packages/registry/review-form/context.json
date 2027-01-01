@@ -52,6 +52,7 @@
     "loading": "Skeleton fields"
   },
   "behavior": [
+    "defaultRating only counts as whole stars from 1 to 5; anything else starts with none chosen",
     "No star is chosen in advance, so ratings are not nudged upward",
     "defaultRating supports links from emails where the star was already pressed",
     "Problems are checked on submit and cleared as soon as the field changes",

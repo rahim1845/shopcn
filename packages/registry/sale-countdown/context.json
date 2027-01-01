@@ -42,6 +42,7 @@
     "loading": "Skeleton until the end time is known"
   },
   "behavior": [
+    "Renders nothing when endsAt is not a readable date: no real end time, no clock",
     "Counts to one absolute moment, so reloading or a second tab shows the same time left",
     "Calls onEnd once when zero is reached on screen; the store must change the price then",
     "Hides the days box in the last 24 hours",

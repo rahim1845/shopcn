@@ -91,3 +91,14 @@ describe("a11y", () => {
     expect(await axe(container)).toHaveNoViolations();
   });
 });
+
+describe("bad data", () => {
+  it.each([9, 2.5, -1, Number.NaN])("a default of %s stars counts as none chosen", async (stars) => {
+    const onSubmit = vi.fn();
+    render(<ReviewForm productTitle="Tee" defaultRating={stars} onSubmit={onSubmit} />);
+    for (const star of screen.getAllByRole("radio")) expect(star).not.toBeChecked();
+    await post();
+    expect(onSubmit).not.toHaveBeenCalled();
+    expect(screen.getAllByRole("radio").some((star) => star === document.activeElement)).toBe(true);
+  });
+});

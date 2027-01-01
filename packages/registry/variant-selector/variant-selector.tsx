@@ -235,9 +235,11 @@ export function VariantSelector({
       {product.options.map((option, axisIndex) => {
         const labelId = `${baseId}-axis-${axisIndex}`;
         const selectedValue = selections[option.name];
-        const firstEnabled = option.values.find(
-          (v) => getValueState(product, selections, option.name, v) === "available"
-        );
+        // With everything sold out the first value still takes focus, so the
+        // reason can be reached by keyboard.
+        const firstStop =
+          option.values.find((v) => getValueState(product, selections, option.name, v) === "available") ??
+          option.values[0];
         return (
           <div key={option.name} className="flex flex-col gap-2">
             {/* Only the axis name labels the group — the echoed value would
@@ -262,7 +264,7 @@ export function VariantSelector({
                 const state = getValueState(product, selections, option.name, value);
                 const isSelected = selectedValue === value;
                 const unavailable = state !== "available";
-                const tabbable = isSelected || (!selectedValue && value === firstEnabled);
+                const tabbable = isSelected || (!selectedValue && value === firstStop);
                 return (
                   <button
                     key={value}

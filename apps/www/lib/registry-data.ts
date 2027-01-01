@@ -37,23 +37,40 @@ function registryDir(): string {
   return resolve(process.cwd(), "public", "r");
 }
 
+/**
+ * The files can't change once the site is built, so a live server reads each
+ * one once. Every search goes through all of them. In development they are
+ * read fresh, because `build:registry` may have just rewritten them.
+ */
+const CACHE = process.env.NODE_ENV === "production";
+let cachedNames: string[] | null = null;
+const cachedItems = new Map<string, RegistryItemJson>();
+
 /** All item names available in the generated registry. */
 export function listItemNames(): string[] {
-  return readdirSync(registryDir())
+  if (cachedNames) return [...cachedNames];
+  const names = readdirSync(registryDir())
     .filter((f) => f.endsWith(".json") && f !== "registry.json")
     .map((f) => f.replace(/\.json$/, ""))
     .sort();
+  if (CACHE) cachedNames = names;
+  return [...names];
 }
 
 /** Loads one item; returns null for invalid or unknown names. */
 export function loadItem(name: string): RegistryItemJson | null {
-  if (!NAME_PATTERN.test(name)) return null;
+  // registry.json sits in the same folder but is the index, not an item.
+  if (!NAME_PATTERN.test(name) || name === "registry") return null;
+  const cached = cachedItems.get(name);
+  if (cached) return cached;
   const dir = registryDir();
   const file = resolve(join(dir, `${name}.json`));
   // Belt and suspenders after the pattern check: never leave the directory.
   if (!file.startsWith(dir + sep)) return null;
   try {
-    return JSON.parse(readFileSync(file, "utf8")) as RegistryItemJson;
+    const item = JSON.parse(readFileSync(file, "utf8")) as RegistryItemJson;
+    if (CACHE) cachedItems.set(name, item);
+    return item;
   } catch {
     return null;
   }

@@ -85,6 +85,9 @@ export function SaleCountdown({
     );
   }
 
+  // Without a real end time there is no honest clock to show.
+  if (Number.isNaN(end)) return null;
+
   const when = new Intl.DateTimeFormat(locale, {
     dateStyle: "medium",
     timeStyle: "short",

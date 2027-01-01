@@ -38,6 +38,7 @@
     "loading": "Skeleton chips (aria-hidden) with the axis structure preserved; the group is inert and labeled busy"
   },
   "behavior": [
+    "When every value on an axis is sold out, the first one still takes keyboard focus so the reason can be read",
     "Selecting a value on one axis live-filters availability on every OTHER axis; the shopper's existing selections are never changed automatically",
     "Unavailable values are shown disabled with a reason — never hidden (hiding availability is the top documented variant-selection failure)",
     "Out-of-stock ('Out of stock') and impossible-combination ('Unavailable with current selection') reasons are distinguished, visually and for screen readers",

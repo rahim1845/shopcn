@@ -38,6 +38,9 @@ export default function OrderRoute() {
     );
   }
 
+  const events = lastOrder.events ?? [];
+  const reached = new Set(events.map((event) => event.label));
+
   return (
     <div className="mx-auto max-w-2xl px-4 py-12">
       <OrderConfirmation
@@ -49,8 +52,8 @@ export default function OrderRoute() {
       <div className="mt-10 border-t border-border pt-8">
         <h2 className="mb-4 text-lg font-semibold tracking-tight">Track your order</h2>
         <OrderTrackingTimeline
-          events={lastOrder.events ?? []}
-          expectedSteps={EXPECTED_STEPS}
+          events={events}
+          expectedSteps={EXPECTED_STEPS.filter((step) => !reached.has(step))}
           trackingNumber={lastOrder.trackingNumber}
           locale="en-US"
         />

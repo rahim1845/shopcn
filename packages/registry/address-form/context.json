@@ -32,6 +32,7 @@
     "loading": "aria-hidden skeleton fields"
   },
   "behavior": [
+    "Submitting again with the same problems moves focus back to the error summary",
     "Every field carries its exact WHATWG autocomplete token (name, address-line1, address-line2, address-level2, postal-code, country, tel), section-scoped by autocompleteSection ('shipping'/'billing') — browser autofill is the single highest-leverage checkout detail",
     "Single full-name field (GOV.UK): first/last splits break international names; the Address type supports both, the form collects one",
     "Validation ownership: the consumer passes `errors: Partial<Record<field, string>>` — country-specific rules are data, not component logic; the component renders, wires, focuses, and announces them",

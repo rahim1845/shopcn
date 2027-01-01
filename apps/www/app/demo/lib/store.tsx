@@ -10,24 +10,10 @@
 import * as React from "react";
 import type { Address, Cart, LineItem, Money, Order, Variant } from "@shopcn/types";
 import type { CartToastItem } from "@/registry/cart-toast/cart-toast";
-import { products } from "./catalog";
+import { lineFromVariant, promoByCode, readSavedCart, readSavedOrder, undoLine, usd, withQuantity } from "./cart";
+import type { AppliedPromo } from "./cart";
 import type { DemoProduct } from "./catalog";
-
-const CURRENCY = "USD";
-const FREE_SHIPPING_THRESHOLD = 7500; // $75
-const usd = (amount: number): Money => ({ amount, currencyCode: CURRENCY });
-
-interface AppliedPromo {
-  code: string;
-  label: string;
-  /** fraction, e.g. 0.1 for 10% off subtotal */
-  rate: number;
-}
-
-const PROMOS: Record<string, AppliedPromo> = {
-  SUMMER10: { code: "SUMMER10", label: "Summer sale", rate: 0.1 },
-  FIELD15: { code: "FIELD15", label: "Welcome offer", rate: 0.15 },
-};
+import { FREE_SHIPPING_THRESHOLD } from "./checkout";
 
 export interface CheckoutDetails {
   email: string;
@@ -75,39 +61,9 @@ interface StoreContextValue extends StoreState {
 
 const StoreContext = React.createContext<StoreContextValue | null>(null);
 
-function lineFromVariant(product: DemoProduct, variant: Variant, quantity: number): LineItem {
-  return {
-    id: `line_${variant.id}`,
-    productId: product.id,
-    variantId: variant.id,
-    title: product.title,
-    variantTitle: variant.selectedOptions.length > 0 ? variant.title : undefined,
-    selectedOptions: variant.selectedOptions,
-    image: variant.image ?? product.featuredImage ?? product.images[0],
-    quantity,
-    unitPrice: variant.price.current,
-    compareAtUnitPrice: variant.price.compareAt,
-    lineTotal: usd(variant.price.current.amount * quantity),
-  };
-}
-
 const STORAGE_KEY = "fieldsupply-cart";
 /** Kept per tab: an order holds a name and address. */
 const ORDER_KEY = "fieldsupply-order";
-
-function stockOf(variantId: string): number {
-  for (const product of products) {
-    const variant = product.variants.find((v) => v.id === variantId);
-    if (variant) return variant.quantityAvailable ?? Infinity;
-  }
-  return Infinity;
-}
-
-/** Same line with another quantity, never more than there is in stock. */
-function withQuantity(line: LineItem, wanted: number): LineItem {
-  const quantity = Math.max(1, Math.min(wanted, stockOf(line.variantId)));
-  return { ...line, quantity, lineTotal: usd(line.unitPrice.amount * quantity) };
-}
 
 export function StoreProvider({ children }: { children: React.ReactNode }) {
   const [lines, setLines] = React.useState<LineItem[]>([]);
@@ -118,34 +74,31 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   const [lastOrderEmail, setLastOrderEmail] = React.useState<string | null>(null);
   const [ready, setReady] = React.useState(false);
   const [toast, setToast] = React.useState<CartToastItem | null>(null);
-  const beforeAdd = React.useRef<LineItem[] | null>(null);
+  /** What the last toast's Undo puts back: that one line as it was before. */
+  const beforeAdd = React.useRef<{ variantId: string; line: LineItem | undefined } | null>(null);
+  const latestLines = React.useRef(lines);
+  React.useEffect(() => {
+    latestLines.current = lines;
+  }, [lines]);
 
   // Persist cart + wishlist so they survive reloads, like a real store.
   // Hydrate once on mount (empty initial state matches the server render).
   const hydrated = React.useRef(false);
   React.useEffect(() => {
     try {
-      const raw = window.localStorage.getItem(STORAGE_KEY);
-      if (raw) {
-        const saved = JSON.parse(raw) as {
-          lines?: LineItem[];
-          promo?: AppliedPromo | null;
-          savedIds?: string[];
-        };
-        // One-time hydration from localStorage (an external store), not a render loop.
-        // eslint-disable-next-line react-hooks/set-state-in-effect
-        if (saved.lines?.length) setLines(saved.lines);
-        if (saved.promo) setPromo(saved.promo);
-        if (saved.savedIds?.length) setSavedIds(saved.savedIds);
-      }
-      const rawOrder = window.sessionStorage.getItem(ORDER_KEY);
-      if (rawOrder) {
-        const saved = JSON.parse(rawOrder) as { order: Order; email: string };
-        setLastOrder(saved.order);
-        setLastOrderEmail(saved.email);
+      const saved = readSavedCart(window.localStorage.getItem(STORAGE_KEY));
+      // One-time hydration from localStorage (an external store), not a render loop.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setLines(saved.lines);
+      setPromo(saved.promo);
+      setSavedIds(saved.savedIds);
+      const lastPlaced = readSavedOrder(window.sessionStorage.getItem(ORDER_KEY));
+      if (lastPlaced) {
+        setLastOrder(lastPlaced.order);
+        setLastOrderEmail(lastPlaced.email);
       }
     } catch {
-      /* ignore corrupt storage */
+      /* storage can be blocked altogether */
     }
     hydrated.current = true;
     setReady(true);
@@ -167,14 +120,17 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   });
 
   const addVariant: StoreContextValue["addVariant"] = (product, variant, quantity = 1, confirm = "drawer") => {
-    beforeAdd.current = lines;
     setLines((prev) =>
       prev.some((l) => l.variantId === variant.id)
         ? prev.map((l) => (l.variantId === variant.id ? withQuantity(l, l.quantity + quantity) : l))
-        : [...prev, withQuantity(lineFromVariant(product, variant, quantity), quantity)]
+        : [...prev, lineFromVariant(product, variant, quantity)]
     );
     if (confirm === "drawer") setCartOpen(true);
     if (confirm === "toast") {
+      beforeAdd.current = {
+        variantId: variant.id,
+        line: latestLines.current.find((l) => l.variantId === variant.id),
+      };
       setToast({
         id: `${variant.id}-${Date.now()}`,
         title: product.title,
@@ -186,7 +142,8 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   };
   const dismissToast = React.useCallback(() => setToast(null), []);
   const undoAdd = React.useCallback(() => {
-    if (beforeAdd.current) setLines(beforeAdd.current);
+    const added = beforeAdd.current;
+    if (added) setLines((prev) => undoLine(prev, added.variantId, added.line));
   }, []);
 
   const setQuantity = React.useCallback((lineId: string, quantity: number) => {
@@ -201,7 +158,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
 
   const applyPromo = React.useCallback(async (code: string) => {
     await new Promise((r) => setTimeout(r, 500));
-    const found = PROMOS[code.trim().toUpperCase()];
+    const found = promoByCode(code);
     if (!found) throw new Error(`"${code}" isn't a valid code. Try SUMMER10.`);
     setPromo(found);
   }, []);

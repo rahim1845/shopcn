@@ -71,7 +71,8 @@ export function ReviewForm({
   const form = React.useRef<HTMLFormElement>(null);
   const done = React.useRef<HTMLDivElement>(null);
   const [draft, setDraft] = React.useState<ReviewDraft>({
-    rating: defaultRating,
+    // Often read from an email link, so anything but a whole star is no choice.
+    rating: [1, 2, 3, 4, 5].includes(defaultRating) ? defaultRating : 0,
     headline: "",
     body: "",
     name: defaultName,

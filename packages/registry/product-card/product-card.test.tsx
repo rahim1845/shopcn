@@ -99,3 +99,11 @@ describe("a11y", () => {
     expect(await axe(container)).toHaveNoViolations();
   });
 });
+
+describe("bad data", () => {
+  it("a score above five fills five stars instead of crashing", () => {
+    render(<ProductCard product={{ ...tee, rating: { average: 8.7, count: 3 } }} />);
+    expect(screen.getByText("★★★★★")).toBeInTheDocument();
+    expect(screen.getByText("Rated 5 out of 5 from 3 reviews")).toBeInTheDocument();
+  });
+});

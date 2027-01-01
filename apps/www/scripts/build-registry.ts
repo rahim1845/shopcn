@@ -70,9 +70,7 @@ function titleCase(kebab: string): string {
 
 /** Rewrites monorepo import paths to the paths consumers actually have. */
 function rewriteImports(source: string): string {
-  return source
-    .replaceAll(/@\/registry\/([a-z0-9-]+)\/\1/g, "@/components/shopcn/$1")
-    .replaceAll("@/lib/commerce-types", "@/lib/commerce-types");
+  return source.replaceAll(/@\/registry\/([a-z0-9-]+)\/\1/g, "@/components/shopcn/$1");
 }
 
 /** Detects cross-component imports → registry dependency URLs. */
@@ -82,11 +80,17 @@ function crossComponentDeps(source: string): string[] {
   );
 }
 
-/** Detects npm imports we know how to declare. */
-function npmDeps(source: string): string[] {
+/**
+ * The npm packages a component needs, at the versions we declare. An unknown
+ * one stops the build: left out, the component would install broken.
+ */
+function npmDeps(source: string, component: string): string[] {
   const deps = new Set<string>();
-  for (const [pkg, spec] of Object.entries(KNOWN_DEPENDENCIES)) {
-    if (source.includes(`from "${pkg}"`)) deps.add(spec);
+  for (const [, pkg = ""] of source.matchAll(/^(?:import|export|\}).*?["']([^"']+)["'];?\s*$/gm)) {
+    if (pkg === "react" || pkg === "react-dom" || /^(\.|@\/)/.test(pkg)) continue;
+    const spec = KNOWN_DEPENDENCIES[pkg];
+    if (!spec) throw new Error(`${component} imports "${pkg}", which is missing from KNOWN_DEPENDENCIES`);
+    deps.add(spec);
   }
   return [...deps];
 }
@@ -184,7 +188,7 @@ function main() {
       type: "registry:component",
       title: titleCase(dir),
       description: context.purpose,
-      dependencies: npmDeps(source),
+      dependencies: npmDeps(source, dir),
       registryDependencies: [...new Set(registryDependencies)],
       cssVars: commerceVars(source, theme.cssVars),
       files: [

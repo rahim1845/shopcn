@@ -35,7 +35,7 @@
     "Consumes FulfillmentEvent[] (chronological, per the type contract); the LAST event is current",
     "Timestamps are ISO in, locale-formatted out, in <time dateTime>",
     "expectedSteps (labels only) render as muted upcoming steps — visibly distinct from completed ones",
-    "Tracking link renders only when both trackingNumber and trackingUrl exist; opens with rel=noopener noreferrer",
+    "Tracking link renders only when both trackingNumber and trackingUrl exist and the address is http(s), so a javascript: address from a feed is never a link; opens with rel=noopener noreferrer",
     "No client-side status invention: the component renders exactly the events given"
   ],
   "dataContract": {

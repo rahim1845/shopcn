@@ -110,3 +110,20 @@ describe("a11y", () => {
     expect(await axe(container)).toHaveNoViolations();
   });
 });
+
+describe("drag without a click after it", () => {
+  it("lets go of the pointer, and the keyboard still works", async () => {
+    const onConfirm = vi.fn();
+    render(<SlideToConfirm onConfirm={onConfirm} />);
+    const handle = screen.getByRole("button");
+    fireEvent.pointerDown(handle, { clientX: 0, button: 0, pointerId: 1 });
+    fireEvent.pointerMove(handle, { clientX: 80, pointerId: 1 });
+    fireEvent.pointerUp(handle, { clientX: 80, pointerId: 1 });
+    const resting = handle.style.insetInlineStart;
+    fireEvent.pointerMove(handle, { clientX: 300, pointerId: 1 });
+    expect(handle.style.insetInlineStart).toBe(resting);
+    handle.focus();
+    await userEvent.keyboard("{Enter}{Enter}");
+    expect(onConfirm).toHaveBeenCalledTimes(1);
+  });
+});

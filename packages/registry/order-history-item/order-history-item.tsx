@@ -83,8 +83,12 @@ export function OrderHistoryItem({
             </a>
           </h3>
           <p className="text-xs text-muted-foreground">
-            <time dateTime={order.createdAt}>{dateFormat.format(new Date(order.createdAt))}</time>
-            {" · "}
+            {Number.isNaN(Date.parse(order.createdAt)) ? null : (
+              <>
+                <time dateTime={order.createdAt}>{dateFormat.format(new Date(order.createdAt))}</time>
+                {" · "}
+              </>
+            )}
             {labels.items(itemCount)}
           </p>
         </div>

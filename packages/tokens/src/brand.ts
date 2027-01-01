@@ -71,6 +71,16 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 }
 
 /**
+ * Only what a font stack is made of: plain names, closed quotes and var(--x),
+ * separated by commas. The stack is written into a stylesheet, where a stray
+ * quote, comment or bracket from a hostile brand.json would swallow the rules
+ * after it.
+ */
+const FONT_NAME = String.raw`(?:"[^"\\;{}<>\p{Cc}]+"|'[^'\\;{}<>\p{Cc}]+'|[\p{L}\p{N}_.-]+(?: +[\p{L}\p{N}_.-]+)*)`;
+const FONT = String.raw`(?:var\(--[\w-]+(?:, *${FONT_NAME})*\)|${FONT_NAME})`;
+const FONT_STACK = new RegExp(`^${FONT}(?: *, *${FONT})*$`, "u");
+
+/**
  * Validates untrusted brand.json input (it may come from a file upload or a
  * playground textarea — treat as hostile). Throws BrandValidationError with
  * every issue found, not just the first.
@@ -130,9 +140,7 @@ export function validateBrandConfig(input: unknown): BrandConfig {
         if (value !== undefined && typeof value !== "string") {
           issues.push(`"typography.${key}" must be a string when present`);
         }
-        if (typeof value === "string" && /[;{}<>]/.test(value)) {
-          // font stacks never legitimately contain these; blocks CSS injection
-          // when a hostile brand.json is rendered into a stylesheet
+        if (typeof value === "string" && (value.length > 500 || !FONT_STACK.test(value.trim()))) {
           issues.push(`"typography.${key}" contains characters not allowed in a font stack`);
         }
       }

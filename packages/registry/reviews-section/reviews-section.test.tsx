@@ -107,3 +107,13 @@ describe("a11y", () => {
     expect(await axe(loading.container)).toHaveNoViolations();
   });
 });
+
+describe("bad data", () => {
+  it("a review without a readable date keeps its text and drops the date", () => {
+    const { container } = render(
+      <ReviewsSection rating={rating} distribution={distribution} reviews={[{ ...reviews[0]!, date: "" }]} />
+    );
+    expect(screen.getByText(reviews[0]!.author, { exact: false })).toBeInTheDocument();
+    expect(container.querySelector("time")).toBeNull();
+  });
+});

@@ -32,7 +32,7 @@ export const MAX_RADIUS = 1.5;
 const KEY = "shopcn-theme";
 
 /* Runs before first paint so a saved theme never flashes. */
-export const THEME_SCRIPT = `(function(){try{if(/^\\/demo(\\/|$)/.test(location.pathname))return;var t=JSON.parse(localStorage.getItem("${KEY}")||"{}"),d=document.documentElement;if(t.dark===true)d.classList.add("dark");if(/^[a-z]+$/.test(t.accent||""))d.setAttribute("data-accent",t.accent);if(typeof t.radius==="number")d.style.setProperty("--radius",t.radius+"rem")}catch(e){}})()`;
+export const THEME_SCRIPT = `(function(){try{if(/^\\/demo(\\/|$)/.test(location.pathname))return;var t=JSON.parse(localStorage.getItem("${KEY}")||"{}"),d=document.documentElement;if(t.dark===true)d.classList.add("dark");if(/^[a-z]+$/.test(t.accent||""))d.setAttribute("data-accent",t.accent);if(typeof t.radius==="number")d.style.setProperty("--radius",Math.min(${MAX_RADIUS},Math.max(0,t.radius))+"rem")}catch(e){}})()`;
 
 let current: SiteTheme | null = null;
 const listeners = new Set<() => void>();

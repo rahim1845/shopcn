@@ -37,6 +37,34 @@ describe("brand validation", () => {
     ).toThrow(/not a recognized/);
   });
 
+  it.each([
+    "Inter /* ",
+    '"Inter',
+    "Inter'",
+    "url(https://evil.example/x)",
+    "a\\",
+    "a\nb",
+    "Inter,",
+    "var(--x",
+    "a".repeat(501),
+  ])("refuses the font stack %j", (sans) => {
+    expect(() => validateBrandConfig({ name: "x", colors: { primary: "#000" }, typography: { sans } })).toThrow(
+      /not allowed in a font stack/
+    );
+  });
+
+  it.each([
+    "Geist, sans-serif",
+    'var(--font-inter), "Noto Sans", sans-serif',
+    "-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+    "ui-monospace, SFMono-Regular, Menlo, monospace",
+    "var(--font-body, Georgia), Source Sans 3",
+  ])("accepts the font stack %j", (sans) => {
+    expect(() =>
+      validateBrandConfig({ name: "x", colors: { primary: "#000" }, typography: { sans } })
+    ).not.toThrow();
+  });
+
   it("blocks CSS injection through font stacks", () => {
     expect(() =>
       validateBrandConfig({

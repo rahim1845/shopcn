@@ -221,3 +221,14 @@ describe("a11y", () => {
     expect(await axe(container)).toHaveNoViolations();
   });
 });
+
+describe("everything sold out", () => {
+  it("each axis keeps one tab stop, so the reason can be reached", () => {
+    const soldOut = { ...tee, variants: tee.variants.map((v) => ({ ...v, availableForSale: false })) };
+    render(<VariantSelector product={soldOut} />);
+    for (const group of screen.getAllByRole("radiogroup")) {
+      const stops = within(group).getAllByRole("radio").filter((chip) => chip.tabIndex === 0);
+      expect(stops).toHaveLength(1);
+    }
+  });
+});

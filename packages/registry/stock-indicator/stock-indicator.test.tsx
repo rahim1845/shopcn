@@ -77,3 +77,11 @@ describe("a11y", () => {
     expect(await axe(container)).toHaveNoViolations();
   });
 });
+
+describe("bad data", () => {
+  it("an unreadable expected date is left out", () => {
+    const { container } = render(<StockIndicator status="backorder" expectedDate="soon" />);
+    expect(screen.getByRole("status")).toBeInTheDocument();
+    expect(container.querySelector("time")).toBeNull();
+  });
+});

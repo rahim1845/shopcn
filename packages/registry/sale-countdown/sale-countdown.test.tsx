@@ -69,3 +69,10 @@ describe("a11y", () => {
     expect(await axe(container)).toHaveNoViolations();
   });
 });
+
+describe("bad data", () => {
+  it("shows no clock at all without a real end time", () => {
+    const { container } = render(<SaleCountdown endsAt="" />);
+    expect(container).toBeEmptyDOMElement();
+  });
+});

@@ -117,3 +117,22 @@ describe("a11y", () => {
     expect(await axe(container)).toHaveNoViolations();
   });
 });
+
+describe("second attempt", () => {
+  it("the same problems take focus back to the summary", async () => {
+    const problems = () => ({ line1: "Enter your street address" });
+    const { rerender } = render(<AddressForm countries={countries} errors={problems()} />);
+    await waitFor(() => expect(screen.getByRole("alert")).toHaveFocus());
+    await userEvent.click(screen.getByRole("button", { name: /save|continue|address/i }));
+    expect(screen.getByRole("alert")).not.toHaveFocus();
+    rerender(<AddressForm countries={countries} errors={problems()} />);
+    expect(screen.getByRole("alert")).toHaveFocus();
+  });
+
+  it("an unrelated re-render does not steal focus from a field", async () => {
+    const { rerender } = render(<AddressForm countries={countries} errors={{ line1: "Enter your street address" }} />);
+    await userEvent.click(screen.getByLabelText("Address line 1"));
+    rerender(<AddressForm countries={countries} errors={{ line1: "Enter your street address" }} />);
+    expect(screen.getByLabelText("Address line 1")).toHaveFocus();
+  });
+});

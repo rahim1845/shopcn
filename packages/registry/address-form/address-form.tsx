@@ -95,13 +95,20 @@ export function AddressForm({
   const summaryRef = React.useRef<HTMLDivElement>(null);
   const errorEntries = FIELD_ORDER.filter((f) => errors[f]).map((f) => [f, errors[f]!] as const);
 
-  // GOV.UK error summary: receives focus when errors arrive.
+  // GOV.UK error summary: receives focus when errors arrive, and again when
+  // another attempt comes back with the same problems.
   const errorsKey = errorEntries.map(([f]) => f).join(",");
   const lastKey = React.useRef("");
+  const lastErrors = React.useRef(errors);
+  const resubmitted = React.useRef(false);
   React.useEffect(() => {
-    if (errorsKey && errorsKey !== lastKey.current) summaryRef.current?.focus();
+    if (submitting) return;
+    const answered = resubmitted.current && errors !== lastErrors.current;
+    if (errorsKey && (errorsKey !== lastKey.current || answered)) summaryRef.current?.focus();
+    if (answered) resubmitted.current = false;
     lastKey.current = errorsKey;
-  }, [errorsKey]);
+    lastErrors.current = errors;
+  }, [errorsKey, errors, submitting]);
 
   if (loading) {
     return (
@@ -123,6 +130,7 @@ export function AddressForm({
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (submitting) return;
+    resubmitted.current = true;
     const data = new FormData(event.currentTarget);
     const get = (f: AddressField) => {
       const value = String(data.get(f) ?? "").trim();

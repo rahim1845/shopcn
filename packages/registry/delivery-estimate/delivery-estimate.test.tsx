@@ -87,3 +87,16 @@ describe("a11y", () => {
     expect(await axe(container)).toHaveNoViolations();
   });
 });
+
+describe("bad data", () => {
+  it("an unreadable first day means no date is promised", () => {
+    const { container } = render(<DeliveryEstimate from="soon" to="2026-06-05" />);
+    expect(container.querySelector("time")).toBeNull();
+  });
+
+  it("an unreadable last day or cutoff is left out", () => {
+    const { container } = render(<DeliveryEstimate from="2026-06-03" to="later" cutoff="whenever" />);
+    expect(container.querySelectorAll("time")).toHaveLength(1);
+    expect(container).not.toHaveTextContent("NaN");
+  });
+});

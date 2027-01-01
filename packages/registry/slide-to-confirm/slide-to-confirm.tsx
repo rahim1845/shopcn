@@ -43,6 +43,8 @@ export function SlideToConfirm({
   className,
   ...rest
 }: SlideToConfirmProps) {
+  // A drag ends with a click of its own, which must not count as a press.
+  const justDragged = React.useRef(false);
   const labels = { ...DEFAULT_LABELS, ...labelOverrides };
   const track = React.useRef<HTMLDivElement>(null);
   const drag = React.useRef<{ startX: number; room: number; sign: 1 | -1; moved: boolean } | null>(null);
@@ -69,6 +71,7 @@ export function SlideToConfirm({
   };
 
   const onPointerDown = (event: React.PointerEvent<HTMLButtonElement>) => {
+    justDragged.current = false;
     if (locked || event.button !== 0 || !track.current) return;
     event.currentTarget.setPointerCapture?.(event.pointerId);
     drag.current = {
@@ -89,14 +92,15 @@ export function SlideToConfirm({
   };
   const onPointerUp = () => {
     const current = drag.current;
+    drag.current = null;
     if (!current?.moved) return;
+    justDragged.current = true;
     if (offset !== null && offset >= current.room * DONE_AT) void confirm();
     else setOffset(null);
   };
   const onClick = () => {
-    // A drag ends with a click too; only a press in place counts here.
-    const dragged = drag.current?.moved ?? false;
-    drag.current = null;
+    const dragged = justDragged.current;
+    justDragged.current = false;
     if (locked || dragged) return;
     if (armed) void confirm();
     else setArmed(true);
@@ -147,6 +151,7 @@ export function SlideToConfirm({
           onClick={onClick}
           onBlur={() => setArmed(false)}
           onKeyDown={(event) => {
+            justDragged.current = false;
             if (event.key === "Escape") setArmed(false);
           }}
           className={cn(

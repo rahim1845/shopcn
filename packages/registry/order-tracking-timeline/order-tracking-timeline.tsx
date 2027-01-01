@@ -30,6 +30,15 @@ export interface OrderTrackingTimelineProps extends React.ComponentPropsWithoutR
 
 const noSubscribe = () => () => {};
 
+/** Tracking links come from carrier feeds, so a `javascript:` address is refused. */
+function isWebLink(url: string): boolean {
+  try {
+    return /^https?:$/.test(new URL(url, "https://relative.invalid").protocol);
+  } catch {
+    return false;
+  }
+}
+
 export function OrderTrackingTimeline({
   events,
   expectedSteps = [],
@@ -101,9 +110,11 @@ export function OrderTrackingTimeline({
                   <span className={cn("text-sm", isCurrent ? "font-semibold" : "font-medium")}>
                     {event.label}
                   </span>
-                  <time dateTime={event.timestamp} className="text-xs text-muted-foreground">
-                    {dateFormat.format(new Date(event.timestamp))}
-                  </time>
+                  {Number.isNaN(Date.parse(event.timestamp)) ? null : (
+                    <time dateTime={event.timestamp} className="text-xs text-muted-foreground">
+                      {dateFormat.format(new Date(event.timestamp))}
+                    </time>
+                  )}
                   {event.description ? (
                     <span className="text-xs text-muted-foreground">{event.description}</span>
                   ) : null}
@@ -125,7 +136,7 @@ export function OrderTrackingTimeline({
         ))}
       </ol>
 
-      {trackingNumber && trackingUrl ? (
+      {trackingNumber && trackingUrl && isWebLink(trackingUrl) ? (
         <a
           href={trackingUrl}
           rel="noopener noreferrer"

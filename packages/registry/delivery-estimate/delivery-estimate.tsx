@@ -85,7 +85,8 @@ export function DeliveryEstimate({
     wasEditing.current = editing;
   }, [editing]);
 
-  const left = cutoff && now !== null ? new Date(cutoff).getTime() - now : null;
+  const closes = cutoff ? Date.parse(cutoff) : NaN;
+  const left = now === null || Number.isNaN(closes) ? null : closes - now;
   const passed = left !== null && left <= 0;
   const wasOpen = React.useRef(false);
   const latest = React.useRef(onCutoffPassed);
@@ -112,7 +113,12 @@ export function DeliveryEstimate({
 
   // Calendar days have no time zone; UTC keeps them on the day they name.
   const day = new Intl.DateTimeFormat(locale, { weekday: "short", month: "short", day: "numeric", timeZone: "UTC" });
-  const asDate = (value: string) => new Date(`${value.slice(0, 10)}T00:00:00Z`);
+  const dayText = (value: string | undefined) => {
+    const date = new Date(`${value?.slice(0, 10)}T00:00:00Z`);
+    return Number.isNaN(date.getTime()) ? null : day.format(date);
+  };
+  const first = dayText(from);
+  const last = dayText(to);
 
   const minutes = left === null ? 0 : Math.ceil(left / 60_000);
   const span = (value: number, unit: "hour" | "minute") =>
@@ -158,7 +164,7 @@ export function DeliveryEstimate({
       </svg>
       <div className="min-w-0 flex-1 space-y-1">
         <div role="status">
-          {!from ? (
+          {first === null ? (
             <p className="font-medium">{labels.unavailable}</p>
           ) : passed ? (
             <p>{labels.passed}</p>
@@ -166,11 +172,11 @@ export function DeliveryEstimate({
             <p>
               {labels.arrives}{" "}
               <strong className="font-semibold">
-                <time dateTime={from}>{day.format(asDate(from))}</time>
-                {to && to !== from ? (
+                <time dateTime={from}>{first}</time>
+                {last !== null && last !== first ? (
                   <>
                     {" – "}
-                    <time dateTime={to}>{day.format(asDate(to))}</time>
+                    <time dateTime={to}>{last}</time>
                   </>
                 ) : null}
               </strong>
@@ -183,7 +189,7 @@ export function DeliveryEstimate({
             </p>
           )}
         </div>
-        {from && left !== null && left > 0 ? <p className="text-muted-foreground">{labels.cutoff(timeLeft)}</p> : null}
+        {first !== null && left !== null && left > 0 ? <p className="text-muted-foreground">{labels.cutoff(timeLeft)}</p> : null}
 
         {editing ? (
           <form noValidate onSubmit={(event) => void submit(event)} className="space-y-1.5 pt-1">

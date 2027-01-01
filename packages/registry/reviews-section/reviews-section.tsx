@@ -161,8 +161,13 @@ export function ReviewsSection({
                     className="text-xs"
                   />
                   <p className="text-xs text-muted-foreground">
-                    {review.author} ·{" "}
-                    <time dateTime={review.date}>{dateFormat.format(new Date(review.date))}</time>
+                    {review.author}
+                    {Number.isNaN(Date.parse(review.date)) ? null : (
+                      <>
+                        {" · "}
+                        <time dateTime={review.date}>{dateFormat.format(new Date(review.date))}</time>
+                      </>
+                    )}
                     {review.verified ? (
                       <span className="ms-2 rounded bg-muted px-1.5 py-0.5 text-[11px]">
                         {labels.verified}

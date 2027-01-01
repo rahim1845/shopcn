@@ -43,6 +43,15 @@ export interface PriceRangeSliderProps {
   className?: string;
 }
 
+/** An unknown currency code must not take the whole filter panel down. */
+function currencyFormat(currency: string, locale: string): Intl.NumberFormat {
+  try {
+    return new Intl.NumberFormat(locale, { style: "currency", currency });
+  } catch {
+    return new Intl.NumberFormat(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+}
+
 export function PriceRangeSlider({
   min,
   max,
@@ -79,10 +88,11 @@ export function PriceRangeSlider({
   const span = Math.max(1, max - min);
   const percent = (amount: number) => ((amount - min) / span) * 100;
   const money = (amount: number) => formatMoney({ amount, currencyCode }, locale);
-  const format = new Intl.NumberFormat(locale, { style: "currency", currency: currencyCode });
+  const format = currencyFormat(currencyCode, locale);
   const unit = 10 ** (format.resolvedOptions().maximumFractionDigits ?? 2);
   // "1.234,50" in German is "1,234.50" in English: ask the locale.
-  const decimal = format.formatToParts(1.5).find((part) => part.type === "decimal")?.value ?? ".";
+  // Currencies without cents, such as yen, have no decimal mark at all.
+  const decimal = format.formatToParts(1.5).find((part) => part.type === "decimal")?.value;
 
   // Handles stop at each other instead of crossing.
   const move = (end: 0 | 1, amount: number): PriceBounds =>
@@ -93,7 +103,8 @@ export function PriceRangeSlider({
   };
   const commitText = (end: 0 | 1, text: string) => {
     setTyping(null);
-    const [whole = "", cents = ""] = text.split(decimal).map((part) => part.replace(/\D/g, ""));
+    const typed = decimal ? text.split(decimal) : [text.trim().replace(/[.,]\d{1,2}$/, "")];
+    const [whole = "", cents = ""] = typed.map((part) => part.replace(/\D/g, ""));
     if (whole + cents === "") return;
     const amount = Math.round(Number(`${whole || 0}.${cents || 0}`) * unit);
     commit(move(end, amount));

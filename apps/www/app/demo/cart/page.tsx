@@ -15,7 +15,7 @@ export default function CartRoute() {
     <div className="mx-auto max-w-6xl px-4 py-10">
       {cart.lines.length > 0 ? (
         <div className="mb-8">
-          <ShippingProgressBar subtotal={cart.cost.subtotal} threshold={freeShippingThreshold} />
+          <ShippingProgressBar subtotal={cart.cost.total} threshold={freeShippingThreshold} />
         </div>
       ) : null}
 

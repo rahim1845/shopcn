@@ -17,7 +17,7 @@ import { OrderReviewBlock, formatAddress } from "@/registry/order-review-block/o
 import { OrderSummary } from "@/registry/order-summary/order-summary";
 import { PaymentMethodSelector } from "@/registry/payment-method-selector/payment-method-selector";
 import { ShippingMethodSelector } from "@/registry/shipping-method-selector/shipping-method-selector";
-import { buildCost, shippingMethodById, shippingMethods } from "../lib/checkout";
+import { buildCost, shippingMethodFor, shippingMethodsFor } from "../lib/checkout";
 import { useStore } from "../lib/store";
 
 const STEPS = [
@@ -90,7 +90,11 @@ export default function CheckoutRoute() {
 
   const cost = buildCost(cart.cost.subtotal, cart.cost.discounts, checkout.shippingMethodId);
 
-  if (!ready) return <div aria-busy="true" className="min-h-[70vh]" />;
+  // Placing an order empties the cart a moment before the next page opens.
+  // Without this the shopper sees "Your cart is empty" in between.
+  const [placed, setPlaced] = React.useState(false);
+
+  if (!ready || placed) return <div aria-busy="true" className="min-h-[70vh]" />;
 
   if (cart.lines.length === 0) {
     return (
@@ -126,8 +130,7 @@ export default function CheckoutRoute() {
     setStep("shipping");
   };
 
-  const placeOrder = () => {
-    const method = shippingMethodById(checkout.shippingMethodId);
+  const placeOrder = (shippingId: string | null) => {
     const now = new Date().toISOString();
     const order: Order = {
       id: `order_${Date.now()}`,
@@ -135,17 +138,21 @@ export default function CheckoutRoute() {
       createdAt: now,
       status: "processing",
       lines: cart.lines,
-      cost,
+      cost: buildCost(cart.cost.subtotal, cart.cost.discounts, shippingId),
       shippingAddress: checkout.address ?? undefined,
-      shippingMethod: method,
+      shippingMethod: shippingMethodFor(cart.cost.total, shippingId),
       trackingNumber: "FS-7731-0042",
       events: [
         { status: "processing", label: "Order confirmed", timestamp: now },
       ],
     };
+    setPlaced(true);
     completeOrder(order, checkout.email);
     router.push("/demo/order");
   };
+
+  // A wallet skips the shipping step, so it goes out the standard way.
+  const payExpress = () => placeOrder("standard");
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-10">
@@ -164,8 +171,8 @@ export default function CheckoutRoute() {
             <div className="space-y-6">
               <ExpressCheckoutButtons
                 fallbackWallets={[
-                  { id: "apple", label: "Apple Pay (demo)", onClick: placeOrder },
-                  { id: "gpay", label: "Google Pay (demo)", onClick: placeOrder },
+                  { id: "apple", label: "Apple Pay (demo)", onClick: payExpress },
+                  { id: "gpay", label: "Google Pay (demo)", onClick: payExpress },
                 ]}
               />
               <div className="space-y-2">
@@ -205,7 +212,7 @@ export default function CheckoutRoute() {
           {step === "shipping" ? (
             <div className="space-y-6">
               <ShippingMethodSelector
-                methods={shippingMethods}
+                methods={shippingMethodsFor(cart.cost.total)}
                 selectedId={checkout.shippingMethodId}
                 onSelect={(id) => setCheckout({ shippingMethodId: id })}
               />
@@ -266,7 +273,7 @@ export default function CheckoutRoute() {
                   {
                     id: "shipping",
                     label: "Shipping",
-                    value: shippingMethodById(checkout.shippingMethodId)?.label ?? "—",
+                    value: shippingMethodFor(cart.cost.total, checkout.shippingMethodId)?.label ?? "—",
                     onEdit: () => setStep("shipping"),
                   },
                   {
@@ -278,7 +285,7 @@ export default function CheckoutRoute() {
                 ]}
               />
               <button
-                onClick={placeOrder}
+                onClick={() => placeOrder(checkout.shippingMethodId)}
                 className="inline-flex h-11 w-full items-center justify-center rounded-md bg-primary text-sm font-medium text-primary-foreground hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 sm:w-auto sm:px-8"
               >
                 Place order

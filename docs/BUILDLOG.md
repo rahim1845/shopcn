@@ -1,5 +1,22 @@
 # BUILDLOG
 
+## 2027-01-01 — Code and security audit, fixes (Claude Code)
+
+**Founder request:** audit the code and security and fix any issues, then push and make it live.
+Full list: [docs/audits/2027-01-01-code-security.md](./audits/2027-01-01-code-security.md).
+
+- Security: tracking links only for http(s), stricter font check in `brand.json`, registry index no
+  longer served as a component, CI actions pinned to commits, a stray lock file untracked.
+- 8 components crashed the page on bad data; 5 had input, keyboard or focus bugs. All have tests.
+- Demo store: cart and checkout now agree on shipping. Cart rules moved to `app/demo/lib/cart.ts`.
+- Checked: lint, types, 671 tests, production build, scripted shopping flows on that build.
+
+**Defaults chosen, change if wrong:** standard shipping is $6 under $75 (the help page already said
+so); free shipping counts the amount after discounts; Apple Pay and Google Pay use standard shipping.
+
+**Open, founder:** branch protection, Dependabot, private vulnerability
+reporting (GitHub settings).
+
 ## 2026-12-31 (i) — Pushed and live (Claude Code)
 
 **Founder said:** push to git and make it live. Entries (b) to (h) are now on `main` and at

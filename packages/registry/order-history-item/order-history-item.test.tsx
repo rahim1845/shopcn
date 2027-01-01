@@ -71,3 +71,11 @@ describe("a11y", () => {
     expect(await axe(container)).toHaveNoViolations();
   });
 });
+
+describe("bad data", () => {
+  it("an unreadable date is left out, the rest stays", () => {
+    const { container } = renderRow({ order: { ...order, createdAt: "not a date" } });
+    expect(screen.getByRole("link")).toBeInTheDocument();
+    expect(container.querySelector("time")).toBeNull();
+  });
+});

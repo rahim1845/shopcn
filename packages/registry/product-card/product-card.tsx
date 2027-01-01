@@ -65,6 +65,8 @@ export function ProductCard({
   const image = product.featuredImage ?? product.images[0];
   const outOfStock = product.variants.every((v) => !v.availableForSale);
   const rating = product.rating && product.rating.count > 0 ? product.rating : null;
+  // Feeds sometimes score out of ten; the row only has five stars.
+  const stars = Math.min(5, Math.max(0, rating?.average || 0));
   const target = href ?? `${hrefBase}/${product.handle}`;
 
   return (
@@ -122,11 +124,11 @@ export function ProductCard({
         {rating ? (
           <p className="flex items-center gap-1 text-xs text-muted-foreground">
             <span aria-hidden="true">
-              {"★".repeat(Math.round(rating.average))}
-              {"☆".repeat(5 - Math.round(rating.average))}
+              {"★".repeat(Math.round(stars))}
+              {"☆".repeat(5 - Math.round(stars))}
             </span>
             <span aria-hidden="true">({rating.count})</span>
-            <span className="sr-only">{labels.ratingText(rating.average, rating.count)}</span>
+            <span className="sr-only">{labels.ratingText(stars, rating.count)}</span>
           </p>
         ) : null}
       </div>
