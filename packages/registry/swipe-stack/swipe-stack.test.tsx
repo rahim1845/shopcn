@@ -52,6 +52,20 @@ describe("behavior", () => {
     await waitFor(() => expect(onChoose).toHaveBeenLastCalledWith(tee, "pass"), { timeout: 2000 });
     expect(onChoose).toHaveBeenCalledTimes(2);
   });
+  it("a small drag that stops before letting go stays, and so does a twitch", async () => {
+    const onChoose = vi.fn();
+    render(<SwipeStack label="Picks" products={products} onChoose={onChoose} />);
+    const card = screen.getAllByRole("article")[0]!;
+    fireEvent.pointerDown(card, { clientX: 0, button: 0, pointerId: 1 });
+    fireEvent.pointerMove(card, { clientX: 20, pointerId: 1 });
+    fireEvent.pointerMove(card, { clientX: 60, pointerId: 1 });
+    await new Promise((resolve) => setTimeout(resolve, 120));
+    fireEvent.pointerUp(card, { clientX: 60, pointerId: 1 });
+    await new Promise((resolve) => setTimeout(resolve, 900));
+    swipe(16);
+    await new Promise((resolve) => setTimeout(resolve, 900));
+    expect(onChoose).not.toHaveBeenCalled();
+  });
   it("buttons do the same, announce it, and undo takes it back", async () => {
     const onChoose = vi.fn();
     const onUndo = vi.fn();

@@ -191,9 +191,12 @@ export function SwipeStack({
           const width = event.currentTarget.offsetWidth || 1;
           const x = spring.current.value;
           // Where it would land if it kept gliding, so a quick flick counts too.
-          const landing = x + held.speed * 0.18;
-          if (held.moved && Math.abs(landing) > width * FAR) send(landing > 0 ? "save" : "pass", held.speed || undefined);
-          else spring.current.to(0, intensity === "bold" ? SPRING.bold : { stiffness: 260, damping: 22 }, held.speed);
+          // Held still before letting go means no throw, and a twitch is not a flick.
+          const speed = event.timeStamp - held.time > 80 ? 0 : Math.max(-2500, Math.min(2500, held.speed));
+          const landing = x + speed * 0.18;
+          const meant = held.moved && Math.abs(x) > 24 && landing * x > 0;
+          if (meant && Math.abs(landing) > width * FAR) send(landing > 0 ? "save" : "pass", speed * landing > 0 ? speed : undefined);
+          else spring.current.to(0, intensity === "bold" ? SPRING.bold : { stiffness: 260, damping: 22 }, speed);
         }}
         onPointerCancel={() => {
           drag.current = null;

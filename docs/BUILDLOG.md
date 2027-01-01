@@ -28,6 +28,10 @@ default, a setting to go bolder or simpler.
 depth-carousel, swipe-stack and liquid-add-to-cart instead of
 price-range-slider, sale-countdown and review-form.
 
+**Fixed right after release:** in swipe-stack, a card held still before letting
+go, or only twitched, could still fly off. Found by running the browser checks
+against the live site.
+
 **Known limits**
 - Glass bends the picture behind it only in Chrome and Edge, and only on
   `bold`; elsewhere it is plain frosted glass.
