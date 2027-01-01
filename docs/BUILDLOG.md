@@ -1,5 +1,21 @@
 # BUILDLOG
 
+## 2027-01-01 (d) — Slide to confirm centered at any text size; demo cart in dev (Claude Code)
+
+Founder approved the release; pushed and deployed 2027-01-02.
+
+- slide-to-confirm: the track was 52px but the handle was sized in rem, so the
+  handle left the middle when the browser's text size wasn't 16px (founder saw it
+  at 12px). Both now come from one `--handle` size. Measured 4px on every side at
+  text 12-24px and screen scale 1-1.75. Screenshots of all 65 at 12, 16 and 22px:
+  no other component breaks this way. At 22px in narrow frames, liquid-switch
+  shortens its labels and order-review-block's long email runs under Edit.
+- The store wrote its empty starting cart over the saved one before the restored
+  lines arrived. Under `next dev`, where React runs effects twice, the cart was
+  lost on every full page load. Production kept it. Saving now waits for `ready`.
+- Found by the browser shopping flow against the dev server. No unit test: the
+  www test setup has no DOM.
+
 ## 2027-01-01 (c) — Motion set: 15 new components, upgrades (Claude Code)
 
 Founder approved the names, the home page change and the release (pushed and

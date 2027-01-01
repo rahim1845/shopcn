@@ -18,14 +18,16 @@ const DEFAULT_LABELS = {
   error: "That didn't go through. Please try again.",
 };
 
-/** Handle size plus the track's padding on both sides, in px. */
-const HANDLE = 44;
 /**
- * The same gap on every side of the 44px handle in its 52px track. The outline
- * is a shadow: a real border rounds differently on scaled screens and pushes
- * the handle off center.
+ * The gap around the handle, in px. Every size below comes from --handle and
+ * this gap, so the handle stays centered whatever text size the browser uses.
+ * The outline is a shadow: a real border rounds differently on scaled screens
+ * and pushes the handle off center.
  */
 const PAD = 4;
+/** Never below a 44px target; grows a little with larger text. */
+const HANDLE = "[--handle:clamp(44px,2.75rem,56px)]";
+const TRACK = "h-[calc(var(--handle)+8px)]";
 /** Share of the track that counts as all the way. */
 const DONE_AT = 0.92;
 
@@ -58,7 +60,7 @@ export function SlideToConfirm({
   const [phase, setPhase] = React.useState<Phase>("idle");
 
   if (loading) {
-    return <div aria-hidden="true" className={cn("h-[52px] w-full animate-pulse rounded-full bg-muted", className)} />;
+    return <div aria-hidden="true" className={cn(HANDLE, TRACK, "w-full animate-pulse rounded-full bg-muted", className)} />;
   }
 
   const locked = disabled || phase === "busy" || phase === "success";
@@ -81,7 +83,7 @@ export function SlideToConfirm({
     event.currentTarget.setPointerCapture?.(event.pointerId);
     drag.current = {
       startX: event.clientX,
-      room: track.current.clientWidth - HANDLE - PAD * 2,
+      room: track.current.clientWidth - event.currentTarget.offsetWidth - PAD * 2,
       sign: getComputedStyle(track.current).direction === "rtl" ? -1 : 1,
       moved: false,
     };
@@ -112,7 +114,7 @@ export function SlideToConfirm({
   };
 
   const atEnd = phase === "busy" || phase === "success";
-  const start = atEnd ? `calc(100% - ${HANDLE + PAD}px)` : `${PAD + (offset ?? 0)}px`;
+  const start = atEnd ? `calc(100% - var(--handle) - ${PAD}px)` : `${PAD + (offset ?? 0)}px`;
   const text =
     phase === "busy" ? labels.busy : phase === "success" ? labels.success : armed ? labels.armed : labels.idle;
   const glide = offset === null && "transition-all duration-300 ease-out motion-reduce:transition-none";
@@ -122,7 +124,9 @@ export function SlideToConfirm({
       <div
         ref={track}
         className={cn(
-          "relative h-[52px] select-none overflow-hidden rounded-full bg-muted shadow-[inset_0_0_0_1px_var(--input)]",
+          HANDLE,
+          TRACK,
+          "relative select-none overflow-hidden rounded-full bg-muted shadow-[inset_0_0_0_1px_var(--input)]",
           // Around the track, so it doesn't fill the gap beside the handle.
           "has-[button:focus-visible]:ring-2 has-[button:focus-visible]:ring-ring has-[button:focus-visible]:ring-offset-2 has-[button:focus-visible]:ring-offset-background",
           disabled && "opacity-70"
@@ -131,12 +135,12 @@ export function SlideToConfirm({
         <span
           aria-hidden="true"
           className={cn("absolute inset-y-0 start-0 rounded-full bg-primary", glide)}
-          style={{ width: atEnd ? "100%" : offset ? `${offset + HANDLE + PAD * 2}px` : "0px" }}
+          style={{ width: atEnd ? "100%" : offset ? `calc(var(--handle) + ${offset + PAD * 2}px)` : "0px" }}
         />
         <span
           aria-hidden="true"
           className={cn(
-            "absolute inset-0 grid place-items-center px-14 text-center text-sm font-medium",
+            "absolute inset-0 grid place-items-center px-[calc(var(--handle)+12px)] text-center text-sm font-medium leading-tight",
             atEnd ? "text-primary-foreground" : "text-foreground"
           )}
           style={{ opacity: offset === null ? 1 : Math.max(0, 1 - offset / 90) }}
@@ -162,7 +166,7 @@ export function SlideToConfirm({
             if (event.key === "Escape") setArmed(false);
           }}
           className={cn(
-            "absolute top-1 grid size-11 touch-none place-items-center rounded-full bg-background text-foreground focus-visible:outline-none",
+            "absolute top-[4px] grid size-[var(--handle)] touch-none place-items-center rounded-full bg-background text-foreground focus-visible:outline-none",
             !atEnd && "ring-1 ring-foreground/10",
             !locked && "cursor-grab active:cursor-grabbing",
             armed && "bg-primary text-primary-foreground",
@@ -173,7 +177,7 @@ export function SlideToConfirm({
           <svg
             aria-hidden="true"
             viewBox="0 0 20 20"
-            className={cn("size-5", phase === "busy" ? "animate-spin" : phase !== "success" && "rtl:-scale-x-100")}
+            className={cn("size-[45%]", phase === "busy" ? "animate-spin" : phase !== "success" && "rtl:-scale-x-100")}
             fill="none"
             stroke="currentColor"
             strokeWidth={2}

@@ -9,6 +9,7 @@ const labels = { idle: "Slide to pay $35.00" };
 // 352px track: 44px handle and 4px padding each side leave 300px to travel.
 beforeEach(() => {
   vi.spyOn(HTMLElement.prototype, "clientWidth", "get").mockReturnValue(352);
+  vi.spyOn(HTMLElement.prototype, "offsetWidth", "get").mockReturnValue(44);
 });
 
 function drag(handle: HTMLElement, to: number) {

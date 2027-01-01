@@ -83,7 +83,6 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
 
   // Persist cart + wishlist so they survive reloads, like a real store.
   // Hydrate once on mount (empty initial state matches the server render).
-  const hydrated = React.useRef(false);
   React.useEffect(() => {
     try {
       const saved = readSavedCart(window.localStorage.getItem(STORAGE_KEY));
@@ -100,17 +99,17 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     } catch {
       /* storage can be blocked altogether */
     }
-    hydrated.current = true;
     setReady(true);
   }, []);
   React.useEffect(() => {
-    if (!hydrated.current) return;
+    // `ready` arrives together with the restored lines, so the empty start is never saved over them.
+    if (!ready) return;
     try {
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify({ lines, promo, savedIds }));
     } catch {
       /* ignore quota errors */
     }
-  }, [lines, promo, savedIds]);
+  }, [ready, lines, promo, savedIds]);
   const [updatingLineIds, setUpdating] = React.useState<string[]>([]);
   const [checkout, setCheckoutState] = React.useState<CheckoutDetails>({
     email: "",
