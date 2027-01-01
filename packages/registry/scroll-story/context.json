@@ -1,0 +1,86 @@
+{
+  "specVersion": "0.1",
+  "name": "scroll-story",
+  "purpose": "Tells one product in a few steps: the photo stays in place and changes as the words scroll past.",
+  "whenToUse": [
+    "How something is made, or why it costs more",
+    "Launch page of one product"
+  ],
+  "whenNotToUse": [
+    {
+      "situation": "Facts people look up, such as size and care",
+      "useInstead": "product-description-tabs"
+    },
+    {
+      "situation": "Photos to browse freely",
+      "useInstead": "product-gallery"
+    }
+  ],
+  "anatomy": [
+    {
+      "part": "title",
+      "role": "What the story is about"
+    },
+    {
+      "part": "stage",
+      "role": "Photo that stays and changes with the step"
+    },
+    {
+      "part": "progress",
+      "role": "How much of the story is left"
+    },
+    {
+      "part": "step",
+      "role": "Short heading and a sentence or two"
+    },
+    {
+      "part": "ending",
+      "role": "The next action, usually the buy button"
+    }
+  ],
+  "states": {
+    "default": "First step active, its photo on the stage",
+    "loading": "Skeleton of title, photo and text"
+  },
+  "behavior": [
+    "The page scrolls normally; nothing holds or speeds it up",
+    "Beside the words on wide screens, above them on narrow ones",
+    "Calm fades between photos; bold wipes the next one up",
+    "`intensity` is calm by default; `bold` goes further and bounces more, and IntensityProvider sets it for the whole store",
+    "With intensity `none`, or a system set to less motion, everything works the same and nothing moves"
+  ],
+  "dataContract": {
+    "consumes": [
+      "Image"
+    ],
+    "emits": []
+  },
+  "patterns": [
+    {
+      "pattern": "Content that stays while the page scrolls",
+      "source": "https://developer.mozilla.org/en-US/docs/Web/CSS/position"
+    },
+    {
+      "pattern": "Motion started by an interaction can be turned off",
+      "source": "https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions"
+    },
+    {
+      "pattern": "Text stays readable on its background",
+      "source": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum"
+    }
+  ],
+  "antiPatterns": [
+    "Taking over the scroll wheel",
+    "Ten steps before the price",
+    "Text that exists only inside the photos"
+  ],
+  "a11y": [
+    "Steps are an ordered list with headings, readable without scrolling effects",
+    "Only the photo on stage is exposed",
+    "Inactive headings stay readable, never faded out"
+  ],
+  "pairsWith": [
+    "sticky-buy-bar",
+    "liquid-add-to-cart"
+  ]
+}

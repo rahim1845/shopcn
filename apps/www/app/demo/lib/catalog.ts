@@ -368,3 +368,8 @@ export const look = {
 export function boughtTogether(product: DemoProduct): DemoProduct[] {
   return (BOUGHT_TOGETHER[product.id] ?? []).flatMap((id) => products.find((p) => p.id === id) ?? []);
 }
+
+/** The in-use or close-up photo, if the product has one. Never another color. */
+export function secondPhoto(product: Product) {
+  return product.images.find((image) => /-(use|detail|back)\.webp$/.test(image.src));
+}

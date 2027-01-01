@@ -18,15 +18,42 @@
     }
   ],
   "anatomy": [
-    { "part": "trigger", "role": "Optional consumer-provided element (usually the store-nav cart button) that opens the drawer" },
-    { "part": "overlay", "role": "Dimmed backdrop; clicking it closes the drawer" },
-    { "part": "panel", "role": "Right-side (inline-end; RTL-aware) modal dialog panel" },
-    { "part": "header", "role": "Visible 'Cart (N)' title labelling the dialog + always-visible close button" },
-    { "part": "line list", "role": "<ul> of cart lines: thumbnail, title, variant, unit price, quantity controls, remove" },
-    { "part": "quantity controls", "role": "Per-line decrease/increase buttons emitting onQuantityChange; never below 1 (removal is explicit)" },
-    { "part": "remove button", "role": "Per-line, accessibly named 'Remove {product title}'" },
-    { "part": "footer", "role": "Subtotal (live region), 'calculated at checkout' note, checkout CTA" },
-    { "part": "empty state", "role": "Message + close CTA so the drawer is never a dead end" }
+    {
+      "part": "trigger",
+      "role": "Optional consumer-provided element (usually the store-nav cart button) that opens the drawer"
+    },
+    {
+      "part": "overlay",
+      "role": "Dimmed backdrop; clicking it closes the drawer"
+    },
+    {
+      "part": "panel",
+      "role": "Right-side (inline-end; RTL-aware) modal dialog panel"
+    },
+    {
+      "part": "header",
+      "role": "Visible 'Cart (N)' title labelling the dialog + always-visible close button"
+    },
+    {
+      "part": "line list",
+      "role": "<ul> of cart lines: thumbnail, title, variant, unit price, quantity controls, remove"
+    },
+    {
+      "part": "quantity controls",
+      "role": "Per-line decrease/increase buttons emitting onQuantityChange; never below 1 (removal is explicit)"
+    },
+    {
+      "part": "remove button",
+      "role": "Per-line, accessibly named 'Remove {product title}'"
+    },
+    {
+      "part": "footer",
+      "role": "Subtotal (live region), 'calculated at checkout' note, checkout CTA"
+    },
+    {
+      "part": "empty state",
+      "role": "Message + close CTA so the drawer is never a dead end"
+    }
   ],
   "states": {
     "default": "Open with line items, subtotal, checkout CTA",
@@ -41,10 +68,15 @@
     "Quantity decrease stops at 1; removing a line is always the explicit, labeled remove action",
     "Closing works three ways: close button, overlay click, Escape — and focus returns to the trigger",
     "Subtotal changes are announced politely (live region), not re-focused",
-    "Content stays focused: items + totals + checkout; upsell slots are out of scope in v1"
+    "Content stays focused: items + totals + checkout; upsell slots are out of scope in v1",
+    "Slides in and out from the end edge, mirrored on right-to-left pages; with less motion it appears at once"
   ],
   "dataContract": {
-    "consumes": ["Cart", "LineItem", "Money"],
+    "consumes": [
+      "Cart",
+      "LineItem",
+      "Money"
+    ],
     "emits": [
       "onOpenChange(open: boolean)",
       "onQuantityChange(lineId: string, quantity: number)",
@@ -53,9 +85,18 @@
     ]
   },
   "patterns": [
-    { "pattern": "W3C APG modal dialog — trap, restore, Escape", "source": "https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/" },
-    { "pattern": "Drawer as feedback + quick review, not final review; keep content focused", "source": "https://vervaunt.com/ecommerce-cart-drawers-examples-technologies-ux-best-practices" },
-    { "pattern": "Drawer vs page conversion trade-offs (desktop vs mobile)", "source": "https://ecomhint.com/blog/cart-drawer-vs-cart-page" }
+    {
+      "pattern": "W3C APG modal dialog — trap, restore, Escape",
+      "source": "https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/"
+    },
+    {
+      "pattern": "Drawer as feedback + quick review, not final review; keep content focused",
+      "source": "https://vervaunt.com/ecommerce-cart-drawers-examples-technologies-ux-best-practices"
+    },
+    {
+      "pattern": "Drawer vs page conversion trade-offs (desktop vs mobile)",
+      "source": "https://ecomhint.com/blog/cart-drawer-vs-cart-page"
+    }
   ],
   "antiPatterns": [
     "No obvious close affordance — the drawer becomes a dead end",
@@ -71,5 +112,11 @@
     "Subtotal wrapped in a polite live region so edits are announced",
     "Panel slides from inline-end (start in RTL) using logical properties"
   ],
-  "pairsWith": ["add-to-cart-button", "line-item", "order-summary", "store-nav", "shipping-progress-bar"]
+  "pairsWith": [
+    "add-to-cart-button",
+    "line-item",
+    "order-summary",
+    "store-nav",
+    "shipping-progress-bar"
+  ]
 }

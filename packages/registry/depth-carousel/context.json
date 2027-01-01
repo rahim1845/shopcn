@@ -1,0 +1,94 @@
+{
+  "specVersion": "0.1",
+  "name": "depth-carousel",
+  "purpose": "Shows a handful of products on a curve; the middle one comes forward with its name and price.",
+  "whenToUse": [
+    "A short, picked row such as new arrivals",
+    "Products that sell by their photo"
+  ],
+  "whenNotToUse": [
+    {
+      "situation": "More than about ten products",
+      "useInstead": "product-grid"
+    },
+    {
+      "situation": "Comparing prices side by side",
+      "useInstead": "product-carousel"
+    },
+    {
+      "situation": "Photos of one product",
+      "useInstead": "product-gallery"
+    }
+  ],
+  "anatomy": [
+    {
+      "part": "row",
+      "role": "List of products that scrolls sideways"
+    },
+    {
+      "part": "front card",
+      "role": "Product in the middle, a link to its page"
+    },
+    {
+      "part": "side cards",
+      "role": "Turned toward the middle; a press brings one forward"
+    },
+    {
+      "part": "details",
+      "role": "Name and price of the front card"
+    },
+    {
+      "part": "controls",
+      "role": "Arrows and the position in words"
+    }
+  ],
+  "states": {
+    "default": "The first product in front, the next ones behind it",
+    "loading": "Three skeleton cards"
+  },
+  "behavior": [
+    "Scrolls natively: swipe, trackpad and keyboard all work, and a mouse can grab and throw",
+    "Snaps to one product; the turn follows the scroll exactly",
+    "The arrows stop at both ends",
+    "`intensity` is calm by default; `bold` goes further and bounces more, and IntensityProvider sets it for the whole store",
+    "With intensity `none`, or a system set to less motion, everything works the same and nothing moves"
+  ],
+  "dataContract": {
+    "consumes": [
+      "Product"
+    ],
+    "emits": []
+  },
+  "patterns": [
+    {
+      "pattern": "Carousels: show where you are and let people move themselves",
+      "source": "https://www.nngroup.com/articles/designing-effective-carousels/"
+    },
+    {
+      "pattern": "Snapping done by the browser",
+      "source": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_scroll_snap"
+    },
+    {
+      "pattern": "Carousel roles and controls",
+      "source": "https://www.w3.org/WAI/ARIA/apg/patterns/carousel/"
+    },
+    {
+      "pattern": "Motion started by an interaction can be turned off",
+      "source": "https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions"
+    }
+  ],
+  "antiPatterns": [
+    "Moving by itself while someone reads",
+    "Looping without saying where the row ends",
+    "Hiding products behind a swipe with no arrows"
+  ],
+  "a11y": [
+    "A named section with a real list",
+    "Focusing a side card brings it to the middle and shows its name",
+    "The position is announced: 2 of 6"
+  ],
+  "pairsWith": [
+    "product-card",
+    "hero-carousel"
+  ]
+}

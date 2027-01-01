@@ -66,7 +66,7 @@ export function QuantityStepper({
   const atMax = max !== undefined && value >= max;
 
   const buttonCls =
-    "inline-flex size-9 items-center justify-center rounded-md border border-input text-sm hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring aria-disabled:pointer-events-none aria-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50";
+    "inline-flex size-9 items-center justify-center rounded-md border border-input text-sm transition-[background-color,scale] hover:bg-muted motion-safe:active:scale-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring aria-disabled:pointer-events-none aria-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50";
 
   return (
     <div className={cn("flex flex-col gap-1.5", className)}>

@@ -1,0 +1,79 @@
+{
+  "specVersion": "0.1",
+  "name": "brand-marquee",
+  "purpose": "A slow strip of brand names or logos that eases to a stop when someone reaches for it.",
+  "whenToUse": [
+    "Brands a store carries",
+    "Press mentions or materials below the hero"
+  ],
+  "whenNotToUse": [
+    {
+      "situation": "Payment, returns and delivery promises",
+      "useInstead": "trust-badges"
+    },
+    {
+      "situation": "News that must be read",
+      "useInstead": "announcement-bar"
+    }
+  ],
+  "anatomy": [
+    {
+      "part": "strip",
+      "role": "Names moving at reading speed, repeated without a gap"
+    },
+    {
+      "part": "brand",
+      "role": "Name or logo, as a link when it leads somewhere"
+    },
+    {
+      "part": "stop button",
+      "role": "Stops and starts the movement"
+    }
+  ],
+  "states": {
+    "default": "Moving slowly",
+    "links": "Names lead to brand pages; focus stops the strip",
+    "loading": "Row of skeletons"
+  },
+  "behavior": [
+    "Slows down smoothly under the pointer and speeds up after",
+    "Works only while it is on screen",
+    "Bold also runs faster while the page scrolls",
+    "With less motion it is a still, wrapped list",
+    "`intensity` is calm by default; `bold` goes further and bounces more, and IntensityProvider sets it for the whole store"
+  ],
+  "dataContract": {
+    "consumes": [
+      "Image"
+    ],
+    "emits": []
+  },
+  "patterns": [
+    {
+      "pattern": "Anything that moves by itself for over five seconds can be stopped",
+      "source": "https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide"
+    },
+    {
+      "pattern": "Motion started by an interaction can be turned off",
+      "source": "https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions"
+    },
+    {
+      "pattern": "Motion that can be interrupted and keeps its speed",
+      "source": "https://developer.apple.com/videos/play/wwdc2018/803/"
+    }
+  ],
+  "antiPatterns": [
+    "Sales or delivery terms in a moving line",
+    "No way to stop it",
+    "Repeating the copies to screen readers"
+  ],
+  "a11y": [
+    "Has a stop button, as WCAG 2.2.2 asks",
+    "Screen readers and Tab meet each brand once",
+    "Focus brings the links into view and holds the strip"
+  ],
+  "pairsWith": [
+    "hero-carousel",
+    "trust-badges"
+  ]
+}

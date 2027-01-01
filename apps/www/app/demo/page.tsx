@@ -2,7 +2,7 @@ import Link from "next/link";
 import { CategoryCard } from "@/registry/category-card/category-card";
 import { ProductGrid } from "@/registry/product-grid/product-grid";
 import { ShopTheLook } from "@/registry/shop-the-look/shop-the-look";
-import { categories, featured, look, productsByCategory } from "./lib/catalog";
+import { categories, featured, look, productsByCategory, secondPhoto } from "./lib/catalog";
 
 export default function DemoHome() {
   return (
@@ -76,7 +76,7 @@ export default function DemoHome() {
             Shop all {" →"}
           </Link>
         </div>
-        <ProductGrid products={featured} hrefBase="/demo/products" columns={{ mobile: 2, desktop: 4 }} />
+        <ProductGrid products={featured} hoverImage={secondPhoto} hrefBase="/demo/products" columns={{ mobile: 2, desktop: 4 }} />
       </section>
 
       {/* Shop the look */}

@@ -1,0 +1,93 @@
+{
+  "specVersion": "0.1",
+  "name": "order-celebration",
+  "purpose": "Confirms the order with a drawn check and one short shower of paper, then gets out of the way of the order details.",
+  "whenToUse": [
+    "Top of the page right after paying",
+    "First purchase or a reached reward"
+  ],
+  "whenNotToUse": [
+    {
+      "situation": "Full receipt with items and address",
+      "useInstead": "order-confirmation"
+    },
+    {
+      "situation": "An item was added to the cart",
+      "useInstead": "cart-toast"
+    },
+    {
+      "situation": "Payment is still being checked",
+      "useInstead": "order-tracking-timeline"
+    }
+  ],
+  "anatomy": [
+    {
+      "part": "check",
+      "role": "Drawn once; the shower starts from it"
+    },
+    {
+      "part": "title",
+      "role": "Says it worked"
+    },
+    {
+      "part": "order number",
+      "role": "What to quote when asking for help"
+    },
+    {
+      "part": "message",
+      "role": "What happens next"
+    },
+    {
+      "part": "actions",
+      "role": "View the order, keep shopping"
+    }
+  ],
+  "states": {
+    "default": "The check is drawn and paper falls once",
+    "seenBefore": "Same content, no show",
+    "loading": "Skeleton of check, title and message"
+  },
+  "behavior": [
+    "Runs once per order and ends by itself in under two seconds",
+    "Nothing waits for it: links work from the first moment",
+    "Pass celebrate=false when the page is opened again",
+    "`intensity` is calm by default; `bold` goes further and bounces more, and IntensityProvider sets it for the whole store",
+    "With intensity `none`, or a system set to less motion, everything works the same and nothing moves"
+  ],
+  "dataContract": {
+    "consumes": [],
+    "emits": []
+  },
+  "patterns": [
+    {
+      "pattern": "Celebrate at the moment that matters to the customer",
+      "source": "https://uxplanet.org/why-confetti-celebrations-backfire-and-how-to-make-them-work-be838a6e7b8b"
+    },
+    {
+      "pattern": "Small feedback tied to one trigger",
+      "source": "https://www.nngroup.com/articles/microinteractions/"
+    },
+    {
+      "pattern": "Motion started by an interaction can be turned off",
+      "source": "https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions"
+    },
+    {
+      "pattern": "Status messages reach screen readers without moving focus",
+      "source": "https://www.w3.org/WAI/WCAG22/Understanding/status-messages"
+    }
+  ],
+  "antiPatterns": [
+    "Celebrating before the payment went through",
+    "Confetti again on every reload",
+    "Covering the order number with the effect"
+  ],
+  "a11y": [
+    "The title is a heading and can take focus when the page is swapped without a reload",
+    "The paper is hidden from screen readers and takes no clicks",
+    "No flashing"
+  ],
+  "pairsWith": [
+    "order-confirmation",
+    "order-summary"
+  ]
+}

@@ -36,12 +36,12 @@ function NearScreen({ children }: { children: React.ReactNode }) {
 export function ComponentTile({ item }: { item: TileItem }) {
   const { width, zoom } = frameFor(item.name);
   return (
-    <article className="site-motion relative flex h-[27rem] min-w-0 flex-col overflow-hidden rounded-[1.75rem] bg-[var(--tile)] transition-colors hover:bg-[var(--tile-hover)]">
+    <article className="site-motion show-surface show-surface-link relative flex h-[27rem] min-w-0 flex-col overflow-hidden rounded-[1.75rem] transition-[background-color,box-shadow]">
       <div
         onClickCapture={stopDemoLinks}
         className="showcase flex min-h-0 flex-1 overflow-hidden px-5 pt-5 [align-items:safe_center] [justify-content:safe_center] [mask-image:linear-gradient(#000_calc(100%-2rem),transparent)]"
       >
-        <div style={frameStyle(width, zoom)} className="demo-frame my-4 max-w-full rounded-2xl bg-card p-5 text-card-foreground shadow-sm ring-1 ring-foreground/5">
+        <div style={frameStyle(width, zoom)} className="demo-frame my-4 max-w-full p-1 text-foreground">
           <NearScreen>
             <Demo name={item.name} />
           </NearScreen>

@@ -86,7 +86,7 @@ function crossComponentDeps(source: string): string[] {
  */
 function npmDeps(source: string, component: string): string[] {
   const deps = new Set<string>();
-  for (const [, pkg = ""] of source.matchAll(/^(?:import|export|\}).*?["']([^"']+)["'];?\s*$/gm)) {
+  for (const [, pkg = ""] of source.matchAll(/^(?:import\s+|(?:import|export|\}).*?\bfrom\s+)["']([^"']+)["'];?\s*$/gm)) {
     if (pkg === "react" || pkg === "react-dom" || /^(\.|@\/)/.test(pkg)) continue;
     const spec = KNOWN_DEPENDENCIES[pkg];
     if (!spec) throw new Error(`${component} imports "${pkg}", which is missing from KNOWN_DEPENDENCIES`);
@@ -154,6 +154,24 @@ function main() {
     ],
   });
 
+  // --- registry:lib — the physics the motion components share --------
+  items.push({
+    $schema: "https://ui.shadcn.com/schema/registry-item.json",
+    name: "motion",
+    type: "registry:lib",
+    title: "Motion",
+    description:
+      "Springs, particle bursts and a snapping scroll track, without dependencies. Also holds IntensityProvider, which sets calm, bold or none for every motion component in the store.",
+    files: [
+      {
+        path: "lib/motion.ts",
+        type: "registry:lib",
+        target: "lib/motion.ts",
+        content: readFileSync(join(registryRoot, "lib", "motion.ts"), "utf8"),
+      },
+    ],
+  });
+
   // --- registry:theme — default shopcn theme ------------------------
   const theme = defaultTheme();
   items.push({
@@ -179,6 +197,7 @@ function main() {
     const source = readFileSync(join(registryRoot, dir, `${dir}.tsx`), "utf8");
     const registryDependencies = [
       `${REGISTRY_URL}/r/commerce-types.json`,
+      ...(source.includes('"@/lib/motion"') ? [`${REGISTRY_URL}/r/motion.json`] : []),
       ...crossComponentDeps(source),
     ];
 

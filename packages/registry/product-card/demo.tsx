@@ -47,6 +47,7 @@ export default function ProductCardDemo() {
         <ProductCard
           key={state}
           product={product}
+          hoverImage={state === "default" ? { src: "/img/look.webp", alt: "" } : undefined}
           badge={state === "sale" ? "-20%" : state === "default" ? "New" : undefined}
           loading={state === "loading"}
         />

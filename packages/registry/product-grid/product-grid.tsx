@@ -4,7 +4,7 @@
  */
 
 import type * as React from "react";
-import type { Product } from "@/lib/commerce-types";
+import type { Image, Product } from "@/lib/commerce-types";
 import { cn } from "@/lib/utils";
 import { ProductCard } from "@/registry/product-card/product-card";
 
@@ -25,6 +25,8 @@ export interface ProductGridProps extends React.ComponentPropsWithoutRef<"div"> 
   products: Product[];
   /** Forwarded to each product-card. */
   hrefBase?: string;
+  /** A second photo to show on hover, per product. */
+  hoverImage?: (product: Product) => Image | undefined;
   locale?: string;
   /** Result count shown above the grid. */
   totalCount?: number;
@@ -39,6 +41,7 @@ export interface ProductGridProps extends React.ComponentPropsWithoutRef<"div"> 
 export function ProductGrid({
   products,
   hrefBase,
+  hoverImage,
   locale,
   totalCount,
   columns,
@@ -87,7 +90,7 @@ export function ProductGrid({
       <ul className={gridCls} aria-label={labels.list}>
         {products.map((product) => (
           <li key={product.id}>
-            <ProductCard product={product} hrefBase={hrefBase} locale={locale} />
+            <ProductCard product={product} hrefBase={hrefBase} hoverImage={hoverImage?.(product)} locale={locale} />
           </li>
         ))}
       </ul>

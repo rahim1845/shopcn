@@ -16,10 +16,10 @@ export default function ExpressCheckoutButtonsDemo() {
     state === "empty"
       ? []
       : state === "single"
-        ? [{ id: "wallet-a", label: "Wallet A (placeholder)", onClick: () => setLog("wallet-a") }]
+        ? [{ id: "wallet-a", label: "Wallet A", onClick: () => setLog("wallet-a") }]
         : [
-            { id: "wallet-a", label: "Wallet A (placeholder)", onClick: () => setLog("wallet-a") },
-            { id: "wallet-b", label: "Wallet B (placeholder)", onClick: () => setLog("wallet-b") },
+            { id: "wallet-a", label: "Wallet A", onClick: () => setLog("wallet-a") },
+            { id: "wallet-b", label: "Wallet B", onClick: () => setLog("wallet-b") },
           ];
 
   return (

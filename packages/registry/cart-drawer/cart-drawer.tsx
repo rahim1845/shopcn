@@ -42,6 +42,17 @@ export interface CartDrawerProps {
   className?: string;
 }
 
+/**
+ * Keyframes, not transitions: the dialog waits for an animation to end before
+ * it leaves the page, so closing is as smooth as opening.
+ */
+const MOTION = `
+@keyframes shopcn-drawer-in { from { transform: translateX(var(--shopcn-off)) } }
+@keyframes shopcn-drawer-out { to { transform: translateX(var(--shopcn-off)) } }
+@keyframes shopcn-fade-in { from { opacity: 0 } }
+@keyframes shopcn-fade-out { to { opacity: 0 } }
+`;
+
 export function CartDrawer({
   cart,
   open,
@@ -61,12 +72,15 @@ export function CartDrawer({
   return (
     <DialogPrimitive.Root open={open} onOpenChange={onOpenChange}>
       {trigger ? <DialogPrimitive.Trigger asChild>{trigger}</DialogPrimitive.Trigger> : null}
+      {/* Outside the portal, which drops its children before they finish leaving. */}
+      <style>{MOTION}</style>
       <DialogPrimitive.Portal>
-        <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-black/50" />
+        <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-black/50 motion-safe:data-[state=closed]:animate-[shopcn-fade-out_220ms_ease-in_forwards] motion-safe:data-[state=open]:animate-[shopcn-fade-in_300ms_ease-out]" />
         <DialogPrimitive.Content
           aria-describedby={undefined}
           className={cn(
             "fixed inset-y-0 end-0 z-50 flex w-full max-w-sm flex-col bg-background shadow-lg outline-none",
+            "[--shopcn-off:100%] rtl:[--shopcn-off:-100%] motion-safe:data-[state=closed]:animate-[shopcn-drawer-out_240ms_cubic-bezier(0.4,0,1,1)_forwards] motion-safe:data-[state=open]:animate-[shopcn-drawer-in_420ms_cubic-bezier(0.2,0.9,0.25,1)]",
             className
           )}
         >

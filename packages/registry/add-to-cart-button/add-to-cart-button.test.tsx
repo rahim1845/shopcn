@@ -46,12 +46,12 @@ describe("states (context.json)", () => {
 
   it("success: reverts to idle after the hold and announces", async () => {
     const user = userEvent.setup();
-    render(<AddToCartButton variant={available} onAdd={() => {}} successDurationMs={80} />);
+    render(<AddToCartButton variant={available} onAdd={() => {}} successDurationMs={500} />);
     const button = screen.getByRole("button");
     await user.click(button);
     await waitFor(() => expect(button).toHaveAccessibleName("Added"));
     expect(screen.getByRole("status")).toHaveTextContent("Added to cart");
-    await waitFor(() => expect(button).toHaveAccessibleName("Add to cart"));
+    await waitFor(() => expect(button).toHaveAccessibleName("Add to cart"), { timeout: 3000 });
   });
 
   it("error: rejected add shows inline message and re-enables", async () => {

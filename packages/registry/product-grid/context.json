@@ -18,11 +18,26 @@
     }
   ],
   "anatomy": [
-    { "part": "count", "role": "Optional 'N products' result count above the grid" },
-    { "part": "list", "role": "<ul> labeled 'Products'; one <li> per product-card" },
-    { "part": "cards", "role": "product-card per item — the grid composes, never re-implements" },
-    { "part": "skeleton grid", "role": "aria-hidden card skeletons preserving layout during load" },
-    { "part": "empty state", "role": "Message + optional action slot (e.g. clear-filters) — filtered-to-zero is recoverable" }
+    {
+      "part": "count",
+      "role": "Optional 'N products' result count above the grid"
+    },
+    {
+      "part": "list",
+      "role": "<ul> labeled 'Products'; one <li> per product-card"
+    },
+    {
+      "part": "cards",
+      "role": "product-card per item — the grid composes, never re-implements"
+    },
+    {
+      "part": "skeleton grid",
+      "role": "aria-hidden card skeletons preserving layout during load"
+    },
+    {
+      "part": "empty state",
+      "role": "Message + optional action slot (e.g. clear-filters) — filtered-to-zero is recoverable"
+    }
   ],
   "states": {
     "default": "Cards in a responsive grid (2 columns mobile, 3 desktop by default)",
@@ -34,16 +49,28 @@
     "Column counts are props (mobile/desktop) mapped to CSS grid classes — no JS measurement",
     "totalCount (when provided) renders the visible result count; the list is labeled for AT",
     "Empty state renders the message plus the consumer's emptyAction node (clear filters, browse all)",
-    "Pagination/infinite loading belongs to pagination-load-more below the grid"
+    "Pagination/infinite loading belongs to pagination-load-more below the grid",
+    "hoverImage (optional) picks a second photo per product and passes it to each card"
   ],
   "dataContract": {
-    "consumes": ["Product"],
+    "consumes": [
+      "Product"
+    ],
     "emits": []
   },
   "patterns": [
-    { "pattern": "Listing grid conventions and density", "source": "https://baymard.com/blog/current-state-ecommerce-product-page-ux" },
-    { "pattern": "Item lists and view-all guidance", "source": "https://www.nngroup.com/articles/item-list-view-all/" },
-    { "pattern": "Resource list semantics", "source": "https://polaris.shopify.com/components" }
+    {
+      "pattern": "Listing grid conventions and density",
+      "source": "https://baymard.com/blog/current-state-ecommerce-product-page-ux"
+    },
+    {
+      "pattern": "Item lists and view-all guidance",
+      "source": "https://www.nngroup.com/articles/item-list-view-all/"
+    },
+    {
+      "pattern": "Resource list semantics",
+      "source": "https://polaris.shopify.com/components"
+    }
   ],
   "antiPatterns": [
     "Grids of bare divs with no list semantics",
@@ -57,5 +84,11 @@
     "Skeleton grid is aria-hidden inside an aria-busy container",
     "Empty state is plain readable content with a real action"
   ],
-  "pairsWith": ["product-card", "pagination-load-more", "filter-panel", "sort-dropdown", "search-bar"]
+  "pairsWith": [
+    "product-card",
+    "pagination-load-more",
+    "filter-panel",
+    "sort-dropdown",
+    "search-bar"
+  ]
 }

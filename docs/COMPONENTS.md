@@ -1,4 +1,4 @@
-# Component inventory (50: 38 core + 12 interactive)
+# Component inventory (65: 38 core + 12 interactive + 15 motion)
 
 The core set is from brief §5. Adding/cutting components requires founder sign-off.
 States: skeletons (card/grid/cart/page) + empty states (cart/search/orders)
@@ -74,6 +74,26 @@ names below are defaults, open to change.
 - [x] slide-to-confirm
 - [x] price-range-slider
 - [x] sale-countdown
+
+## Motion set (founder approved 2027-01-01)
+
+All share `lib/motion.ts` and take `intensity` (`calm`, `bold`, `none`).
+
+- [x] brand-marquee
+- [x] depth-carousel
+- [x] glass-nav
+- [x] hero-carousel
+- [x] liquid-add-to-cart
+- [x] liquid-shipping-bar
+- [x] liquid-stepper
+- [x] liquid-switch
+- [x] order-celebration
+- [x] particle-image
+- [x] product-feed
+- [x] scroll-story
+- [x] sold-out-dissolve
+- [x] swipe-stack
+- [x] wishlist-burst
 
 A component gets its checkbox ONLY at full Definition of Done (brief §8):
 research file + schema-valid context.json + all states + green tests

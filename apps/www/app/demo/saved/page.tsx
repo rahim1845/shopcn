@@ -9,7 +9,7 @@
 import Link from "next/link";
 import { Breadcrumbs } from "@/registry/breadcrumbs/breadcrumbs";
 import { ProductGrid } from "@/registry/product-grid/product-grid";
-import { products } from "../lib/catalog";
+import { products, secondPhoto } from "../lib/catalog";
 import { useStore } from "../lib/store";
 
 export default function SavedRoute() {
@@ -42,6 +42,7 @@ export default function SavedRoute() {
 
       {saved.length > 0 ? (
         <ProductGrid
+          hoverImage={secondPhoto}
           products={saved}
           hrefBase="/demo/products"
           columns={{ mobile: 2, desktop: 3 }}

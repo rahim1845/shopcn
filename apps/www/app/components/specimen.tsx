@@ -109,7 +109,7 @@ function usePose(name: string, state: string) {
 function InlineSpecimen({ name, state, zoom }: { name: string; state: string; zoom?: number }) {
   const { live, still } = usePose(name, state);
   const { width, zoom: tileZoom } = frameFor(name);
-  const card = "demo-frame shrink-0 rounded-2xl bg-card p-5 text-card-foreground shadow-sm ring-1 ring-foreground/5";
+  const card = "demo-frame shrink-0 p-1 text-foreground";
   const style = frameStyle(width, zoom ?? tileZoom);
   return (
     <div inert aria-hidden="true" data-specimen="" className="showcase max-w-full">

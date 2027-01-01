@@ -75,7 +75,7 @@ export function BuyNowButton({
         onClick={() => void activate()}
         className={cn(
           // Secondary by design: add-to-cart owns the primary emphasis.
-          "inline-flex h-10 w-full items-center justify-center rounded-md border border-input bg-background px-6 text-sm font-medium transition-colors",
+          "inline-flex h-10 w-full items-center justify-center rounded-md border border-input bg-background px-6 text-sm font-medium transition-[background-color,scale] motion-safe:active:scale-[0.98]",
           "hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
           "disabled:pointer-events-none disabled:opacity-50",
           phase === "busy" && "opacity-80",

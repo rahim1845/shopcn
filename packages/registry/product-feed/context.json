@@ -1,0 +1,97 @@
+{
+  "specVersion": "0.1",
+  "name": "product-feed",
+  "purpose": "One product per screen in a vertical feed; video plays only for the one in view, and it can be added right there.",
+  "whenToUse": [
+    "Short product videos on phones",
+    "A discovery tab in a store app"
+  ],
+  "whenNotToUse": [
+    {
+      "situation": "Customers comparing many products",
+      "useInstead": "product-grid"
+    },
+    {
+      "situation": "A desktop home page",
+      "useInstead": "hero-carousel"
+    }
+  ],
+  "anatomy": [
+    {
+      "part": "slide",
+      "role": "One product filling the frame"
+    },
+    {
+      "part": "media",
+      "role": "Video, or the photo when there is none"
+    },
+    {
+      "part": "details",
+      "role": "Name, a line of text and the price"
+    },
+    {
+      "part": "add button",
+      "role": "Adds without leaving the feed"
+    },
+    {
+      "part": "side controls",
+      "role": "Save, play, sound, previous and next"
+    },
+    {
+      "part": "position",
+      "role": "Which product this is"
+    }
+  ],
+  "states": {
+    "default": "First product, ready to add",
+    "soldOut": "The button says so and can't be pressed",
+    "loading": "Skeleton in the final height"
+  },
+  "behavior": [
+    "Snaps to one product at a time with the browser's own scrolling",
+    "Only the one in view plays, without sound until asked",
+    "With less motion nothing starts by itself",
+    "`intensity` is calm by default; `bold` goes further and bounces more, and IntensityProvider sets it for the whole store"
+  ],
+  "dataContract": {
+    "consumes": [
+      "Product"
+    ],
+    "emits": [
+      "onAdd(product)",
+      "onSave(product, saved)"
+    ]
+  },
+  "patterns": [
+    {
+      "pattern": "Snapping done by the browser",
+      "source": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_scroll_snap"
+    },
+    {
+      "pattern": "Autoplay works only without sound",
+      "source": "https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Autoplay"
+    },
+    {
+      "pattern": "Anything that moves by itself for over five seconds can be stopped",
+      "source": "https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide"
+    },
+    {
+      "pattern": "Every drag has a single-tap alternative",
+      "source": "https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements"
+    }
+  ],
+  "antiPatterns": [
+    "Sound that starts by itself",
+    "Trapping the page's scroll with no way past",
+    "Videos without captions when somebody speaks"
+  ],
+  "a11y": [
+    "Previous and next buttons, and arrow keys once focused",
+    "Play, sound and captions are supported per video",
+    "Every product is an article with a heading and a link"
+  ],
+  "pairsWith": [
+    "wishlist-burst",
+    "cart-toast"
+  ]
+}

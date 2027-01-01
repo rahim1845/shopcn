@@ -8,7 +8,7 @@ An open-source, AI-native e-commerce design system built on top of
 
 Three layers:
 
-1. **Components** — 50 commerce components: product, buying, cart, checkout, discovery, orders and trust.
+1. **Components** — 65 commerce components: product, buying, cart, checkout, discovery, orders and trust.
 2. **Theming** — `brand.json` → contrast-safe OKLCH token ramps → CSS variables.
 3. **Context** — every component ships a `context.json` (purpose, states, behavior,
    data contract, anti-patterns, a11y) that generates both the human docs page and

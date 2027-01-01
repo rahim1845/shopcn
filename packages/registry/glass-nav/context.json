@@ -1,0 +1,88 @@
+{
+  "specVersion": "0.1",
+  "name": "glass-nav",
+  "purpose": "Floating store navigation that lets the page shine through as frosted glass, with a highlight that flows to the link under the pointer.",
+  "whenToUse": [
+    "On top of a large photo or a colorful landing page",
+    "Stores with up to about five main links"
+  ],
+  "whenNotToUse": [
+    {
+      "situation": "Many categories or a search field in the header",
+      "useInstead": "store-nav"
+    },
+    {
+      "situation": "Plain pages with nothing behind the bar",
+      "useInstead": "store-nav"
+    }
+  ],
+  "anatomy": [
+    {
+      "part": "glass bar",
+      "role": "Frosted surface that keeps the text readable"
+    },
+    {
+      "part": "brand",
+      "role": "Link to the home page"
+    },
+    {
+      "part": "links",
+      "role": "Main sections; the current one is bold"
+    },
+    {
+      "part": "highlight",
+      "role": "Drop that rests on the current link and follows the pointer"
+    },
+    {
+      "part": "cart",
+      "role": "Link with the number of items"
+    }
+  ],
+  "states": {
+    "default": "Current link highlighted, cart with a count",
+    "emptyCart": "No number on the cart; its name says it is empty",
+    "loading": "Skeleton with the final height"
+  },
+  "behavior": [
+    "The highlight flows to the hovered or focused link and back to the current page",
+    "Long link rows scroll sideways inside the bar",
+    "Calm is frosted glass in every browser; bold also bends the picture behind it in Chrome and Edge",
+    "`intensity` is calm by default; `bold` goes further and bounces more, and IntensityProvider sets it for the whole store",
+    "With intensity `none`, or a system set to less motion, everything works the same and nothing moves"
+  ],
+  "dataContract": {
+    "consumes": [],
+    "emits": [
+      "onCartClick(event)"
+    ]
+  },
+  "patterns": [
+    {
+      "pattern": "What is behind an element can be blurred",
+      "source": "https://developer.mozilla.org/en-US/docs/Web/CSS/backdrop-filter"
+    },
+    {
+      "pattern": "Text stays readable on its background",
+      "source": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum"
+    },
+    {
+      "pattern": "Motion started by an interaction can be turned off",
+      "source": "https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions"
+    }
+  ],
+  "antiPatterns": [
+    "Glass so clear that the text disappears over a busy photo",
+    "Bending effects with no fallback, which leave other browsers with no bar at all",
+    "Stacking several glass layers, which is slow and hard to read"
+  ],
+  "a11y": [
+    "Landmark with a name and aria-current on the open page",
+    "Solid background for people who ask for less transparency",
+    "The cart link's name includes the count"
+  ],
+  "pairsWith": [
+    "hero-carousel",
+    "cart-drawer",
+    "search-bar"
+  ]
+}

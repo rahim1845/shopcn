@@ -4,7 +4,7 @@
  */
 
 import type * as React from "react";
-import type { Product } from "@/lib/commerce-types";
+import type { Image, Product } from "@/lib/commerce-types";
 import { cn } from "@/lib/utils";
 import { Price } from "@/registry/price/price";
 
@@ -20,6 +20,8 @@ export interface ProductCardProps extends React.ComponentPropsWithoutRef<"articl
   hrefBase?: string;
   /** Explicit link target; wins over hrefBase. */
   href?: string;
+  /** A second photo of the same product, shown on hover and focus. */
+  hoverImage?: Image;
   /** Optional text chip overlaid on the image ("New", "-30%"). */
   badge?: string;
   /** Reserved image aspect ratio (CSS aspect-ratio value). */
@@ -37,6 +39,7 @@ export function ProductCard({
   product,
   hrefBase = "/products",
   href,
+  hoverImage,
   badge,
   imageAspect = "4 / 5",
   rangeStyle = "short",
@@ -85,13 +88,23 @@ export function ProductCard({
             height={image.height}
             loading="lazy"
             className={cn(
-              "size-full object-cover transition-transform group-hover:scale-[1.03]",
+              "size-full object-cover transition-transform duration-500 ease-out motion-safe:group-hover:scale-[1.03]",
               outOfStock && "opacity-50"
             )}
           />
         ) : null}
+        {image && hoverImage && !outOfStock ? (
+          // Decorative: the first photo already describes the product.
+          <img
+            src={hoverImage.src}
+            alt=""
+            aria-hidden="true"
+            loading="lazy"
+            className="absolute inset-0 size-full object-cover opacity-0 transition-[opacity,scale] duration-500 ease-out group-focus-within:opacity-100 group-hover:opacity-100 motion-safe:group-hover:scale-[1.03]"
+          />
+        ) : null}
         {badge ? (
-          <span className="absolute start-2 top-2 rounded-md bg-background/90 px-2 py-0.5 text-xs font-medium">
+          <span className="absolute start-3 top-3 rounded-md bg-background/90 px-2 py-0.5 text-xs font-medium">
             {badge}
           </span>
         ) : null}

@@ -20,6 +20,11 @@ const DEFAULT_LABELS = {
 
 /** Handle size plus the track's padding on both sides, in px. */
 const HANDLE = 44;
+/**
+ * The same gap on every side of the 44px handle in its 52px track. The outline
+ * is a shadow: a real border rounds differently on scaled screens and pushes
+ * the handle off center.
+ */
 const PAD = 4;
 /** Share of the track that counts as all the way. */
 const DONE_AT = 0.92;
@@ -117,7 +122,9 @@ export function SlideToConfirm({
       <div
         ref={track}
         className={cn(
-          "relative h-[52px] select-none overflow-hidden rounded-full border border-input bg-muted",
+          "relative h-[52px] select-none overflow-hidden rounded-full bg-muted shadow-[inset_0_0_0_1px_var(--input)]",
+          // Around the track, so it doesn't fill the gap beside the handle.
+          "has-[button:focus-visible]:ring-2 has-[button:focus-visible]:ring-ring has-[button:focus-visible]:ring-offset-2 has-[button:focus-visible]:ring-offset-background",
           disabled && "opacity-70"
         )}
       >
@@ -155,7 +162,8 @@ export function SlideToConfirm({
             if (event.key === "Escape") setArmed(false);
           }}
           className={cn(
-            "absolute top-[3px] grid size-11 touch-none place-items-center rounded-full bg-background text-foreground shadow-sm ring-1 ring-foreground/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+            "absolute top-1 grid size-11 touch-none place-items-center rounded-full bg-background text-foreground focus-visible:outline-none",
+            !atEnd && "ring-1 ring-foreground/10",
             !locked && "cursor-grab active:cursor-grabbing",
             armed && "bg-primary text-primary-foreground",
             glide

@@ -1,0 +1,94 @@
+{
+  "specVersion": "0.1",
+  "name": "liquid-add-to-cart",
+  "purpose": "Adds the product and shows the cart count in a drop that splits off the button, so the customer sees where the item went without a popup.",
+  "whenToUse": [
+    "Product page for stores that want the add moment to feel special",
+    "Landing page of a single product",
+    "Places where the cart icon is far away or hidden"
+  ],
+  "whenNotToUse": [
+    {
+      "situation": "Many buttons on one page, such as a product grid",
+      "useInstead": "add-to-cart-button"
+    },
+    {
+      "situation": "The choice of size or color can still be incomplete",
+      "useInstead": "add-to-cart-button"
+    }
+  ],
+  "anatomy": [
+    {
+      "part": "button",
+      "role": "The one action; gets narrower to make room for the drop"
+    },
+    {
+      "part": "label",
+      "role": "Says what happens now: add, adding or sold out"
+    },
+    {
+      "part": "drop",
+      "role": "Number in the cart, and a link to it"
+    },
+    {
+      "part": "status line",
+      "role": "Announces the new count; becomes the visible error text"
+    }
+  ],
+  "states": {
+    "default": "Full-width button, nothing in the cart yet",
+    "inCart": "The drop sits beside the button with the count",
+    "busy": "Label changes, more presses are ignored",
+    "error": "Count stays as it was and the reason shows below",
+    "soldOut": "Muted and not pressable",
+    "loading": "Skeleton with the final height"
+  },
+  "behavior": [
+    "The first item makes the drop pinch off; each further one pulls it in and throws it out again",
+    "Opening a page with items in the cart shows the drop at rest, without the show",
+    "Waits for onAdd: the drop appears only once the item is really in the cart",
+    "`intensity` is calm by default; `bold` goes further and bounces more, and IntensityProvider sets it for the whole store",
+    "With intensity `none`, or a system set to less motion, everything works the same and nothing moves"
+  ],
+  "dataContract": {
+    "consumes": [],
+    "emits": [
+      "onAdd()"
+    ]
+  },
+  "patterns": [
+    {
+      "pattern": "Drops that merge: blur plus a sharpened alpha channel",
+      "source": "https://css-tricks.com/gooey-effect/"
+    },
+    {
+      "pattern": "Motion that can be interrupted and keeps its speed",
+      "source": "https://developer.apple.com/videos/play/wwdc2018/803/"
+    },
+    {
+      "pattern": "Status messages reach screen readers without moving focus",
+      "source": "https://www.w3.org/WAI/WCAG22/Understanding/status-messages"
+    },
+    {
+      "pattern": "Motion started by an interaction can be turned off",
+      "source": "https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions"
+    }
+  ],
+  "antiPatterns": [
+    "Counting up before the server agreed, then quietly counting down",
+    "Liquid on every button of a page, which turns feedback into noise",
+    "Hiding the cart link inside an effect with no name"
+  ],
+  "a11y": [
+    "A native button and a native link, separate and in reading order",
+    "The link's name includes the count: Open cart, 2 items",
+    "The count change is announced once through role=status",
+    "The liquid layer is hidden from screen readers"
+  ],
+  "pairsWith": [
+    "variant-selector",
+    "liquid-stepper",
+    "liquid-shipping-bar",
+    "cart-drawer"
+  ]
+}

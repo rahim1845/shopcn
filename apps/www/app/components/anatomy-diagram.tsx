@@ -298,7 +298,7 @@ export function AnatomyDiagram({ name, title, parts }: { name: string; title: st
   );
 
   return (
-    <div ref={near} className="rounded-[1.75rem] bg-[var(--tile)] p-4 sm:p-6 lg:p-8">
+    <div ref={near} className="show-surface rounded-[1.75rem] p-4 sm:p-6 lg:p-8">
       <p className="sr-only">
         Diagram of {title}. The numbered parts are listed below it.
       </p>
@@ -348,7 +348,7 @@ export function AnatomyDiagram({ name, title, parts }: { name: string; title: st
                     strokeWidth={on ? 2 : 1.25}
                     strokeLinejoin="round"
                   />
-                  <circle cx={wide ? x : pin.toX} cy={wide ? box.at : pin.toY} r={on ? 5 : wide ? 4 : 3} fill="var(--note)" stroke="var(--tile)" strokeWidth={1.5} />
+                  <circle cx={wide ? x : pin.toX} cy={wide ? box.at : pin.toY} r={on ? 5 : wide ? 4 : 3} fill="var(--note)" stroke="var(--show)" strokeWidth={1.5} />
                   {wide ? null : (
                     <>
                       <circle cx={pin.x} cy={pin.y} r={11} fill="var(--note)" />

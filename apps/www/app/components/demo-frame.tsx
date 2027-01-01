@@ -57,6 +57,21 @@ const FRAMES: Record<string, { width?: number; zoom?: number }> = {
   "store-nav": { width: 760, zoom: 0.5 },
   "trust-badges": { width: 420, zoom: 0.9 },
   "wishlist-toggle": { zoom: 1.4 },
+  "brand-marquee": { width: 460, zoom: 0.9 },
+  "depth-carousel": { width: 480, zoom: 0.75 },
+  "glass-nav": { width: 560, zoom: 0.65 },
+  "hero-carousel": { width: 640, zoom: 0.55 },
+  "liquid-add-to-cart": { width: 300 },
+  "liquid-shipping-bar": { width: 340 },
+  "liquid-stepper": { zoom: 1.2 },
+  "liquid-switch": { width: 340 },
+  "order-celebration": { width: 340, zoom: 0.9 },
+  "particle-image": { width: 280, zoom: 0.8 },
+  "product-feed": { width: 320, zoom: 0.5 },
+  "scroll-story": { width: 360, zoom: 0.6 },
+  "sold-out-dissolve": { width: 260, zoom: 0.8 },
+  "swipe-stack": { width: 288, zoom: 0.65 },
+  "wishlist-burst": { zoom: 1.4 },
 };
 
 export function frameFor(name: string) {

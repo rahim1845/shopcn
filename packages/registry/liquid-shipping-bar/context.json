@@ -1,0 +1,89 @@
+{
+  "specVersion": "0.1",
+  "name": "liquid-shipping-bar",
+  "purpose": "Shows how much is left until free shipping as a tank that fills and settles, so each added item visibly moves the customer closer.",
+  "whenToUse": [
+    "Cart drawer and cart page above the totals",
+    "Next to product suggestions that could close the gap"
+  ],
+  "whenNotToUse": [
+    {
+      "situation": "Shipping is always free",
+      "useInstead": "trust-badges"
+    },
+    {
+      "situation": "A plain bar fits the store better",
+      "useInstead": "shipping-progress-bar"
+    }
+  ],
+  "anatomy": [
+    {
+      "part": "message",
+      "role": "The amount still missing, in words"
+    },
+    {
+      "part": "tank",
+      "role": "Track for the whole threshold"
+    },
+    {
+      "part": "liquid",
+      "role": "Level reached so far, with a surface that swings and settles"
+    },
+    {
+      "part": "status line",
+      "role": "Announces the unlock once"
+    }
+  ],
+  "states": {
+    "default": "Partly filled, with the missing amount above",
+    "almost": "Nearly full; the message shows a small amount",
+    "unlocked": "Full, in the success color, with a short splash on crossing",
+    "loading": "Skeleton with the final height"
+  },
+  "behavior": [
+    "The level follows a spring and the surface leans with the change",
+    "Crossing the threshold splashes once and is announced once",
+    "Two different currencies, or a threshold of zero, show nothing",
+    "`intensity` is calm by default; `bold` goes further and bounces more, and IntensityProvider sets it for the whole store",
+    "With intensity `none`, or a system set to less motion, everything works the same and nothing moves"
+  ],
+  "dataContract": {
+    "consumes": [
+      "Money"
+    ],
+    "emits": []
+  },
+  "patterns": [
+    {
+      "pattern": "Progress is exposed with a value and a name",
+      "source": "https://www.w3.org/WAI/ARIA/apg/patterns/meter/"
+    },
+    {
+      "pattern": "Motion that can be interrupted and keeps its speed",
+      "source": "https://developer.apple.com/videos/play/wwdc2018/803/"
+    },
+    {
+      "pattern": "Status messages reach screen readers without moving focus",
+      "source": "https://www.w3.org/WAI/WCAG22/Understanding/status-messages"
+    },
+    {
+      "pattern": "Motion started by an interaction can be turned off",
+      "source": "https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions"
+    }
+  ],
+  "antiPatterns": [
+    "Counting the amount before discounts, then taking the reward back at checkout",
+    "A bar without the amount in words",
+    "Waves that never stop, pulling eyes away from checkout"
+  ],
+  "a11y": [
+    "role=progressbar named by the message above it",
+    "The message carries the same information as the picture",
+    "The unlock is announced through role=status"
+  ],
+  "pairsWith": [
+    "cart-drawer",
+    "cart-page",
+    "liquid-add-to-cart"
+  ]
+}

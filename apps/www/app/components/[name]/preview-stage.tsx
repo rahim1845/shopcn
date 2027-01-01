@@ -7,6 +7,8 @@
  */
 
 import * as React from "react";
+import { IntensityProvider } from "@/lib/motion";
+import type { Intensity } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 import { CopyButton } from "../../copy-button";
 import { AccentSwatches, MAX_RADIUS, useScopedTheme } from "../../site-theme";
@@ -29,6 +31,12 @@ const WIDTHS: { id: WidthId; label: string }[] = [
   { id: "fit", label: "Fit" },
   { id: "phone", label: "Phone" },
   { id: "full", label: "Full" },
+];
+
+const MOTION: { id: Intensity; label: string }[] = [
+  { id: "none", label: "None" },
+  { id: "calm", label: "Calm" },
+  { id: "bold", label: "Bold" },
 ];
 
 const focus = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
@@ -89,20 +97,22 @@ export function PreviewStage({
   files: SourceFile[];
   prompt: string;
 }) {
-  const { ref: card, theme, changed, change, reset } = useScopedTheme<HTMLDivElement>();
+  const { ref: card, theme, ownSurface, changed, change, reset } = useScopedTheme<HTMLDivElement>();
   const [view, setView] = React.useState<ViewId>("preview");
   const [width, setWidth] = React.useState<WidthId>("fit");
+  const [motion, setMotion] = React.useState<Intensity>("calm");
   const [fileIdx, setFileIdx] = React.useState(0);
   const file = files[fileIdx] ?? files[0];
 
-  const dirty = width !== "fit" || changed;
+  const dirty = width !== "fit" || motion !== "calm" || changed;
+  const moves = files.some((f) => f.content.includes('"@/lib/motion"'));
 
   const cardWidth = width === "full" ? "100%" : width === "phone" ? 390 : frameFor(name).width;
 
   return (
     <section
       aria-label={`${title} playground`}
-      className="grid overflow-hidden rounded-[2rem] bg-[var(--tile)] p-1.5 text-foreground min-[820px]:h-[calc(100svh-9rem)] min-[820px]:max-h-[52rem] min-[820px]:min-h-[38rem] min-[820px]:grid-cols-[minmax(0,1fr)_19rem]"
+      className="show-surface grid overflow-hidden rounded-[2rem] p-1.5 text-foreground min-[820px]:h-[calc(100svh-9rem)] min-[820px]:max-h-[52rem] min-[820px]:min-h-[38rem] min-[820px]:grid-cols-[minmax(0,1fr)_19rem]"
     >
       <div className="stage relative flex min-h-[32rem] min-w-0 flex-col min-[820px]:min-h-0">
         <div className="flex items-center justify-between gap-2 p-3">
@@ -126,8 +136,10 @@ export function PreviewStage({
             view === "preview" && "flex [align-items:safe_center] [justify-content:safe_center]"
           )}
         >
-          <div ref={card} style={frameStyle(cardWidth)} className="demo-frame max-w-full rounded-2xl bg-card p-6 text-card-foreground shadow-xl shadow-black/10 ring-1 ring-foreground/5">
-            <Demo name={name} />
+          <div ref={card} style={frameStyle(cardWidth)} className={cn("demo-frame max-w-full rounded-[calc(var(--radius)+1.5rem)] p-6 text-foreground", ownSurface && "bg-background")}>
+            <IntensityProvider value={motion}>
+              <Demo name={name} />
+            </IntensityProvider>
           </div>
         </div>
 
@@ -148,7 +160,7 @@ export function PreviewStage({
                 ))}
               </div>
             ) : null}
-            <pre tabIndex={0} aria-label="Source code" className={cn("max-h-[34rem] min-h-0 flex-1 overflow-auto rounded-2xl bg-[var(--page)] p-5 font-mono text-xs leading-relaxed text-foreground min-[820px]:max-h-none", focus)}>
+            <pre tabIndex={0} aria-label="Source code" className={cn("max-h-[34rem] min-h-0 flex-1 overflow-auto rounded-2xl bg-[var(--panel)] p-5 font-mono text-xs leading-relaxed text-foreground min-[820px]:max-h-none", focus)}>
               <code>{file?.content ?? "No source available."}</code>
             </pre>
           </div>
@@ -156,14 +168,14 @@ export function PreviewStage({
 
         {view === "prompt" ? (
           <div className="flex min-h-0 flex-1 px-3 pb-3">
-            <pre tabIndex={0} aria-label="Agent prompt" className={cn("max-h-[34rem] flex-1 overflow-auto whitespace-pre-wrap rounded-2xl bg-[var(--page)] p-5 font-mono text-xs leading-relaxed text-foreground min-[820px]:max-h-none", focus)}>
+            <pre tabIndex={0} aria-label="Agent prompt" className={cn("max-h-[34rem] flex-1 overflow-auto whitespace-pre-wrap rounded-2xl bg-[var(--panel)] p-5 font-mono text-xs leading-relaxed text-foreground min-[820px]:max-h-none", focus)}>
               {prompt}
             </pre>
           </div>
         ) : null}
       </div>
 
-      <div className="flex flex-col gap-6 overflow-y-auto rounded-[1.65rem] bg-[var(--page)] p-5">
+      <div className="flex flex-col gap-6 overflow-y-auto rounded-[1.65rem] bg-[var(--panel)] p-5">
         <div className="flex min-h-8 items-center justify-between gap-2">
           <h1 className="text-lg font-semibold tracking-tight">{title}</h1>
           {dirty ? (
@@ -171,6 +183,7 @@ export function PreviewStage({
               type="button"
               onClick={() => {
                 setWidth("fit");
+                setMotion("calm");
                 reset();
               }}
               className={cn("rounded-full px-2.5 py-1 text-sm text-muted-foreground hover:text-foreground", focus)}
@@ -197,6 +210,11 @@ export function PreviewStage({
         <Control label="Width">
           <Segment label="Width" options={WIDTHS} value={width} onChange={setWidth} />
         </Control>
+        {moves ? (
+          <Control label="Motion">
+            <Segment label="Motion" options={MOTION} value={motion} onChange={setMotion} />
+          </Control>
+        ) : null}
         <label className="relative flex h-11 shrink-0 items-center justify-between overflow-hidden rounded-xl bg-foreground/[0.05] px-3.5 text-sm focus-within:ring-2 focus-within:ring-ring">
           <span aria-hidden="true" className="absolute inset-y-0 start-0 border-e-2 border-foreground/45 bg-foreground/[0.08]" style={{ width: `calc((100% - 3.75rem) * ${theme.radius / MAX_RADIUS})` }} />
           <span className="relative text-muted-foreground">Radius</span>

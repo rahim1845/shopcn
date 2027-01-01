@@ -18,9 +18,18 @@
     }
   ],
   "anatomy": [
-    { "part": "main image", "role": "role=tabpanel region showing the active image; fixed aspect box reserves space (zero CLS)" },
-    { "part": "thumbnail strip", "role": "role=tablist of image thumbnails below the main image" },
-    { "part": "thumbnail", "role": "role=tab button; selected state ring; arrow keys move with automatic activation" }
+    {
+      "part": "main image",
+      "role": "role=tabpanel region showing the active image; fixed aspect box reserves space (zero CLS)"
+    },
+    {
+      "part": "thumbnail strip",
+      "role": "role=tablist of image thumbnails below the main image"
+    },
+    {
+      "part": "thumbnail",
+      "role": "role=tab button; selected state ring; arrow keys move with automatic activation"
+    }
   ],
   "states": {
     "default": "First image active, thumbnails below",
@@ -34,16 +43,31 @@
     "activeImageSrc (controlled, optional) lets variant selection drive the gallery without owning its state; internal selection still works when the shopper browses thumbnails afterwards",
     "The main image box reserves its aspect ratio before load — no layout shift",
     "Every image keeps its own alt text; thumbnails are named by their image alt",
-    "No auto-rotation, ever"
+    "No auto-rotation, ever",
+    "A new photo fades in over the previous one; with less motion it simply changes"
   ],
   "dataContract": {
-    "consumes": ["Image", "Product"],
-    "emits": ["onImageChange(index: number)"]
+    "consumes": [
+      "Image",
+      "Product"
+    ],
+    "emits": [
+      "onImageChange(index: number)"
+    ]
   },
   "patterns": [
-    { "pattern": "W3C APG tabs pattern (roving tabindex, automatic activation)", "source": "https://www.w3.org/WAI/ARIA/apg/patterns/tabs/" },
-    { "pattern": "Variation-aware product imagery", "source": "https://baymard.com/blog/color-and-variation-searches" },
-    { "pattern": "Product page imagery guidance", "source": "https://www.nngroup.com/articles/product-page-design/" }
+    {
+      "pattern": "W3C APG tabs pattern (roving tabindex, automatic activation)",
+      "source": "https://www.w3.org/WAI/ARIA/apg/patterns/tabs/"
+    },
+    {
+      "pattern": "Variation-aware product imagery",
+      "source": "https://baymard.com/blog/color-and-variation-searches"
+    },
+    {
+      "pattern": "Product page imagery guidance",
+      "source": "https://www.nngroup.com/articles/product-page-design/"
+    }
   ],
   "antiPatterns": [
     "Thumbnails as bare divs with click handlers — invisible to keyboards and screen readers",
@@ -57,5 +81,10 @@
     "tabpanel labeled by the active tab; main image keeps its full alt",
     "Skeleton state aria-hidden inside aria-busy container"
   ],
-  "pairsWith": ["variant-selector", "product-badge", "product-description-tabs", "price"]
+  "pairsWith": [
+    "variant-selector",
+    "product-badge",
+    "product-description-tabs",
+    "price"
+  ]
 }

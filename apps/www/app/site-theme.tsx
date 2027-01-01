@@ -137,6 +137,8 @@ export function useScopedTheme<T extends HTMLElement>() {
   return {
     ref,
     theme: { dark, accent, radius } satisfies SiteTheme,
+    /** Light on a dark site or the reverse: it can't be read without its own background. */
+    ownSurface: dark !== site.dark,
     changed: dark !== site.dark || accent !== site.accent || radius !== site.radius,
     change: (patch: Partial<SiteTheme>) => setChanges((prev) => ({ ...prev, ...patch })),
     reset: () => setChanges({}),

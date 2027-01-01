@@ -1,0 +1,94 @@
+{
+  "specVersion": "0.1",
+  "name": "swipe-stack",
+  "purpose": "Goes through suggested products one at a time: throw right to save, left to pass, or use the buttons.",
+  "whenToUse": [
+    "Style quiz or daily picks in a store app",
+    "Learning taste from quick answers"
+  ],
+  "whenNotToUse": [
+    {
+      "situation": "Customers looking for something particular",
+      "useInstead": "search-bar"
+    },
+    {
+      "situation": "Comparing products",
+      "useInstead": "product-grid"
+    }
+  ],
+  "anatomy": [
+    {
+      "part": "top card",
+      "role": "Photo, name and price of one product"
+    },
+    {
+      "part": "hint",
+      "role": "Save or pass, growing with the drag"
+    },
+    {
+      "part": "cards behind",
+      "role": "What comes next; they move up as the top one leaves"
+    },
+    {
+      "part": "buttons",
+      "role": "Pass, undo and save without swiping"
+    },
+    {
+      "part": "status line",
+      "role": "Says what was chosen and what shows now"
+    }
+  ],
+  "states": {
+    "default": "One card in front, two behind",
+    "empty": "Nothing left, with a way to start again",
+    "loading": "Skeleton card and buttons"
+  },
+  "behavior": [
+    "A quick flick counts as much as a long drag: it looks at where the card would land",
+    "Letting go early springs it back with the speed it had",
+    "Undo brings the last card back and reports it",
+    "`intensity` is calm by default; `bold` goes further and bounces more, and IntensityProvider sets it for the whole store",
+    "With intensity `none`, or a system set to less motion, everything works the same and nothing moves"
+  ],
+  "dataContract": {
+    "consumes": [
+      "Product"
+    ],
+    "emits": [
+      "onChoose(product, choice)",
+      "onUndo(product)"
+    ]
+  },
+  "patterns": [
+    {
+      "pattern": "Every drag has a single-tap alternative",
+      "source": "https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements"
+    },
+    {
+      "pattern": "Motion that can be interrupted and keeps its speed",
+      "source": "https://developer.apple.com/videos/play/wwdc2018/803/"
+    },
+    {
+      "pattern": "Status messages reach screen readers without moving focus",
+      "source": "https://www.w3.org/WAI/WCAG22/Understanding/status-messages"
+    },
+    {
+      "pattern": "Motion started by an interaction can be turned off",
+      "source": "https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions"
+    }
+  ],
+  "antiPatterns": [
+    "Swiping as the only way",
+    "No undo after a slip",
+    "Buying on swipe"
+  ],
+  "a11y": [
+    "Buttons do everything the swipe does, as WCAG 2.5.7 asks",
+    "Cards behind are skipped by keyboard and screen readers",
+    "Each choice and the next product are announced"
+  ],
+  "pairsWith": [
+    "wishlist-burst",
+    "product-card"
+  ]
+}

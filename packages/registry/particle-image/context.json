@@ -1,0 +1,75 @@
+{
+  "specVersion": "0.1",
+  "name": "particle-image",
+  "purpose": "Shows a product photo that gathers from small pieces the first time it is seen, and again when another color is chosen.",
+  "whenToUse": [
+    "One main photo on a launch or product page",
+    "Changing color on a product with few photos"
+  ],
+  "whenNotToUse": [
+    {
+      "situation": "Several photos to browse",
+      "useInstead": "product-gallery"
+    },
+    {
+      "situation": "Many products in a grid",
+      "useInstead": "product-card"
+    }
+  ],
+  "anatomy": [
+    {
+      "part": "photo",
+      "role": "A normal image with its own alternative text"
+    },
+    {
+      "part": "pieces",
+      "role": "Cut from the photo; they drift in and land"
+    }
+  ],
+  "states": {
+    "default": "The photo gathers once, then is a normal image",
+    "failed": "The photo didn't load; its description takes its place",
+    "loading": "Skeleton in the final shape"
+  },
+  "behavior": [
+    "Starts when a third of the photo is on screen, only once",
+    "The space is reserved, so nothing jumps",
+    "Without scripts, or if drawing fails, the photo simply shows",
+    "`intensity` is calm by default; `bold` goes further and bounces more, and IntensityProvider sets it for the whole store",
+    "With intensity `none`, or a system set to less motion, everything works the same and nothing moves"
+  ],
+  "dataContract": {
+    "consumes": [
+      "Image"
+    ],
+    "emits": []
+  },
+  "patterns": [
+    {
+      "pattern": "Pixels of photos from other domains can't be read back",
+      "source": "https://developer.mozilla.org/en-US/docs/Web/HTML/How_to/CORS_enabled_image"
+    },
+    {
+      "pattern": "Motion started by an interaction can be turned off",
+      "source": "https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions"
+    },
+    {
+      "pattern": "Small feedback tied to one trigger",
+      "source": "https://www.nngroup.com/articles/microinteractions/"
+    }
+  ],
+  "antiPatterns": [
+    "Effects on every photo of a page",
+    "Making people wait to see the product",
+    "Replacing the image by a canvas, which drops its description"
+  ],
+  "a11y": [
+    "Stays an img with alt text the whole time",
+    "Pieces are hidden from screen readers",
+    "Shows at once with less motion"
+  ],
+  "pairsWith": [
+    "variant-selector",
+    "liquid-add-to-cart"
+  ]
+}

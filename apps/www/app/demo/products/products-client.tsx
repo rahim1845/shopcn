@@ -19,7 +19,7 @@ import type { PriceBounds } from "@/registry/price-range-slider/price-range-slid
 import { PaginationLoadMore } from "@/registry/pagination-load-more/pagination-load-more";
 import { ProductGrid } from "@/registry/product-grid/product-grid";
 import { SortDropdown } from "@/registry/sort-dropdown/sort-dropdown";
-import { categories, categoryById, products } from "../lib/catalog";
+import { categories, categoryById, products, secondPhoto } from "../lib/catalog";
 import type { DemoProduct } from "../lib/catalog";
 
 const SORTS = [
@@ -185,6 +185,7 @@ export function ProductsClient() {
         <div className="flex flex-col gap-8">
           <h2 className="sr-only">Products</h2>
           <ProductGrid
+            hoverImage={secondPhoto}
             products={visible}
             hrefBase="/demo/products"
             columns={{ mobile: 2, desktop: 3 }}

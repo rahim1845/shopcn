@@ -73,7 +73,7 @@ export function ExpressCheckoutButtons({
             key={wallet.id}
             type="button"
             onClick={wallet.onClick}
-            className="inline-flex h-10 items-center justify-center rounded-md bg-foreground px-4 text-sm font-medium text-background transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+            className="inline-flex min-h-10 items-center justify-center rounded-md bg-foreground px-4 py-2 text-center text-sm leading-snug font-medium text-background transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
           >
             {wallet.label}
           </button>

@@ -1,0 +1,86 @@
+{
+  "specVersion": "0.1",
+  "name": "liquid-switch",
+  "purpose": "Lets the customer pick one of two to four options; the highlight flows to the choice like a drop, which shows what changed.",
+  "whenToUse": [
+    "Delivery or pickup",
+    "Units, billing period or a view of the same list"
+  ],
+  "whenNotToUse": [
+    {
+      "situation": "More than four options or long labels",
+      "useInstead": "sort-dropdown"
+    },
+    {
+      "situation": "Sizes and colors of a product",
+      "useInstead": "variant-selector"
+    },
+    {
+      "situation": "Each option opens its own content",
+      "useInstead": "product-description-tabs"
+    }
+  ],
+  "anatomy": [
+    {
+      "part": "label",
+      "role": "Says what is being chosen"
+    },
+    {
+      "part": "track",
+      "role": "Groups the options"
+    },
+    {
+      "part": "highlight",
+      "role": "Drop behind the chosen option"
+    },
+    {
+      "part": "option",
+      "role": "Radio button as wide as its share"
+    }
+  ],
+  "states": {
+    "default": "One option chosen",
+    "disabledOption": "Struck through and skipped by the keyboard",
+    "loading": "Skeleton with the final height"
+  },
+  "behavior": [
+    "The front edge runs ahead and the back edge follows, so the drop stretches and snaps together",
+    "A new choice mid-flight simply redirects it",
+    "Resizing places the highlight at once, without motion",
+    "`intensity` is calm by default; `bold` goes further and bounces more, and IntensityProvider sets it for the whole store"
+  ],
+  "dataContract": {
+    "consumes": [],
+    "emits": [
+      "onChange(value)"
+    ]
+  },
+  "patterns": [
+    {
+      "pattern": "Radio group: arrows move and select",
+      "source": "https://www.w3.org/WAI/ARIA/apg/patterns/radio/"
+    },
+    {
+      "pattern": "Motion that can be interrupted and keeps its speed",
+      "source": "https://developer.apple.com/videos/play/wwdc2018/803/"
+    },
+    {
+      "pattern": "Motion started by an interaction can be turned off",
+      "source": "https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions"
+    }
+  ],
+  "antiPatterns": [
+    "Showing the choice by color alone with no shape behind it",
+    "A switch whose options do something at once without saying so",
+    "Six options squeezed into one row"
+  ],
+  "a11y": [
+    "Real radio buttons in a fieldset with a legend",
+    "Arrow keys move and choose, Tab enters and leaves",
+    "The highlight is decoration; the checked state is native"
+  ],
+  "pairsWith": [
+    "shipping-method-selector",
+    "delivery-estimate"
+  ]
+}

@@ -1,5 +1,57 @@
 # BUILDLOG
 
+## 2027-01-01 (c) — Motion set: 15 new components, upgrades (Claude Code)
+
+Founder approved the names, the home page change and the release (pushed and
+deployed the same day, with the spacing fixes below). Founder approved the liquid,
+particle and carousel groups and upgrades to existing components: calm by
+default, a setting to go bolder or simpler.
+
+- New `lib/motion.ts` (ships as registry item `motion`, no npm packages):
+  interruptible springs, particle bursts, photo pieces, snapping scroll track,
+  `IntensityProvider`.
+- Every new component takes `intensity`: `none`, `calm` (default), `bold`. Own
+  prop wins over the provider. A system set to less motion always means `none`.
+  The playground has a Motion control for them.
+- Liquid: liquid-add-to-cart, liquid-shipping-bar, glass-nav, liquid-switch,
+  liquid-stepper. Particles: wishlist-burst, order-celebration, particle-image,
+  sold-out-dissolve. Scrolling: depth-carousel, hero-carousel, brand-marquee,
+  swipe-stack, scroll-story, product-feed.
+- Upgraded: cart-drawer slides in and out; product-gallery fades between
+  photos; product-card and product-grid take an optional `hoverImage` (used in
+  the demo store); add-to-cart-button, buy-now-button, wishlist-toggle,
+  quantity-stepper, variant-selector and shipping-progress-bar got press and
+  change feedback. These follow less motion too but have no `intensity`.
+- Registry build: the npm import check no longer trips over exported types.
+
+**Confirmed by founder:** all names above; home page now features
+depth-carousel, swipe-stack and liquid-add-to-cart instead of
+price-range-slider, sale-countdown and review-form.
+
+**Known limits**
+- Glass bends the picture behind it only in Chrome and Edge, and only on
+  `bold`; elsewhere it is plain frosted glass.
+- product-feed supports video, but the demo shows photos: there are no clips.
+- Research notes use public sources plus general knowledge of the named
+  stores; the stores were not opened again.
+- Checked in Edge only. Not on real phones, Safari, Firefox or with a screen
+  reader.
+
+## 2027-01-01 (b) — No extra layer behind components, even spacing (Claude Code)
+
+**Founder request (screenshots):** remove the extra background behind components, fix spacing and
+corners. Released together with entry (c).
+
+- The docs site drew its own card behind every component. Removed from tiles, playground, anatomy
+  and state pictures. Two exceptions: a component set to the opposite theme of the site keeps a
+  background, or it could not be read; cart drawer, store nav and size guide keep their small window.
+- Light mode: those surfaces are white with a thin outline, since pale badges and tracks disappear on grey.
+- `slide-to-confirm`: exactly 4px on every side of the handle, also on scaled screens (the border
+  rounded unevenly). The focus ring goes around the track instead of filling that gap.
+- `express-checkout-buttons`: long wallet names get room instead of touching the edge; demo names shortened.
+- `product-card` badge sits 12px in, like the labels in `image-compare`. `wishlist-toggle` has more side
+  padding with text and is a true square without.
+
 ## 2027-01-01 — Code and security audit, fixes (Claude Code)
 
 **Founder request:** audit the code and security and fix any issues, then push and make it live.
@@ -34,7 +86,7 @@ https://www-vert-alpha.vercel.app. PR 1 is closed; its fix is included.
 ## 2026-12-31 (h) — Real-looking photos and a new demo store home (Claude Code)
 
 **Founder request:** update the demo store, and replace the drawings with images made in Figma with
-Nano Banana. **Local only: not committed, pushed or deployed.**
+Nano Banana. Released together with entry (c).
 
 - 36 images generated in Figma with `gemini-3.1-flash-image` (Nano Banana 2); 35 used, one hero was
   redone. Originals are in the Figma file
@@ -55,7 +107,7 @@ shop must show its own goods.
 ## 2026-12-31 (g) — Audit fixes, 12 new components, look and feel (Claude Code)
 
 **Founder request:** fix everything from the audit, find and fix more bugs, improve the whole
-site's look and UX, add more components. **Local only: not committed, pushed or deployed.**
+site's look and UX, add more components. Released together with entry (c).
 
 **System**
 - Dependencies updated (Next.js 16.5.3 and others); `pnpm audit` finds nothing. MCP route moved to

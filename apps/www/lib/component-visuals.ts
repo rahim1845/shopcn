@@ -501,4 +501,137 @@ export const VISUALS: Record<string, ComponentVisual> = {
       { sel: "[role=region] button" },
     ],
   },
+  // --- motion set
+  "liquid-add-to-cart": {
+    base: "inCart",
+    parts: [
+      { sel: "button.absolute", y: 0.1 },
+      { sel: "button.absolute", text: true },
+      { sel: "a[href='/cart']" },
+      { sel: "p[role=status]" },
+    ],
+    recipes: {
+      busy: { tab: "default", steps: [{ click: "button.absolute" }], freeze: "Adding" },
+      error: { steps: [{ click: "button.absolute" }] },
+    },
+  },
+  "liquid-shipping-bar": {
+    parts: [
+      { sel: "[role=progressbar]", y: 0.1 },
+      { sel: "[role=progressbar]" },
+      { sel: "[role=progressbar] > div" },
+      { sel: "span[role=status]" },
+    ],
+  },
+  "glass-nav": {
+    pins: "row",
+    parts: [
+      { sel: "header", y: 0 },
+      { sel: "header > a:first-of-type" },
+      { sel: "header nav li:nth-child(4)" },
+      { sel: "header li[data-active=true]" },
+      { sel: "header > a:last-of-type" },
+    ],
+  },
+  "liquid-switch": {
+    parts: [
+      { sel: "legend", text: true },
+      { sel: "fieldset > div", y: 0.05 },
+      { sel: "label[data-active=true]" },
+      { sel: "label:last-of-type" },
+    ],
+  },
+  "liquid-stepper": {
+    base: "limit",
+    parts: [
+      { sel: "label.sr-only" },
+      { sel: "button[aria-label^=Decrease]" },
+      { sel: "input" },
+      { sel: "button[aria-label^=Increase]" },
+      { sel: "p[role=status]" },
+    ],
+    recipes: { limit: { steps: [{ click: "button[aria-label^=Increase]" }] } },
+  },
+  "wishlist-burst": {
+    base: "withCount",
+    parts: [
+      { sel: "button[aria-pressed]", y: 0.1 },
+      { sel: "button[aria-pressed] svg" },
+      { sel: "button[aria-pressed] > span + span" },
+      { sel: "button[aria-pressed] + [role=status]" },
+    ],
+    recipes: { error: { steps: [{ click: "button[aria-pressed]" }], freeze: "Couldn't" } },
+  },
+  "order-celebration": {
+    base: "seenBefore",
+    parts: [
+      { sel: "section > span" },
+      { sel: "section h2", text: true },
+      { sel: "section h2 + p", text: true },
+      { sel: "section p + p" },
+      { sel: "section a" },
+    ],
+  },
+  "particle-image": { parts: [{ sel: "img", y: 0.3 }, { sel: "img", y: 0.75 }] },
+  "sold-out-dissolve": {
+    base: "soldOut",
+    parts: [
+      { sel: "article img", y: 0.12 },
+      { sel: "article div > p", text: true },
+      { sel: "article button" },
+      { sel: "article h3" },
+    ],
+  },
+  "depth-carousel": {
+    parts: [
+      { sel: "section ul", y: 0.05 },
+      { sel: "section a[aria-current] > span", y: 0.5 },
+      { sel: "section li:nth-child(4)", y: 0.4 },
+      { sel: "section a[aria-current] > span + span" },
+      { sel: "section ul + div" },
+    ],
+  },
+  "hero-carousel": {
+    pins: "gutter",
+    base: "automatic",
+    parts: [
+      { sel: "[aria-roledescription=slide]", y: 0.06 },
+      { sel: "[data-photo]", y: 0.25 },
+      { sel: "[data-words] h2" },
+      { sel: "[aria-label^='Slide 1']" },
+      { sel: "[aria-label='Next slide']" },
+    ],
+  },
+  "brand-marquee": {
+    pins: "row",
+    parts: [{ sel: "section > div", y: 0.1 }, { sel: "section li:nth-child(3)" }, { sel: "section > button" }],
+  },
+  "swipe-stack": {
+    parts: [
+      { sel: "[data-depth='0']", y: 0.2 },
+      { sel: "[data-depth='0'] > span" },
+      { sel: "[data-depth='2']", y: 1 },
+      { sel: "button[aria-label=Undo]" },
+      { sel: "p[role=status]" },
+    ],
+  },
+  "scroll-story": {
+    parts: [
+      { sel: "section h2" },
+      { sel: "section .sticky", y: 0.3 },
+      { sel: "section .sticky span" },
+      { sel: "section li:first-child h3" },
+      {},
+    ],
+  },
+  "product-feed": {
+    parts: [
+      { sel: "article", y: 0.15 },
+      { sel: "[data-media]", y: 0.4 },
+      { sel: "[data-words] h3" },
+      { sel: "[data-words] button" },
+      { sel: "button[aria-label^=Save]" },
+      { sel: "section > p[role=status]" },
+    ],
+  },
 };

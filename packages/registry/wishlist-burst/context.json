@@ -1,0 +1,91 @@
+{
+  "specVersion": "0.1",
+  "name": "wishlist-burst",
+  "purpose": "Saves a product for later with a heart that squeezes, springs back and throws a few sparks when it is saved.",
+  "whenToUse": [
+    "Corner of a product photo",
+    "Product page beside add to cart",
+    "Anywhere the number of saves helps others decide"
+  ],
+  "whenNotToUse": [
+    {
+      "situation": "A quiet interface, or a label next to the icon",
+      "useInstead": "wishlist-toggle"
+    },
+    {
+      "situation": "Adding to the cart",
+      "useInstead": "add-to-cart-button"
+    }
+  ],
+  "anatomy": [
+    {
+      "part": "button",
+      "role": "Round target of 44 pixels"
+    },
+    {
+      "part": "heart",
+      "role": "Outline when not saved, filled when saved"
+    },
+    {
+      "part": "count",
+      "role": "How many people saved it, optional"
+    },
+    {
+      "part": "status line",
+      "role": "Says saved or removed; becomes the visible error text"
+    }
+  ],
+  "states": {
+    "default": "Outline heart",
+    "saved": "Filled heart in the sale color",
+    "withCount": "Heart with the number of saves",
+    "error": "Goes back to how it was and says why",
+    "loading": "Round skeleton"
+  },
+  "behavior": [
+    "Sparks fly only when saving, never when removing",
+    "Pressing fast keeps the speed, so it never feels stuck",
+    "Sparks are drawn above the page and never move the layout",
+    "`intensity` is calm by default; `bold` goes further and bounces more, and IntensityProvider sets it for the whole store",
+    "With intensity `none`, or a system set to less motion, everything works the same and nothing moves"
+  ],
+  "dataContract": {
+    "consumes": [],
+    "emits": [
+      "onToggle(saved)"
+    ]
+  },
+  "patterns": [
+    {
+      "pattern": "Toggle button",
+      "source": "https://www.w3.org/WAI/ARIA/apg/patterns/button/"
+    },
+    {
+      "pattern": "Small feedback tied to one trigger",
+      "source": "https://www.nngroup.com/articles/microinteractions/"
+    },
+    {
+      "pattern": "Motion started by an interaction can be turned off",
+      "source": "https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions"
+    },
+    {
+      "pattern": "Status messages reach screen readers without moving focus",
+      "source": "https://www.w3.org/WAI/WCAG22/Understanding/status-messages"
+    }
+  ],
+  "antiPatterns": [
+    "Asking to sign in before the heart reacts",
+    "Sparks for removing something",
+    "A heart under 24 pixels on top of a link"
+  ],
+  "a11y": [
+    "Toggle button: the name stays, aria-pressed carries the state",
+    "Saving, removing and failing are announced",
+    "Sparks are hidden from screen readers and skipped with less motion"
+  ],
+  "pairsWith": [
+    "product-card",
+    "product-gallery",
+    "swipe-stack"
+  ]
+}

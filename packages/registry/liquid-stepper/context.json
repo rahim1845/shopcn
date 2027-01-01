@@ -1,0 +1,93 @@
+{
+  "specVersion": "0.1",
+  "name": "liquid-stepper",
+  "purpose": "Changes a quantity with two buttons that pull away from the number and snap back, or by typing it.",
+  "whenToUse": [
+    "Product page next to add to cart",
+    "Cart lines in stores with the liquid look"
+  ],
+  "whenNotToUse": [
+    {
+      "situation": "Compact rows or a stricter look",
+      "useInstead": "quantity-stepper"
+    },
+    {
+      "situation": "Only one can be bought per order",
+      "useInstead": "add-to-cart-button"
+    }
+  ],
+  "anatomy": [
+    {
+      "part": "label",
+      "role": "Names the field, hidden unless asked for"
+    },
+    {
+      "part": "minus",
+      "role": "Takes one away"
+    },
+    {
+      "part": "number",
+      "role": "Field to type in"
+    },
+    {
+      "part": "plus",
+      "role": "Adds one"
+    },
+    {
+      "part": "limit note",
+      "role": "Appears when more was asked than there is"
+    }
+  ],
+  "states": {
+    "default": "A number between two buttons",
+    "limit": "Plus is dimmed; pressing it says how many there are",
+    "disabled": "Dimmed and not focusable",
+    "loading": "Skeleton with the final size"
+  },
+  "behavior": [
+    "The pressed side stretches outward and springs back",
+    "At a limit it only shivers, and the note explains why",
+    "Typing is corrected to the allowed range on Enter or leaving",
+    "`intensity` is calm by default; `bold` goes further and bounces more, and IntensityProvider sets it for the whole store",
+    "With intensity `none`, or a system set to less motion, everything works the same and nothing moves"
+  ],
+  "dataContract": {
+    "consumes": [],
+    "emits": [
+      "onChange(quantity)"
+    ]
+  },
+  "patterns": [
+    {
+      "pattern": "Spinbutton keys",
+      "source": "https://www.w3.org/WAI/ARIA/apg/patterns/spinbutton/"
+    },
+    {
+      "pattern": "Drops that merge: blur plus a sharpened alpha channel",
+      "source": "https://css-tricks.com/gooey-effect/"
+    },
+    {
+      "pattern": "Motion that can be interrupted and keeps its speed",
+      "source": "https://developer.apple.com/videos/play/wwdc2018/803/"
+    },
+    {
+      "pattern": "Status messages reach screen readers without moving focus",
+      "source": "https://www.w3.org/WAI/WCAG22/Understanding/status-messages"
+    }
+  ],
+  "antiPatterns": [
+    "Blocking typing, so twenty needs twenty presses",
+    "Stopping at the stock limit without saying why",
+    "Buttons under 24 pixels"
+  ],
+  "a11y": [
+    "Spinbutton keys: arrows, Home and End",
+    "Both buttons are named; a limit uses aria-disabled so focus stays",
+    "The limit note is announced through role=status"
+  ],
+  "pairsWith": [
+    "liquid-add-to-cart",
+    "variant-selector",
+    "line-item"
+  ]
+}

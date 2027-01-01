@@ -66,7 +66,8 @@ export function WishlistToggle({
         disabled={disabled}
         onClick={() => onToggle?.(!saved)}
         className={cn(
-          "inline-flex h-9 items-center justify-center gap-1.5 rounded-md border border-input px-2.5 text-sm font-medium transition-colors",
+          "group/save inline-flex h-9 items-center justify-center gap-1.5 rounded-md border border-input text-sm font-medium transition-colors",
+          showLabel ? "px-3.5" : "w-9",
           "hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
           "disabled:pointer-events-none disabled:opacity-50",
           saved && "text-price-sale",
@@ -77,7 +78,13 @@ export function WishlistToggle({
         <svg
           aria-hidden="true"
           viewBox="0 0 24 24"
-          className="size-4"
+          // Remounts on save, so the filled heart pops in once.
+          key={String(saved)}
+          className={cn(
+            "size-4 motion-safe:group-active/save:scale-90",
+            saved &&
+              "transition-transform duration-300 [transition-timing-function:cubic-bezier(0.3,2,0.5,1)] motion-safe:starting:scale-50"
+          )}
           fill={saved ? "currentColor" : "none"}
           stroke="currentColor"
           strokeWidth="2"

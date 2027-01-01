@@ -1,0 +1,97 @@
+{
+  "specVersion": "0.1",
+  "name": "hero-carousel",
+  "purpose": "Full-width campaign slides whose photos move slower than the words, controlled by the customer.",
+  "whenToUse": [
+    "Top of the home page with two to four campaigns",
+    "Collection launch with strong photos"
+  ],
+  "whenNotToUse": [
+    {
+      "situation": "One message matters more than the others; pass one slide",
+      "useInstead": "category-card"
+    },
+    {
+      "situation": "Products with prices",
+      "useInstead": "product-carousel"
+    }
+  ],
+  "anatomy": [
+    {
+      "part": "slide",
+      "role": "One campaign: photo, title and one link"
+    },
+    {
+      "part": "photo",
+      "role": "Moves slower than the slide for depth"
+    },
+    {
+      "part": "words",
+      "role": "Short title, one line, one link"
+    },
+    {
+      "part": "dots",
+      "role": "Where you are, and a way to jump"
+    },
+    {
+      "part": "controls",
+      "role": "Previous, next, and stop when automatic"
+    }
+  ],
+  "states": {
+    "default": "First slide, moved by hand",
+    "automatic": "Goes on by itself with a stop button",
+    "singleSlide": "One slide without controls",
+    "loading": "Skeleton in the final height"
+  },
+  "behavior": [
+    "Automatic slides are off unless asked for, and always off on touch and with less motion",
+    "They wait while the pointer or focus is on them, and stop for good once someone takes over",
+    "Each slide stays at least four seconds",
+    "`intensity` is calm by default; `bold` goes further and bounces more, and IntensityProvider sets it for the whole store",
+    "With intensity `none`, or a system set to less motion, everything works the same and nothing moves"
+  ],
+  "dataContract": {
+    "consumes": [
+      "Image"
+    ],
+    "emits": []
+  },
+  "patterns": [
+    {
+      "pattern": "Requirements for homepage carousels",
+      "source": "https://baymard.com/blog/homepage-carousel"
+    },
+    {
+      "pattern": "Carousels: show where you are and let people move themselves",
+      "source": "https://www.nngroup.com/articles/designing-effective-carousels/"
+    },
+    {
+      "pattern": "Carousel roles and controls",
+      "source": "https://www.w3.org/WAI/ARIA/apg/patterns/carousel/"
+    },
+    {
+      "pattern": "Anything that moves by itself for over five seconds can be stopped",
+      "source": "https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide"
+    },
+    {
+      "pattern": "Text stays readable on its background",
+      "source": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum"
+    }
+  ],
+  "antiPatterns": [
+    "Slides that change while someone is reading",
+    "Offers that exist only on slide three",
+    "Text baked into the photo"
+  ],
+  "a11y": [
+    "Carousel and slide roles with names such as 2 of 3",
+    "A stop button comes with every automatic carousel",
+    "A dark fade behind the text keeps it readable on any photo"
+  ],
+  "pairsWith": [
+    "glass-nav",
+    "category-card",
+    "brand-marquee"
+  ]
+}

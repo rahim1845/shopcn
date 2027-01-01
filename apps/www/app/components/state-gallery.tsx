@@ -17,7 +17,7 @@ function StateCard({ name, state, detail, shown }: { name: string; state: string
   const width = specimenWidth(name, state);
   const largest = VISUALS[name]?.frame ? 0.9 : Math.min(1.25, (frameFor(name).zoom ?? 1) * 0.92);
   return (
-    <li ref={ref} className={cn("flex min-w-0 flex-col overflow-hidden rounded-[1.5rem] bg-[var(--tile)]", (width ?? 0) > 700 && "md:col-span-2")}>
+    <li ref={ref} className={cn("show-surface flex min-w-0 flex-col overflow-hidden rounded-[1.5rem]", (width ?? 0) > 700 && "md:col-span-2")}>
       {shown ? (
         <div className={cn("flex overflow-hidden px-4 pt-4 [align-items:safe_center] [justify-content:safe_center] [mask-image:linear-gradient(#000_calc(100%-1.75rem),transparent)]", (width ?? 0) > 700 ? "h-40" : "h-64")}>
           {room ? <Specimen name={name} state={state} zoom={Math.min(largest, width ? room / width : largest)} /> : null}

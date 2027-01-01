@@ -1,0 +1,87 @@
+{
+  "specVersion": "0.1",
+  "name": "sold-out-dissolve",
+  "purpose": "When the last one sells, the photo drifts away and the space offers to tell the customer when it is back.",
+  "whenToUse": [
+    "Limited drops where stock runs out while people watch",
+    "Product tiles whose stock updates live"
+  ],
+  "whenNotToUse": [
+    {
+      "situation": "Only some sizes are gone",
+      "useInstead": "variant-selector"
+    },
+    {
+      "situation": "A plain list with many sold-out items",
+      "useInstead": "product-grid"
+    }
+  ],
+  "anatomy": [
+    {
+      "part": "photo",
+      "role": "Normal while in stock, faint when gone"
+    },
+    {
+      "part": "message",
+      "role": "Sold out, in words"
+    },
+    {
+      "part": "notify button",
+      "role": "Asks to be told when it is back"
+    },
+    {
+      "part": "details",
+      "role": "Name as a link, and the price"
+    }
+  ],
+  "states": {
+    "default": "In stock: a normal product tile",
+    "soldOut": "Faint photo with the message and the button",
+    "notified": "The button confirms the request",
+    "loading": "Skeleton in the final shape"
+  },
+  "behavior": [
+    "The photo dissolves only when stock runs out while watching; a page opened later shows the end at once",
+    "Coming back in stock plays it backwards",
+    "Name and link stay usable in every state",
+    "`intensity` is calm by default; `bold` goes further and bounces more, and IntensityProvider sets it for the whole store",
+    "With intensity `none`, or a system set to less motion, everything works the same and nothing moves"
+  ],
+  "dataContract": {
+    "consumes": [
+      "Product"
+    ],
+    "emits": [
+      "onNotify(product)"
+    ]
+  },
+  "patterns": [
+    {
+      "pattern": "Status messages reach screen readers without moving focus",
+      "source": "https://www.w3.org/WAI/WCAG22/Understanding/status-messages"
+    },
+    {
+      "pattern": "Motion started by an interaction can be turned off",
+      "source": "https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions"
+    },
+    {
+      "pattern": "Text stays readable on its background",
+      "source": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum"
+    }
+  ],
+  "antiPatterns": [
+    "Removing the product, so a shared link leads nowhere",
+    "Dimming the tile without saying why",
+    "Inventing scarcity that isn't there"
+  ],
+  "a11y": [
+    "Both changes are announced with the product's name",
+    "The message is text, not only a faded photo",
+    "The button stays focusable after it was used"
+  ],
+  "pairsWith": [
+    "product-grid",
+    "stock-indicator",
+    "product-badge"
+  ]
+}

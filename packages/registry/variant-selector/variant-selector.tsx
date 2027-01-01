@@ -113,7 +113,7 @@ function toSelectedOptions(product: Product, selections: Selections): SelectedOp
 }
 
 const chip = cva(
-  "inline-flex h-9 min-w-9 select-none items-center justify-center gap-1.5 rounded-md border px-3 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+  "inline-flex h-9 min-w-9 select-none items-center justify-center gap-1.5 rounded-md border px-3 text-sm font-medium transition-[color,background-color,border-color,scale] motion-safe:active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
   {
     variants: {
       state: {

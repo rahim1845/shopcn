@@ -77,7 +77,7 @@ export function ShippingProgressBar({
         className="h-2 overflow-hidden rounded-full bg-muted"
       >
         <div
-          className={cn("h-full rounded-full transition-all", reached ? "bg-success" : "bg-primary")}
+          className={cn("h-full rounded-full transition-[width,background-color] duration-700 ease-out motion-reduce:transition-none", reached ? "bg-success" : "bg-primary")}
           style={{ width: `${percent}%` }}
         />
       </div>

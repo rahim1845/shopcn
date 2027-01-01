@@ -22,15 +22,42 @@
     }
   ],
   "anatomy": [
-    { "part": "article", "role": "Card container with the product title as its heading" },
-    { "part": "stretched link", "role": "One anchor named by the product title whose hit area covers the card — the only interactive element inside" },
-    { "part": "image box", "role": "Fixed-aspect container (default 4/5) reserving space before load — zero CLS; alt from Image.alt" },
-    { "part": "badge", "role": "Optional text chip overlaid on the image ('New', '-30%') — text, never color-only" },
-    { "part": "title", "role": "Product title, clamped to 2 lines" },
-    { "part": "vendor", "role": "Optional brand/seller line" },
-    { "part": "price", "role": "Delegated to the price component (sale + range handling included)" },
-    { "part": "rating", "role": "Stars + count with a text alternative; hidden entirely at 0 reviews" },
-    { "part": "oos overlay", "role": "'Out of stock' text treatment when nothing is purchasable; card stays visible and linkable" }
+    {
+      "part": "article",
+      "role": "Card container with the product title as its heading"
+    },
+    {
+      "part": "stretched link",
+      "role": "One anchor named by the product title whose hit area covers the card — the only interactive element inside"
+    },
+    {
+      "part": "image box",
+      "role": "Fixed-aspect container (default 4/5) reserving space before load — zero CLS; alt from Image.alt"
+    },
+    {
+      "part": "badge",
+      "role": "Optional text chip overlaid on the image ('New', '-30%') — text, never color-only"
+    },
+    {
+      "part": "title",
+      "role": "Product title, clamped to 2 lines"
+    },
+    {
+      "part": "vendor",
+      "role": "Optional brand/seller line"
+    },
+    {
+      "part": "price",
+      "role": "Delegated to the price component (sale + range handling included)"
+    },
+    {
+      "part": "rating",
+      "role": "Stars + count with a text alternative; hidden entirely at 0 reviews"
+    },
+    {
+      "part": "oos overlay",
+      "role": "'Out of stock' text treatment when nothing is purchasable; card stays visible and linkable"
+    }
   ],
   "states": {
     "default": "Image, title, vendor, price (or range), rating when present",
@@ -46,16 +73,30 @@
     "Price display, including sale and range presentation, is delegated to the price component — one implementation of money a11y",
     "Out-of-stock products remain visible and linkable (the PDP may offer restock signup); availability is text, not just opacity",
     "Rating renders only when count > 0, with an accessible text form ('4.6 out of 5, 128 reviews')",
-    "href comes from hrefBase + product.handle by default; an explicit href prop wins"
+    "href comes from hrefBase + product.handle by default; an explicit href prop wins",
+    "hoverImage (optional) fades in a second photo of the same product on hover and focus; never pass another color, and leave it out on sold-out items"
   ],
   "dataContract": {
-    "consumes": ["Product", "PriceRange", "ProductRating"],
+    "consumes": [
+      "Product",
+      "PriceRange",
+      "ProductRating"
+    ],
     "emits": []
   },
   "patterns": [
-    { "pattern": "Single-link card (stretched link), no nested interactives", "source": "https://www.nngroup.com/articles/cards-component/" },
-    { "pattern": "Resource item conventions: one primary action per item", "source": "https://polaris.shopify.com/components" },
-    { "pattern": "Listing imagery should reflect the variation context", "source": "https://baymard.com/blog/color-and-variation-searches" }
+    {
+      "pattern": "Single-link card (stretched link), no nested interactives",
+      "source": "https://www.nngroup.com/articles/cards-component/"
+    },
+    {
+      "pattern": "Resource item conventions: one primary action per item",
+      "source": "https://polaris.shopify.com/components"
+    },
+    {
+      "pattern": "Listing imagery should reflect the variation context",
+      "source": "https://baymard.com/blog/color-and-variation-searches"
+    }
   ],
   "antiPatterns": [
     "Wishlist/quick-add buttons nested inside the card link",
@@ -71,5 +112,11 @@
     "Out-of-stock is announced as text within the card, not styling alone",
     "Skeleton state is aria-hidden"
   ],
-  "pairsWith": ["product-grid", "price", "product-badge", "rating-stars", "pagination-load-more"]
+  "pairsWith": [
+    "product-grid",
+    "price",
+    "product-badge",
+    "rating-stars",
+    "pagination-load-more"
+  ]
 }
